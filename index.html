@@ -767,7 +767,70 @@ header.clinic .cloud-badge[data-state="saving"]{background:#fff3df;border-color:
 #menuAdminStatus{min-height:0;margin:6px 0 0;font-size:12px;font-weight:650;color:#2f6c52}
 #menuAdminStatus[data-state=error]{color:#b03a32}
 </style>
+<style id="yunhwaMobileCardsStyle">
+/* ===== 모바일(≤760px) 카드형 업무표 · 헤더 줄바꿈 개선 ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(max-width:760px){
+  /* 헤더: 제목이 단어 중간에서 끊기지 않게(keep-all) 동기화 배지와 나란히 */
+  header.clinic{padding:9px 12px;gap:6px 9px}
+  header.clinic img{width:40px;height:40px;border-radius:9px;flex:0 0 auto}
+  header.clinic>div{flex:1 1 0;min-width:0}
+  header.clinic h1{font-size:16px;line-height:1.28;word-break:keep-all;overflow-wrap:normal;letter-spacing:-.03em;text-wrap:balance}
+  header.clinic .cloud-badge{margin-left:0;padding:5px 9px;font-size:11.5px;gap:4px}
 
+  /* 업무표: 가로로 잘리는 표 대신 카드 목록 (thead 숨김) */
+  .reservation-work-panel>.scroll:has(>.work-table){overflow:visible;background:transparent;border:0;border-radius:0;padding:0}
+  .work-table{display:block;width:100%;border-collapse:separate;border-spacing:0}
+  .work-table thead{display:none}
+  .work-table tbody{display:flex;flex-direction:column;gap:6px}
+
+  /* 날짜 머리글 */
+  #workRows>tr.work-day{display:block;margin-top:6px}
+  #workRows>tr.work-day:first-child{margin-top:0}
+  #workRows>tr.work-day>th{display:block;width:auto;padding:7px 10px;border:1px solid var(--work-card-edge);border-radius:12px;white-space:normal;overflow-wrap:anywhere;word-break:keep-all;font-size:13px;line-height:1.45;text-align:left}
+  #workRows>tr.work-day>th .work-day-count{white-space:nowrap}
+  #workRows>tr.work-day-gap{display:none}
+
+  /* 예약 카드 */
+  #workRows>tr.work-card-body{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;padding:9px 10px;border:1px solid var(--work-card-edge);border-radius:12px;background:#fff}
+  #workRows>tr.work-card-body>td{display:block;flex:1 1 100%;width:auto;min-width:0;max-width:100%;margin:0;padding:0;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:inherit;font-size:13px;line-height:1.45;text-align:left;vertical-align:top;white-space:normal}
+  #workRows>tr.work-card-body>td.work-time-cell{order:1;flex:0 0 auto;width:auto;min-width:0;padding:1px 7px;border-radius:6px!important;background:#e9f0fb!important;color:#2c4a78;font-size:13.5px;font-weight:750;line-height:1.4;white-space:nowrap;vertical-align:middle}
+  #workRows>tr.work-card-body>td.booking-name{order:2;flex:1 1 auto;width:auto;min-width:0;padding-inline-end:34px;font-size:15px;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #workRows>tr.work-card-body>td:nth-child(3){order:4;flex:1 1 100%;margin-top:3px;overflow-wrap:anywhere;word-break:keep-all}
+  #workRows>tr.work-card-body>td.work-status-cell{order:5;position:static;flex:1 1 100%;width:auto;min-width:0;margin-top:5px;padding:7px 0 0;border-top:1px dashed #d9e1ee!important}
+  #workRows>tr.work-card-body>td[colspan]{flex:1 1 100%;padding:2px 0;text-align:center;color:#66758a}
+  #workRows>tr.work-card-body .person-appointment{position:static}
+  #workRows>tr.work-card-body .manual-booking-remove{position:absolute;top:5px;right:5px;bottom:auto;width:32px;height:32px;margin:0;padding:0;display:grid;place-items:center;font-size:16px;line-height:1;color:#9aa6ba;background:transparent;border:0;border-radius:8px}
+  #workRows>tr.work-card-body .manual-booking-remove:is(:hover,:focus-visible){background:#f6e5e8;color:#9b3338}
+
+  /* 카드 안 시술·메모 줄: 구분선은 상태 줄 위 하나만 남기고 정리 */
+  #workRows>tr.work-card-body>td:nth-child(3){font-size:14px;font-weight:600;color:#2b3b52}
+  #workRows>tr.work-card-body .booking-added-note:not(.booking-reconciliation){border-top:0;margin-top:4px;padding-top:0;font-size:12px;font-weight:400;line-height:1.45;color:#5c6a7e;white-space:normal}
+  #workRows>tr.work-card-body .booking-added-note.work-treatment-sequence{border-top:0;border-inline-start:2px solid #a7b9cf;border-radius:0 7px 7px 0;padding:5px 8px;background:#f2f6fb;color:#26354a;font-weight:650}
+
+  /* 상태 구분 색은 td 대신 카드(tr)에 적용 */
+  #workRows>tr.work-card-body.desk-added,#workRows>tr.work-card-body.desk-pending{border-color:var(--yun-red)}
+  #workRows>tr.work-card-body.desk-pending{background:#fffaf0;color:#59616e;box-shadow:inset 0 0 0 1px var(--yun-red)}
+  #workRows>tr.work-card-body.missing{background:#e5f3d7;color:#294b23;border-color:#cbdcba;box-shadow:inset 4px 0 #6c9d4b}
+  #workRows>tr.work-card-body.treated{background:#eeedeb}
+  #workRows>tr.work-card-body.inactive{background:#e5e7eb;color:#666}
+  #workRows>tr.work-card-body.related-child{background:#f7f2e8;font-size:11.5px}
+  #workRows>tr.work-card-body:not(.work-moved-to):has(input[data-work-status="changed"]:checked){background:#e7e9e7;color:#565d59}
+  #workRows>tr.work-card-body.search-hit{background:#fff6d6}
+  #workRows>tr.work-card-body.desk-flash{background:#fff3c4;box-shadow:inset 0 0 0 2px #d9a23d}
+  #workRows>tr.work-now-row{display:block}
+
+  /* 상태 체크박스: 카드 전체 폭에서 줄바꿈 */
+  #workRows .work-status-checks{flex-wrap:wrap;width:auto;max-width:100%;gap:2px 12px}
+  #workRows .work-status-checks label{font-size:12.5px;min-height:32px;padding:2px 0}
+  #workRows .work-status-checks input{width:16px;height:16px}
+  #workRows .pending-work-actions{gap:6px}
+}
+@media(max-width:370px){
+  header.clinic h1{font-size:14.5px}
+  header.clinic .cloud-badge{font-size:10.5px;padding:4px 7px}
+}
+</style>
 <script id="yunLockEarly">
 (function () {
   try {
