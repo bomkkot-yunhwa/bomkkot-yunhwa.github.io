@@ -606,6 +606,85 @@ header.clinic .cloud-badge[data-state="saving"]{background:#fff3df;border-color:
 .block.stage-selected{outline:3px solid #2456b8!important;outline-offset:-1px;box-shadow:0 0 0 2px #2456b8,0 2px 8px #1e3a6b55;z-index:18!important}
 .stage-undo-notice.is-error{background:#8f2f37}
 </style>
+<style id="yunhwaStageEditUiStyle">
+/* ===== 시술 추가·수정 모달 UI 개편 (#dlg) ===== */
+#dlg.se-dialog{width:min(500px,calc(100vw - 16px));max-width:calc(100vw - 16px);max-height:calc(100dvh - 24px);padding:0;border:1px solid #d3ddec;border-radius:16px;background:#fff;color:#2b3a55;box-shadow:0 22px 60px #16233d47;overflow:hidden}
+#dlg.se-dialog[open]{display:flex;flex-direction:column}
+#dlg.se-dialog::backdrop{background:#1a24389e}
+#dlg.se-dialog #edit{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;max-height:calc(100dvh - 26px);font-family:inherit;font-size:13px;line-height:1.35;color:#2b3a55}
+#dlg.se-dialog .se-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:16px 20px 8px;flex:0 0 auto}
+#dlg.se-dialog #editTitle{margin:0;font-size:16px;line-height:1.3;font-weight:800;color:#1d2f52;letter-spacing:-.01em;overflow-wrap:anywhere}
+#dlg.se-dialog .se-top-actions{display:flex;gap:5px;flex:0 0 auto}
+#dlg.se-dialog .se-top-actions[hidden]{display:none}
+#dlg.se-dialog .se-ghost{min-height:28px;margin:0;padding:0 9px;border:1px solid #d3ddec;border-radius:7px;background:#f4f7fd;color:#3d5785;font:inherit;font-size:11.5px;font-weight:650;line-height:1;white-space:nowrap;cursor:pointer;filter:none}
+#dlg.se-dialog .se-ghost:hover{background:#e8effa;border-color:#b9cbea;filter:none}
+#dlg.se-dialog .se-body{flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:4px 20px 14px}
+#dlg.se-dialog .se-field{display:flex;flex-direction:column;gap:5px;min-width:0;margin:0}
+#dlg.se-dialog .se-labelrow{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+#dlg.se-dialog .se-label{display:block;margin:0;font-size:12px;font-weight:700;line-height:1.3;color:#485b7d;letter-spacing:.01em}
+#dlg.se-dialog .se-hint{font-size:10.5px;font-weight:500;color:#8e9bb1;white-space:nowrap;letter-spacing:-.01em}
+#dlg.se-dialog .se-input{display:block;width:100%;height:38px;margin:0;padding:0 12px;border:1px solid #d1dbec;border-radius:9px;background:#f6f8fd;color:#20335b;font:inherit;font-size:14px;font-weight:650;line-height:1;appearance:none;-webkit-appearance:none}
+#dlg.se-dialog .se-input::placeholder{color:#98a6bd;font-weight:500}
+#dlg.se-dialog .se-input:hover{border-color:#b8c8e3;background:#f2f6fd}
+#dlg.se-dialog .se-input:focus{outline:none;border-color:#6c86bd;background:#fff;box-shadow:0 0 0 3px #5c78b529}
+#dlg.se-dialog .se-input.is-invalid{border-color:#c9574f;background:#fff7f6;box-shadow:0 0 0 3px #c9574f22}
+#dlg.se-dialog .se-name-input{font-size:14.5px}
+#dlg.se-dialog .se-grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px;align-items:end}
+#dlg.se-dialog .se-time-input{font-variant-numeric:tabular-nums;letter-spacing:.03em}
+#dlg.se-dialog .se-duration-input{padding:0 8px;text-align:center;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
+#dlg.se-dialog .se-duration-input::-webkit-outer-spin-button,#dlg.se-dialog .se-duration-input::-webkit-inner-spin-button{-webkit-appearance:none;appearance:none;margin:0}
+#dlg.se-dialog .se-presets{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+#dlg.se-dialog .se-presets[hidden]{display:none}
+#dlg.se-dialog .se-duration-presets{padding-top:1px}
+#dlg.se-dialog .se-mini{min-height:27px;margin:0;padding:0 10px;border:1px solid #d3ddec;border-radius:999px;background:#f4f7fd;color:#3d5785;font:inherit;font-size:11.5px;font-weight:650;line-height:1;white-space:nowrap;cursor:pointer;filter:none}
+#dlg.se-dialog .se-mini:hover{background:#e6eefb;border-color:#b9cbea;filter:none}
+#dlg.se-dialog .se-mini[aria-pressed=true]{background:#dfe8f9;border-color:#3f5f9e;color:#1d366b;font-weight:750;box-shadow:inset 0 0 0 1px #3f5f9e}
+#dlg.se-dialog .se-pills{display:flex;flex-wrap:wrap;gap:6px}
+#dlg.se-dialog .se-pills-role .se-role{flex:1 1 0;min-width:88px}
+#dlg.se-dialog .se-pills-role .se-legacy{flex:0 1 auto}
+#dlg.se-dialog .se-pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;margin:0;padding:0 14px;border:1px solid #d1dbec;border-radius:9px;background:#f6f8fd;color:#38507a;font:inherit;font-size:13px;font-weight:650;line-height:1;white-space:nowrap;cursor:pointer;filter:none;transition:background .12s,border-color .12s,color .12s}
+#dlg.se-dialog .se-pill:hover{background:#e9f0fb;border-color:#b6c8e6;filter:none}
+#dlg.se-dialog .se-pill[aria-pressed=true]{background:#253f70;border-color:#253f70;color:#fff;font-weight:750;box-shadow:0 2px 6px #1a2f5c3b}
+#dlg.se-dialog .se-pill.se-legacy{border-style:dashed;font-size:12px;font-weight:650;padding:0 11px;min-height:34px}
+#dlg.se-dialog .se-pill.se-legacy[aria-pressed=true]{border-style:solid;background:#5c6d8d;border-color:#5c6d8d;box-shadow:none}
+#dlg.se-dialog .se-pill[hidden]{display:none}
+#dlg.se-dialog .se-dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;box-shadow:inset 0 0 0 1px #0000001f}
+#dlg.se-dialog .se-dot-p{background:#e8c35c}
+#dlg.se-dialog .se-dot-c{background:#7cc198}
+#dlg.se-dialog #editFlags.se-flags{display:flex;flex-wrap:wrap;gap:5px}
+#dlg.se-dialog #editFlags.se-flags>label{position:relative;display:inline-flex;align-items:center;gap:5px;min-height:31px;margin:0;padding:0 9px 0 7px;border:1px solid #d1dbec;border-radius:999px;background:#f6f8fd;color:#465170;font-size:12px;font-weight:600;line-height:1;white-space:nowrap;cursor:pointer;user-select:none}
+#dlg.se-dialog #editFlags.se-flags>label:hover{background:#e9f0fb;border-color:#b6c8e6}
+#dlg.se-dialog #editFlags.se-flags>label>input{position:absolute;width:1px;height:1px;margin:0;padding:0;opacity:0;pointer-events:none}
+#dlg.se-dialog #editFlags.se-flags>label::before{content:'';display:inline-grid;place-items:center;width:15px;height:15px;flex:0 0 auto;border:1.5px solid #b4c3dc;border-radius:4px;background:#fff;font-size:10px;font-weight:800;line-height:1;color:#fff}
+#dlg.se-dialog #editFlags.se-flags>label:has(input:checked){background:#dfe8f9;border-color:#3f5f9e;color:#1d366b;font-weight:750}
+#dlg.se-dialog #editFlags.se-flags>label:has(input:checked)::before{content:'✓';background:#253f70;border-color:#253f70}
+#dlg.se-dialog #editFlags.se-flags>label:has(input:focus-visible){outline:2px solid #657bb2;outline-offset:2px}
+#dlg.se-dialog #editFlags.se-flags>label:has(input:disabled){opacity:.5;cursor:not-allowed}
+#dlg.se-dialog .se-textarea{display:block;width:100%;min-height:58px;height:58px;margin:0;padding:9px 12px;border:1px solid #d1dbec;border-radius:9px;background:#f6f8fd;color:#20335b;font:inherit;font-size:13px;line-height:1.45;resize:vertical}
+#dlg.se-dialog .se-textarea::placeholder{color:#98a6bd}
+#dlg.se-dialog .se-textarea:focus{outline:none;border-color:#6c86bd;background:#fff;box-shadow:0 0 0 3px #5c78b529}
+#dlg.se-dialog .se-foot{flex:0 0 auto;display:flex;flex-direction:column;gap:7px;padding:10px 20px 16px;border-top:1px solid #e6ecf6;background:#fbfcff}
+#dlg.se-dialog #stageEditStatus{display:block;min-height:0;margin:0;padding:0;font-size:12px;line-height:1.35;font-weight:600;color:#b03a32}
+#dlg.se-dialog #stageEditStatus:empty{display:none}
+#dlg.se-dialog .se-actions.stage-edit-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0;padding:0;overflow:visible}
+#dlg.se-dialog .se-actions-left,#dlg.se-dialog .se-actions-right{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+#dlg.se-dialog .se-actions-right{margin-inline-start:auto}
+#dlg.se-dialog .se-actions .se-btn{flex:0 0 auto;min-width:0;min-height:36px;margin:0;padding:0 12px;border:1px solid #d1dbec;border-radius:9px;background:#f4f7fd;color:#314d7d;font:inherit;font-size:12.5px;font-weight:700;line-height:1;white-space:nowrap;cursor:pointer;filter:none}
+#dlg.se-dialog .se-actions .se-btn:hover{background:#e6eefb;border-color:#b6c8e6;filter:none}
+#dlg.se-dialog .se-actions .se-btn[hidden]{display:none}
+#dlg.se-dialog .se-actions .se-btn.protocol-delete{background:#fff5f4;border-color:#ecc9c5;color:#a23c35}
+#dlg.se-dialog .se-actions .se-btn.protocol-delete:hover{background:#fbe6e3;filter:none}
+#dlg.se-dialog .se-actions .se-btn.se-btn-primary{min-width:78px;background:#253f70;border-color:#253f70;color:#fff;font-size:13px;font-weight:800;box-shadow:0 2px 6px #1a2f5c3b}
+#dlg.se-dialog .se-actions .se-btn.se-btn-primary:hover{background:#1e3460;border-color:#1e3460;filter:none}
+@media(max-width:520px){
+  #dlg.se-dialog .se-head{padding:14px 14px 6px}
+  #dlg.se-dialog .se-body{padding:4px 14px 12px;gap:10px}
+  #dlg.se-dialog .se-foot{padding:9px 14px 13px}
+  #dlg.se-dialog .se-pill{min-height:38px;font-size:12.5px;padding:0 11px}
+  #dlg.se-dialog .se-actions .se-btn{min-height:38px}
+  #dlg.se-dialog .se-actions-left,#dlg.se-dialog .se-actions-right{gap:4px}
+}
+</style>
 
 <script id="yunLockEarly">
 (function () {
@@ -637,7 +716,21 @@ header.clinic .cloud-badge[data-state="saving"]{background:#fff3df;border-color:
     <button type="button" id="cloudSyncNow">지금 동기화</button>
   </div>
 </div>
-</details></main><dialog id="dlg"><form id="edit"><h3 id="editTitle"></h3><button type="button" class="booking-action" id="changeBookingProcedure">예약 시술 변경</button><button type="button" class="booking-action" id="quickNoteFromEdit">빠른 메모</button><div id="stagePresets" class="walkin-tools" hidden><button type="button" id="stagePresetToning">토닝</button><button type="button" id="stagePresetSpot">점 제거</button></div><label>시술·단계 이름<input id="editStageLabel" type="text" maxlength="80" required></label><label>단계 <select id="phase"><option value="a">마취·대기</option><option value="p">원장 시술</option><option value="c">직원 관리</option><option value="s">상담</option><option value="u">확인 필요</option></select></label><label>시작시간<input id="start" type="time" required></label><div><label for="duration">소요시간(분)</label><div class="stage-duration-field"><input id="duration" aria-label="소요시간(분)" type="number" min="1" max="600" required><div class="stage-duration-stepper"><button id="durationUp" type="button" aria-label="소요시간 5분 늘리기">▲</button><button id="durationDown" type="button" aria-label="소요시간 5분 줄이기">▼</button></div></div></div><label>상태<select id="status"><option>예정</option><option>진행 중</option><option>완료</option></select></label><label>예약 출처<select id="origin"><option value="">미지정</option><option>예약</option><option>워크인</option><option>전화예약</option><option>네이버</option></select></label><div id="editFlags" class="flags"></div><label>시술 중 메모<textarea id="visitNote" placeholder="시술 중 특이사항, 다음 단계 등"></textarea></label><div class="bar stage-edit-actions"><button type="button" id="now">지금 시작</button><button type="button" id="finish">완료</button><button type="button" id="addTreatmentFromEdit">시술 추가</button><button type="button" id="deleteExtraTreatment" class="protocol-delete">단계 삭제</button><button class="primary">저장</button><button type="button" id="closeEdit">닫기</button></div><small id="stageEditStatus" role="status"></small></form></dialog><dialog id="walkinDialog" aria-labelledby="walkinTitle">
+</details></main><dialog id="dlg" class="se-dialog" aria-labelledby="editTitle">
+<form id="edit" novalidate>
+<div class="se-head"><h3 id="editTitle"></h3><div id="stageTopActions" class="se-top-actions"><button type="button" class="se-ghost" id="changeBookingProcedure">예약 시술 변경</button><button type="button" class="se-ghost" id="quickNoteFromEdit">빠른 메모</button></div></div>
+<div class="se-body">
+<div class="se-field"><div class="se-labelrow"><label class="se-label" for="editStageLabel">시술·단계 이름</label><div id="stagePresets" class="se-presets" role="group" aria-label="빠른 시술 이름" hidden><button type="button" class="se-mini" id="stagePresetToning">토닝</button><button type="button" class="se-mini" id="stagePresetSpot">점 제거</button></div></div><input id="editStageLabel" class="se-input se-name-input" type="text" maxlength="80" placeholder="예: 토닝, 점 제거, 진정관리" autocomplete="off" required></div>
+<div class="se-field"><span class="se-label" id="stageRoleHeading">단계</span><div id="stageRoleGroup" class="se-pills se-pills-role" role="group" aria-labelledby="stageRoleHeading"><button type="button" class="se-pill se-role" data-phase="p" data-role="원장" aria-pressed="false"><i class="se-dot se-dot-p" aria-hidden="true"></i>원장</button><button type="button" class="se-pill se-role" data-phase="c" data-role="실장" aria-pressed="false"><i class="se-dot se-dot-c" aria-hidden="true"></i>실장</button><button type="button" class="se-pill se-role" data-phase="c" data-role="피부관리사" aria-pressed="false"><i class="se-dot se-dot-c" aria-hidden="true"></i>피부관리사</button><button type="button" class="se-pill se-legacy" id="stageRoleLegacy" aria-pressed="false" hidden></button></div><input type="hidden" id="phase" value="p"><input type="hidden" id="stageRole" value=""></div>
+<div class="se-field"><div class="se-grid2"><div class="se-field"><div class="se-labelrow"><label class="se-label" for="start">시작시간</label><span class="se-hint">1420 → 14:20</span></div><input id="start" class="se-input se-time-input" type="text" inputmode="numeric" maxlength="5" placeholder="14:20" autocomplete="off" spellcheck="false" required></div><div class="se-field"><label class="se-label" for="duration">소요시간(분)</label><input id="duration" class="se-input se-duration-input" aria-label="소요시간(분)" type="number" inputmode="numeric" min="1" max="600" step="5" required></div></div><div id="durationPresets" class="se-presets se-duration-presets" role="group" aria-label="소요시간 빠른 선택"><button type="button" class="se-mini" data-duration="10" aria-pressed="false">10분</button><button type="button" class="se-mini" data-duration="15" aria-pressed="false">15분</button><button type="button" class="se-mini" data-duration="20" aria-pressed="false">20분</button><button type="button" class="se-mini" data-duration="30" aria-pressed="false">30분</button><button type="button" class="se-mini" data-duration="40" aria-pressed="false">40분</button><button type="button" class="se-mini" data-duration="60" aria-pressed="false">60분</button></div></div>
+<div class="se-field"><span class="se-label" id="stageStatusHeading">상태</span><div id="statusChoices" class="se-pills" role="group" aria-labelledby="stageStatusHeading"><button type="button" class="se-pill" data-status="예정" aria-pressed="false">예정</button><button type="button" class="se-pill" data-status="진행 중" aria-pressed="false">진행 중</button><button type="button" class="se-pill" data-status="완료" aria-pressed="false">완료</button><button type="button" class="se-pill se-legacy" id="statusLegacy" aria-pressed="false" hidden></button></div><input type="hidden" id="status" value="예정"></div>
+<div class="se-field"><span class="se-label" id="stageOriginHeading">예약 출처</span><div id="originChoices" class="se-pills" role="group" aria-labelledby="stageOriginHeading"><button type="button" class="se-pill" data-origin="" aria-pressed="false">미지정</button><button type="button" class="se-pill" data-origin="예약" aria-pressed="false">예약</button><button type="button" class="se-pill" data-origin="워크인" aria-pressed="false">워크인</button><button type="button" class="se-pill" data-origin="전화예약" aria-pressed="false">전화예약</button><button type="button" class="se-pill" data-origin="네이버" aria-pressed="false">네이버</button><button type="button" class="se-pill se-legacy" id="originLegacy" aria-pressed="false" hidden></button></div><input type="hidden" id="origin" value=""></div>
+<div class="se-field"><span class="se-label">표시</span><div id="editFlags" class="flags se-flags"></div></div>
+<div class="se-field"><label class="se-label" for="visitNote">시술 중 메모</label><textarea id="visitNote" class="se-textarea" rows="2" placeholder="시술 중 특이사항, 다음 단계 등"></textarea></div>
+</div>
+<div class="se-foot"><small id="stageEditStatus" role="status"></small><div class="se-actions stage-edit-actions"><div class="se-actions-left"><button type="button" id="now" class="se-btn">지금 시작</button><button type="button" id="finish" class="se-btn">완료</button><button type="button" id="addTreatmentFromEdit" class="se-btn">시술 추가</button><button type="button" id="deleteExtraTreatment" class="se-btn protocol-delete">단계 삭제</button></div><div class="se-actions-right"><button type="button" id="closeEdit" class="se-btn">닫기</button><button type="submit" class="primary se-btn se-btn-primary">저장</button></div></div></div>
+</form>
+</dialog><dialog id="walkinDialog" aria-labelledby="walkinTitle">
   <form id="walkinForm">
     <h3 id="walkinTitle"></h3>
     <label id="walkinSelection">워크인 예약<select id="walkinCandidate"></select></label>
@@ -1239,7 +1332,7 @@ function attachScheduleVisitLayout(area,card,block,start,scale,lane,span){
     const caption=document.createElement("span");caption.className="schedule-compact-caption";
     caption.style.setProperty("--schedule-caption-max",Math.min(area.id==="timeline"?11:8,Math.floor(height))+"px");
     const patient=document.createElement("span");patient.className="schedule-compact-patient";patient.textContent=name(block.r);
-    const stage=document.createElement("span");stage.className="schedule-compact-stage";stage.textContent=maskedPatientText(block.label.replace(/\s*촬영$/,""));
+    const stage=document.createElement("span");stage.className="schedule-compact-stage";stage.textContent=maskedPatientText(stageDisplayLabel(block).replace(/\s*촬영$/,""));
     caption.append(patient,stage);card.append(caption);
   }
   card.classList.toggle("schedule-grouped",block.scheduleGrouped);
@@ -1497,8 +1590,9 @@ for(const [button,label,protocol] of [['stagePresetToning','토닝','genesis'],[
   $(button).onclick=()=>{
     if(!editing?.newStage)return;
     $('editStageLabel').value=label;
-    $('phase').value='p';
+    setStageRole('p','원장',true);
     $('duration').value=(protocol&&cfg[protocol][1])||defaultStageDuration;
+    syncDurationPresets();
   };
 }
 
@@ -1670,7 +1764,7 @@ function appendWorkTreatmentSequence(cell,row,notes){
     }
     if(highlight)item.classList.add("work-step-"+highlight);
     if(editable)item.classList.add("work-stage-chip");
-    item.textContent=maskedPatientText(label);line.append(item);
+    item.textContent=maskedPatientText((stage.role?stage.role+' ':'')+label);line.append(item);
   }
   if(editable){
     const edit=document.createElement("button");
@@ -1881,7 +1975,7 @@ function renderStageOrderDialog(){
       const movable=movableWorkStage(stage);
       const item=document.createElement('div');item.className='stage-order-item'+(movable?'':' is-fixed');item.setAttribute('role','listitem');item.dataset.stageId=stage.id;
       const num=document.createElement('span');num.className='stage-order-num';num.textContent=String(index+1);
-      const label=document.createElement('span');label.className='stage-order-label';label.textContent=maskedPatientText(stage.label||'단계');
+      const label=document.createElement('span');label.className='stage-order-label';label.textContent=maskedPatientText(stageDisplayLabel(stage)||'단계');
       const time=document.createElement('span');time.className='stage-order-time';time.textContent=fmt(stage.start)+'–'+fmt(stage.start+stage.dur)+' · '+stage.dur+'분';
       item.append(num,label,time);
       if(stage.status!=='예정'){const st=document.createElement('span');st.className='stage-order-status';st.textContent=stage.status;item.append(st);}
@@ -2136,7 +2230,7 @@ const readableScheduleScale={day:2,week:1.5};
 function name(r){const label=r.knownPatient||r.name;return $('mask').checked?maskedForDisplay(label):r.navOnly&&!r.knownPatient?masked(label):label}function render(){let date=$('date').value,allRows=typeof window.deskReady==="boolean"?merged():[...merged(),...manual];refreshPatientTextPattern(allRows,deskLog);let rr=allRows.filter(r=>r.date===date&&!r.deferredReschedule).sort((a,b)=>a.time.localeCompare(b.time));let blocks=[...applyScheduleTimeSelections(rr,[date]).flatMap(displayedStages),...(window.deskReady?pendingScheduleBlocks(deskLog,date):[]).map(b=>({...b,...over[b.id]}))];const hours=serviceWindow(date);let end=Math.max(hours.to??840,...blocks.map(b=>b.start+b.dur));let start=Math.min(hours.from??480,...blocks.map(b=>b.start)),scale=readableScheduleScale.day,tl=$('timeline');tl.replaceChildren();tl.dataset.start=start;tl.dataset.scale=scale;markOutsideHours(tl,date,start,end,scale);attachTreatmentDrop(tl,date,start,scale);const lunch=document.createElement('div');lunch.className='lunch-band';lunch.style.top=(720-start)*scale+'px';lunch.style.height=60*scale+'px';lunch.textContent='점심시간 12:00–13:00';if(showClinicLunch(date))tl.append(lunch);tl.style.height=(end-start)*scale+'px';for(let h=start;h<=end;h+=60){let el=document.createElement('div');el.className='hour';el.style.top=(h-start)*scale+'px';let sp=document.createElement('span');sp.textContent=fmt(h);el.append(sp);tl.append(el)}let sorted=blocks.filter(b=>b.start>=start).sort((a,b)=>a.start-b.start);let lanes=assignPatientLanes(sorted,start,11,'lane',scale),conflicts=0;tl.style.minWidth='0';tl.style.setProperty('--lane-span',(100/lanes)+'%');tl.style.setProperty('--ten-minute-height',(10*scale)+'px');for(let b of sorted){if(['p','s'].includes(b.phase)&&b.status!=='완료'&&!inactive(b.r)&&!treatmentComplete(b.r)&&sorted.some(x=>x!==b&&['p','s'].includes(x.phase)&&x.status!=='완료'&&!inactive(x.r)&&!treatmentComplete(x.r)&&x.start<b.start+b.dur&&b.start<x.start+x.dur))conflicts++;let el=document.createElement('div');el.className='block '+b.phase+(b.status==='완료'?' done':b.status==='진행 중'?' active':'')+(inactive(b.r)?' inactive':needsDonguibogam(b.r)?' missing':'');attachScheduleVisitLayout(tl,el,b,start,scale,b.lane,lanes);if(treatmentComplete(b.r)||b.status==='완료')el.className+=' treated';if(releasedSlot(b.r))el.className+=' released-slot';if(b.r.pending)el.className+=' desk-pending';else if(b.r.id.startsWith('desk-'))el.className+=' desk-added';
 if(b.label==='시술 확인 필요')el.classList.add('procedure-unconfirmed');el.dataset.duration=b.dur;el.dataset.blockId=b.id;el.dataset.blockRow=b.r.id;if(b.dur<10)el.className+=' short';
 const line=document.createElement('div');line.className='block-text';
-const details=[b.r.delayNotice&&delayNoticeText(b.r.delayNotice),b.label,origin(b.r),flagText(b.r).replace(/✓ 시술완료(?: · )?/,'')].filter(Boolean).join(' · ')+(visit(b.r).note?' · 메모: '+visit(b.r).note:'');
+const details=[b.r.delayNotice&&delayNoticeText(b.r.delayNotice),stageDisplayLabel(b),origin(b.r),flagText(b.r).replace(/✓ 시술완료(?: · )?/,'')].filter(Boolean).join(' · ')+(visit(b.r).note?' · 메모: '+visit(b.r).note:'');
 for(const [kind,value] of [['time',fmt(b.start)],...(b.scheduleShowName?[['name',name(b.r)]]:[]),['detail',maskedPatientText(details)]]){
   const piece=document.createElement('span');piece.className='block-'+kind+(kind==='name'?firstVisitName(b.r)+(hasArrived(b.r)?' arrived-name':''):'');piece.textContent=value;line.append(piece);
 
@@ -2161,21 +2255,157 @@ function drawNowLine(root,isToday,minute){
   line.style.top=top+'px';line.firstChild.textContent=fmt(Math.floor(minute));
 }
 setInterval(updateNowLine,1000);document.addEventListener('visibilitychange',updateNowLine);
-function stepStageDuration(value,minutes,min,max){
-  return Math.max(min,Math.min(max,Number.isFinite(value)?value+minutes:defaultStageDuration));
+function stageDisplayLabel(stage){return stage.role?stage.role+' '+stage.label:stage.label}
+function parseTimeText(value){
+  const s=String(value??'').trim().replace(/\s+/g,'');
+  if(!s)return null;
+  let h,m;
+  if(s.includes(':')){
+    const parts=s.split(':');
+    if(parts.length!==2||!/^\d{1,2}$/.test(parts[0])||!/^\d{0,2}$/.test(parts[1]))return null;
+    h=Number(parts[0]);m=parts[1]===''?0:Number(parts[1]);
+  }else if(/^\d+$/.test(s)){
+    if(s.length<=2){h=Number(s);m=0}
+    else if(s.length===3){h=Number(s.slice(0,1));m=Number(s.slice(1))}
+    else if(s.length===4){h=Number(s.slice(0,2));m=Number(s.slice(2))}
+    else return null;
+  }else return null;
+  if(!Number.isInteger(h)||!Number.isInteger(m)||m<0||m>59)return null;
+  if(h===24&&m===0)return 1440;
+  if(h<0||h>23)return null;
+  return h*60+m;
 }
-function adjustStageDuration(minutes){
-  const input=$("duration");
-  input.value=stepStageDuration(input.valueAsNumber,minutes,Number(input.min),Number(input.max));
+function normalizeStartInput(showMessage=true){
+  const input=$('start');
+  if(!input.value.trim()){input.classList.remove('is-invalid');if(showMessage)$('stageEditStatus').textContent='시작시간을 입력해 주세요.';return null}
+  const total=parseTimeText(input.value);
+  if(total===null){
+    input.classList.add('is-invalid');
+    if(showMessage)$('stageEditStatus').textContent='시작시간을 14:20 또는 1420 형식으로 입력해 주세요.';
+    return null;
+  }
+  input.classList.remove('is-invalid');
+  input.value=fmt(total);
+  if($('stageEditStatus').textContent.startsWith('시작시간'))$('stageEditStatus').textContent='';
+  return total;
 }
-$("durationUp").onclick=()=>adjustStageDuration(5);
-$("durationDown").onclick=()=>adjustStageDuration(-5);
-$("duration").addEventListener("keydown",event=>{
-  if(!["ArrowUp","ArrowDown"].includes(event.key))return;
-  event.preventDefault();
-  adjustStageDuration(event.key==="ArrowUp"?5:-5);
+const stagePhaseLabels={a:'마취·대기',p:'원장 시술',c:'직원 관리',s:'상담',u:'확인 필요'};
+function setStageRole(phase,role='',isNew=false){
+  const buttons=[...$('stageRoleGroup').querySelectorAll('.se-role')];
+  const legacy=$('stageRoleLegacy');
+  let key=phase==='p'?'원장':(phase==='c'&&(role==='실장'||role==='피부관리사')?role:'');
+  if(!key&&isNew)key=phase==='c'?'피부관리사':'원장';
+  buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.role===key)));
+  if(key){
+    $('phase').value=key==='원장'?'p':'c';
+    $('stageRole').value=key;
+    legacy.hidden=true;legacy.setAttribute('aria-pressed','false');
+  }else{
+    legacy.textContent=(stagePhaseLabels[phase]||'기존 구분')+' (기존)';
+    legacy.title='기존 단계 구분을 그대로 유지합니다';
+    legacy.hidden=false;legacy.setAttribute('aria-pressed','true');
+    $('phase').value=phase;
+    $('stageRole').value='';
+  }
+}
+function setStageStatus(status){
+  const buttons=[...$('statusChoices').querySelectorAll('.se-pill[data-status]')];
+  const legacy=$('statusLegacy');
+  const match=buttons.some(btn=>btn.dataset.status===status);
+  buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.status===status)));
+  if(match){legacy.hidden=true;legacy.setAttribute('aria-pressed','false');$('status').value=status}
+  else{legacy.textContent=(status||'상태 미지정')+' (기존)';legacy.hidden=false;legacy.setAttribute('aria-pressed','true');$('status').value=status||''}
+}
+function setStageOrigin(value){
+  const v=value??'';
+  const buttons=[...$('originChoices').querySelectorAll('.se-pill[data-origin]')];
+  const legacy=$('originLegacy');
+  const match=buttons.some(btn=>btn.dataset.origin===v);
+  buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.origin===v)));
+  if(match){legacy.hidden=true;legacy.setAttribute('aria-pressed','false')}
+  else{legacy.textContent=(v||'기존 출처')+' (기존)';legacy.hidden=false;legacy.setAttribute('aria-pressed','true')}
+  $('origin').value=v;
+}
+function syncDurationPresets(){
+  const value=Number($('duration').value);
+  for(const btn of $('durationPresets').querySelectorAll('button[data-duration]'))btn.setAttribute('aria-pressed',String(Number(btn.dataset.duration)===value));
+}
+$('stageRoleGroup').addEventListener('click',event=>{
+  const button=event.target.closest('.se-role');if(!button)return;
+  setStageRole(button.dataset.phase,button.dataset.role,false);
 });
-function openEdit(b){if(!b)return;editing=b;$('stagePresets').hidden=!b.newStage;$('editTitle').textContent=name(b.r)+' · '+(b.newStage?'시술 추가':b.label);$('editStageLabel').value=b.label;$('addTreatmentFromEdit').hidden=!!b.newStage;$('deleteExtraTreatment').hidden=!!b.newStage;$('stageEditStatus').textContent='';$('phase').value=b.phase;$('start').value=fmt(b.start);$('duration').value=b.dur;$('status').value=b.status;$('origin').value=origin(b.r);$('visitNote').value=visit(b.r).note||'';$('editFlags').replaceChildren();flags(b.r,$('editFlags'),false);if(!$('dlg').open)$('dlg').showModal()}$('edit').onsubmit=(e,chosenCompletion)=>{e.preventDefault();let v={...visit(editing.r),origin:$('origin').value===origin(editing.r)&&!visit(editing.r).origin?undefined:$('origin').value,note:$('visitNote').value};for(let c of $('editFlags').querySelectorAll('input'))v[c.dataset.flag]=c.checked;const completedAt=chosenCompletion||(e.submitter?.id==='finish'?koreaNow():null);const stage={id:editing.id,label:$('editStageLabel').value.trim(),phase:$('phase').value,start:min($('start').value),dur:+$('duration').value,status:$('status').value};if(!stage.label)return;if(!saveStageAndFollowUp(editing.r,stage,editing.newStage,completedAt&&completedAt.slice(0,10)===editing.r.date?completedAt:null)){$('stageEditStatus').textContent='시작·완료 시각이나 겹치는 단계를 확인해 주세요.';return}visits[editing.r.id]=v;store();$('dlg').close();render()};$('deleteExtraTreatment').onclick=deleteTreatmentStage;$('addTreatmentFromEdit').onclick=()=>{if(editing)openAddTreatment(editing.r)};$('now').onclick=()=>{let d=new Date();$('start').value=fmt(d.getHours()*60+d.getMinutes());$('status').value='진행 중'};$('finish').onclick=openStageCompletion;$('file').onchange=async()=>{try{await read($('file').files[0])}catch(e){$('msg').textContent=e.message}}; $('link').onclick=async()=>{try{if(!window.showOpenFilePicker)throw Error('이 브라우저에서는 파일 연결을 지원하지 않습니다. Chrome/Edge에서 파일 선택으로 불러오세요.');[handle]=await showOpenFilePicker({types:[{description:'예약 TXT',accept:{'text/plain':['.txt']}}]});await read(await handle.getFile())}catch(e){$('msg').textContent=e.message}};async function refresh(){try{if(handle)await read(await handle.getFile());else if($('file').files[0])await read($('file').files[0]);else $('msg').textContent='파일을 먼저 선택하세요.'}catch(e){$('msg').textContent='갱신 실패: '+e.message}}$('refresh').onclick=refresh;setInterval(()=>{if(handle)refresh()},10000);$('date').onchange=()=>{$('scheduleCalendar').open=false;render()};const maskPreferenceKey='yunhwa-display-mask';
+$('statusChoices').addEventListener('click',event=>{
+  const button=event.target.closest('.se-pill[data-status]');if(!button)return;
+  setStageStatus(button.dataset.status);
+});
+$('originChoices').addEventListener('click',event=>{
+  const button=event.target.closest('.se-pill[data-origin]');if(!button)return;
+  setStageOrigin(button.dataset.origin);
+});
+$('durationPresets').addEventListener('click',event=>{
+  const button=event.target.closest('button[data-duration]');if(!button)return;
+  $('duration').value=button.dataset.duration;
+  syncDurationPresets();
+});
+$('duration').addEventListener('input',syncDurationPresets);
+$('start').addEventListener('input',()=>{
+  const input=$('start');
+  const hasColon=input.value.includes(':');
+  input.value=input.value.replace(/[^\d:]/g,'').slice(0,hasColon?5:4);
+  input.classList.remove('is-invalid');
+  if($('stageEditStatus').textContent.startsWith('시작시간'))$('stageEditStatus').textContent='';
+});
+$('start').addEventListener('keydown',event=>{
+  if(event.key!=='Enter'||event.isComposing)return;
+  event.preventDefault();
+  normalizeStartInput();
+});
+$('start').addEventListener('blur',()=>{if($('start').value.trim())normalizeStartInput()});
+$('start').addEventListener('focus',()=>setTimeout(()=>{if(document.activeElement===$('start'))try{$('start').select()}catch{}},0));
+function openEdit(b){
+  if(!b)return;
+  editing=b;
+  $('stagePresets').hidden=!b.newStage;
+  $('stageTopActions').hidden=!!b.newStage;
+  $('editTitle').textContent=name(b.r)+' · '+(b.newStage?'시술 추가':b.label);
+  $('editStageLabel').value=b.label;
+  $('addTreatmentFromEdit').hidden=!!b.newStage;
+  $('deleteExtraTreatment').hidden=!!b.newStage;
+  $('stageEditStatus').textContent='';
+  $('start').classList.remove('is-invalid');
+  $('phase').value=b.phase;
+  $('stageRole').value='';
+  setStageRole(b.phase,b.role||'',!!b.newStage);
+  $('start').value=fmt(b.start);
+  $('duration').value=b.dur;
+  syncDurationPresets();
+  setStageStatus(b.status);
+  setStageOrigin(origin(b.r));
+  $('visitNote').value=visit(b.r).note||'';
+  $('editFlags').replaceChildren();
+  flags(b.r,$('editFlags'),false);
+  if(!$('dlg').open)$('dlg').showModal();
+}
+$('edit').onsubmit=(e,chosenCompletion)=>{
+  e.preventDefault();
+  if(!editing)return;
+  const label=$('editStageLabel').value.trim();
+  if(!label){$('stageEditStatus').textContent='시술·단계 이름을 입력해 주세요.';$('editStageLabel').focus();return}
+  const start=normalizeStartInput();
+  if(start===null){$('start').focus();return}
+  const dur=Number($('duration').value);
+  if(!Number.isFinite(dur)||dur<1||dur>600){$('stageEditStatus').textContent='소요시간을 1~600분 사이로 입력해 주세요.';$('duration').focus();return}
+  let v={...visit(editing.r),origin:$('origin').value===origin(editing.r)&&!visit(editing.r).origin?undefined:$('origin').value,note:$('visitNote').value};
+  for(let c of $('editFlags').querySelectorAll('input'))v[c.dataset.flag]=c.checked;
+  const completedAt=chosenCompletion||(e.submitter?.id==='finish'?koreaNow():null);
+  const stage={id:editing.id,label,phase:$('phase').value,role:$('stageRole').value||undefined,start,dur,status:$('status').value};
+  if(!saveStageAndFollowUp(editing.r,stage,editing.newStage,completedAt&&completedAt.slice(0,10)===editing.r.date?completedAt:null)){$('stageEditStatus').textContent='시작·완료 시각이나 겹치는 단계를 확인해 주세요.';return}
+  visits[editing.r.id]=v;store();$('dlg').close();render();
+};
+$('deleteExtraTreatment').onclick=deleteTreatmentStage;
+$('addTreatmentFromEdit').onclick=()=>{if(editing)openAddTreatment(editing.r)};
+$('now').onclick=()=>{let d=new Date();$('start').value=fmt(d.getHours()*60+d.getMinutes());$('start').classList.remove('is-invalid');setStageStatus('진행 중')};
+$('finish').onclick=openStageCompletion;$('file').onchange=async()=>{try{await read($('file').files[0])}catch(e){$('msg').textContent=e.message}}; $('link').onclick=async()=>{try{if(!window.showOpenFilePicker)throw Error('이 브라우저에서는 파일 연결을 지원하지 않습니다. Chrome/Edge에서 파일 선택으로 불러오세요.');[handle]=await showOpenFilePicker({types:[{description:'예약 TXT',accept:{'text/plain':['.txt']}}]});await read(await handle.getFile())}catch(e){$('msg').textContent=e.message}};async function refresh(){try{if(handle)await read(await handle.getFile());else if($('file').files[0])await read($('file').files[0]);else $('msg').textContent='파일을 먼저 선택하세요.'}catch(e){$('msg').textContent='갱신 실패: '+e.message}}$('refresh').onclick=refresh;setInterval(()=>{if(handle)refresh()},10000);$('date').onchange=()=>{$('scheduleCalendar').open=false;render()};const maskPreferenceKey='yunhwa-display-mask';
 function readMaskPreference(storageName){
   try{return window[storageName]?.getItem(maskPreferenceKey)??null}catch{return null}
 }
@@ -4911,10 +5141,10 @@ function renderWeek(){
       const second=document.createElement('span');
       second.className='week-card-detail';
       const delay=b.r.delayNotice?delayNoticeText(b.r.delayNotice):"";
-      second.textContent=maskedPatientText([delay,b.label,state.note&&'메모: '+state.note].filter(Boolean).join(' · '));
+      second.textContent=maskedPatientText([delay,stageDisplayLabel(b),state.note&&'메모: '+state.note].filter(Boolean).join(' · '));
       card.append(first,second);
       appendTimelineCancelAction(card,b.r);
-      card.title=[fmt(b.start)+' '+name(b.r),b.label,b.status==='진행 중'?b.status:'',delay,b.r.reservationMoveNote].filter(Boolean).join(' · ');
+      card.title=[fmt(b.start)+' '+name(b.r),stageDisplayLabel(b),b.status==='진행 중'?b.status:'',delay,b.r.reservationMoveNote].filter(Boolean).join(' · ');
       bindScheduleQuickBooking(card,b);
       makeTreatmentDraggable(card,b,date,scale,blocks);
       area.append(card);
@@ -5486,7 +5716,7 @@ function openStageCompletion(){
 }
 function confirmStageCompletion(at){
   completionDialog.close();
-  $('status').value='완료';
+  setStageStatus('완료');
   $('edit').onsubmit({preventDefault(){}},at);
 }
 $('stageCompletionYes').onclick=()=>confirmStageCompletion(completionNow);
