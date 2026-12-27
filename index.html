@@ -686,38 +686,49 @@ header.clinic .cloud-badge[data-state="saving"]{background:#fff3df;border-color:
 }
 </style>
 <style id="yunhwaMenuPresetStyle">
-/* ===== 메뉴·패키지 프리셋 / 가격 표시(기본 숨김) / 회차 / 원장 베드 중복 ===== */
+/* ===== 메뉴·패키지 프리셋 / 단품·패키지 이용중 토글 / 가격 표시(기본 숨김) / 원장 베드 중복 ===== */
 #dlg.se-dialog #menuPresetField[hidden]{display:none}
-.menu-pick-cats{display:flex;flex-direction:column;gap:5px}
-.menu-cat{display:flex;align-items:flex-start;gap:6px}
-.menu-cat-label{flex:0 0 auto;min-width:62px;padding-top:6px;font-size:10.5px;font-weight:750;line-height:1.2;color:#6b7c99;letter-spacing:-.02em;white-space:nowrap}
-.menu-cat-chips{display:flex;flex-wrap:wrap;gap:4px;flex:1 1 auto;min-width:0}
-.menu-chip{display:inline-flex;align-items:center;gap:4px;min-height:27px;margin:0;padding:0 9px;border:1px solid #d3ddec;border-radius:999px;background:#f4f7fd;color:#3d5785;font:inherit;font-size:11.5px;font-weight:650;line-height:1;white-space:nowrap;cursor:pointer;filter:none}
+#dlg.se-dialog .se-labelrow.menu-topline{align-items:center;flex-wrap:wrap;gap:4px 8px}
+.menu-pkg-toggle{display:inline-flex;align-items:center;gap:2px;flex:0 0 auto;padding:2px;border:1px solid #d3ddec;border-radius:9px;background:#edf2fb}
+.menu-pkg-btn{min-height:26px;margin:0;padding:0 9px;border:0;border-radius:7px;background:transparent;color:#485b7d;font:inherit;font-size:11px;font-weight:700;line-height:1;white-space:nowrap;cursor:pointer;filter:none}
+.menu-pkg-btn:hover{background:#e1eaf8;filter:none}
+.menu-pkg-btn[aria-pressed=true]{background:#253f70;color:#fff;font-weight:800;box-shadow:0 1px 4px #1a2f5c3b}
+.menu-pkg-btn[aria-pressed=true]:hover{background:#1e3460;filter:none}
+.menu-pkg-btn[aria-disabled=true]{opacity:.42;cursor:default}
+.menu-pkg-btn[aria-disabled=true]:hover{background:transparent}
+.menu-pick-cats{display:flex;flex-wrap:wrap;align-items:center;gap:4px 3px;min-width:0}
+.menu-cat{display:inline-flex;align-items:center;gap:3px;flex:0 0 auto}
+.menu-cat-label{flex:0 0 auto;display:inline-flex;align-items:center;height:24px;margin:0 1px 0 2px;padding:0;font-size:9.5px;font-weight:800;line-height:1;color:#7f90ab;letter-spacing:-.02em;white-space:nowrap}
+.menu-chip{display:inline-flex;align-items:center;gap:4px;min-height:25px;margin:0;padding:0 7px;border:1px solid #d3ddec;border-radius:999px;background:#f4f7fd;color:#3d5785;font:inherit;font-size:10.5px;font-weight:650;line-height:1;white-space:nowrap;cursor:pointer;filter:none}
 .menu-chip:hover{background:#e6eefb;border-color:#b9cbea;filter:none}
 .menu-chip[aria-pressed=true]{background:#253f70;border-color:#253f70;color:#fff;font-weight:750;box-shadow:0 2px 6px #1a2f5c3b}
 .menu-chip[aria-pressed=true]:hover{background:#1e3460;filter:none}
 .menu-chip .menu-chip-price{font-size:10px;font-weight:600;opacity:.78}
 .menu-chip[aria-pressed=true] .menu-chip-price{opacity:.92;color:#dce6fb}
-.menu-round-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.menu-round-row{display:flex;align-items:center;flex-wrap:nowrap;gap:5px;min-width:0}
 .menu-round-row[hidden]{display:none}
-.menu-round-row .se-label{flex:0 0 auto}
-.menu-round-chips{display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;padding-bottom:2px;max-width:100%;flex:1 1 200px;min-width:0}
+.menu-round-label{flex:0 0 auto;font-size:11px;font-weight:750;line-height:1.2;color:#485b7d;letter-spacing:.01em}
+.menu-round-row .menu-round-chips{display:flex;flex-wrap:nowrap;gap:3px;overflow-x:auto;padding-bottom:1px;max-width:100%;flex:1 1 200px;min-width:0}
 .menu-round-chips[hidden]{display:none}
-.menu-round-chips .menu-chip{flex:0 0 auto;min-height:25px;padding:0 8px;font-size:10.5px}
-.menu-round-input-wrap{display:inline-flex;align-items:center;gap:3px;flex:0 0 auto;font-size:11px;font-weight:650;color:#485b7d}
-#menuRoundInput{width:44px;min-height:27px;margin:0;padding:0 4px;border:1px solid #d1dbec;border-radius:8px;background:#f6f8fd;text-align:center;font:inherit;font-size:12px;font-weight:700;color:#20335b;-moz-appearance:textfield;appearance:textfield}
+.menu-round-chips .menu-chip{flex:0 0 auto;min-height:23px;padding:0 6px;font-size:10px}
+.menu-round-input-wrap{display:inline-flex;align-items:center;gap:3px;flex:0 0 auto;font-size:10.5px;font-weight:650;color:#485b7d}
+#menuRoundInput{width:40px;min-height:24px;margin:0;padding:0 3px;border:1px solid #d1dbec;border-radius:8px;background:#f6f8fd;text-align:center;font:inherit;font-size:11.5px;font-weight:700;color:#20335b;-moz-appearance:textfield;appearance:textfield}
 #menuRoundInput::-webkit-outer-spin-button,#menuRoundInput::-webkit-inner-spin-button{-webkit-appearance:none;appearance:none;margin:0}
-.menu-plan-preview{margin-top:1px;padding:7px 10px;border:1px solid #dbe5f5;border-radius:9px;background:#f3f7fe;color:#2c4570;font-size:11.5px;font-weight:600;line-height:1.45;overflow-wrap:anywhere}
+.menu-plan-preview{margin-top:1px;padding:6px 9px;border:1px solid #dbe5f5;border-radius:9px;background:#f3f7fe;color:#2c4570;font-size:11px;font-weight:600;line-height:1.45;overflow-wrap:anywhere}
 .menu-plan-preview[hidden]{display:none}
-.menu-plan-hint{margin:0;font-size:11.5px;font-weight:650;line-height:1.4;color:#a14813}
+.menu-plan-hint{margin:0;font-size:11px;font-weight:650;line-height:1.4;color:#a14813}
 .menu-plan-hint[hidden]{display:none}
 .menu-plan-hint.is-blocked{color:#b03a32}
 .menu-variant-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
 .menu-variant-row[hidden]{display:none}
-.menu-variant-label{margin-right:2px}
+.menu-variant-label{margin-right:2px;font-size:11px;font-weight:750;color:#485b7d}
+.menu-rf-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0}
+.menu-rf-row[hidden]{display:none}
+.menu-chip.menu-rf-toggle{border-style:dashed;border-color:#9fb6dd;background:#fff;color:#314d7d;font-weight:700}
+.menu-chip.menu-rf-toggle[aria-pressed=true]{border-style:solid;background:#253f70;border-color:#253f70;color:#fff}
 /* walkinDialog(예약 추가) — .se-dialog 밖 */
 .menu-pick{display:flex;flex-direction:column;gap:5px;margin:2px 0 8px}
-.menu-pick-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.menu-pick-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 8px}
 .menu-pick-title{font-size:12px;font-weight:750;color:#485b7d}
 .menu-pick-hint{font-size:10.5px;color:#8e9bb1}
 /* 업무표 · 타임라인 가격 꼬리표 */
@@ -735,8 +746,9 @@ header.clinic .cloud-badge[data-state="saving"]{background:#fff3df;border-color:
 .menu-admin-head .menu-admin-name{flex:1 1 150px;font-weight:700;min-width:120px}
 .menu-admin-head .menu-admin-cat{flex:0 1 110px;min-width:80px}
 .menu-admin-price-wrap{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:#485b7d}
-.menu-admin-price-wrap input{width:92px}
+.menu-admin-price-wrap input{width:76px}
 .menu-admin-price-hidden{font-size:11px;font-weight:650;color:#8e9bb1;padding:0 4px}
+.menu-admin-hidden-note{margin:4px 0 0;font-size:11px;font-weight:650;line-height:1.35;color:#7a6a3e}
 .menu-admin-sess{display:inline-flex;align-items:center;gap:3px;margin:0;font-size:11.5px;color:#485b7d}
 .menu-admin-sess input{width:52px}
 .menu-admin-save,.menu-admin-delete{padding:5px 9px;font-size:11.5px;font-weight:700}
@@ -779,11 +791,11 @@ header.clinic .cloud-badge[data-state="saving"]{background:#fff3df;border-color:
 <details id="deskHistoryPanel" class="history-panel"><summary>전달 및 처리 이력 <small id="deskHistoryTime"></small></summary><div id="deskHistory"></div></details></section><div class="reservation-workspace"><div class="panel reservation-schedule-panel"><div class="schedule-heading"><div class="schedule-title-line"><strong id="selectedDayLabel" aria-live="polite"></strong><h2 class="schedule-title" id="scheduleTitle">스케줄 표</h2></div><div class="view-switch" role="group" aria-label="시간표 보기"><button type="button" id="dayViewButton" aria-pressed="true">일간</button><button type="button" id="weekViewButton" aria-pressed="false">주간</button></div><div class="schedule-date-group"><div class="schedule-date-nav"><div class="schedule-date-actions"><nav class="clinic-week" aria-label="스케줄 날짜 선택"><button type="button" id="clinicWeekToday" aria-label="오늘 날짜로 이동" title="오늘로 이동">오늘</button><button type="button" id="clinicWeekPrev" aria-label="이전 주">‹</button><div id="clinicWeekDays"></div><button type="button" id="clinicWeekNext" aria-label="다음 주">›</button></nav><details id="scheduleCalendar" class="schedule-calendar"><summary id="calendarToggle" aria-label="달력에서 날짜 선택" title="달력에서 날짜 선택">📅</summary><label>날짜 선택<input type="date" id="date"></label></details><button type="button" id="toggleChecklist" aria-controls="navReview" aria-expanded="false" aria-label="동의보감 확인 목록 열기" title="동의보감 확인 목록 열기">💡</button></div></div></div></div><div id="summary" hidden></div><div class="schedule-summary-space" aria-hidden="true"></div><div class="schedule-controls"><a class="work-table-jump" href="#workTableTitle">▤ 예약 업무표로 이동</a><div class="bar legend"><span class="a">마취·대기</span><span class="p">원장 시술</span><span class="c">직원 관리</span><span class="s">상담</span><span class="u">확인 필요</span></div></div><div class="timeline-toolbar"><div class="walkin-tools" role="group" aria-label="워크인 예약"><button type="button" id="walkin-add-schedule" aria-label="워크인 추가">+</button><button type="button" id="walkin-edit-schedule" aria-label="워크인 수정">Edit</button><button type="button" id="walkin-done-schedule" aria-label="워크인 시술완료">Done</button></div></div><div class="workgrid checklist-collapsed" id="scheduleGrid"><div id="scheduleScroll" class="scroll"><div id="untimedKakaoBookings" aria-live="polite"></div><div id="dayTimelineView"><div id="timeline" class="timeline"></div></div><div id="weekTimelineView" hidden><div id="weekTimeline"></div></div></div><aside class="rightlist"><h3>동의보감 입력 · 확인 체크리스트</h3><div id="navReview"></div></aside></div></div><section class="panel reservation-work-panel" aria-labelledby="workTableTitle"><div class="work-heading"><div class="work-title-line"><h2 id="workTableTitle">예약 업무표</h2><span class="work-search"><input type="search" id="patientSearch" placeholder="환자 검색 · 이름·전화 끝4자리·시술·시각" aria-label="업무표 환자 검색" autocomplete="off" spellcheck="false"><button type="button" id="patientSearchClear" aria-label="검색어 지우기" title="검색어 지우기" hidden>×</button><span id="patientSearchCount" class="work-search-count" aria-live="polite"></span></span><button id="workQuickAdd" class="work-quick-add" type="button">예약 추가</button></div><div class="work-heading-meta"><div class="booking-legend" aria-label="예약표 색상 안내"><span><i class="swatch added" aria-hidden="true"></i>당일 추가·변경</span><span><i class="swatch pending" aria-hidden="true"></i>확인 대기</span><span><i class="swatch treated" aria-hidden="true"></i>시술완료</span><span><i class="swatch naver" aria-hidden="true"></i>동의보감 미등록</span></div></div></div><div class="work-intro-space" aria-hidden="true"></div><div class="scroll"><table class="work-table"><thead><tr><th>예약</th><th>이름</th><th>예약·시술내용</th><th>상태</th></tr></thead><tbody id="workRows"></tbody></table></div><div class="booking-display-options"><label class="archive-toggle"><input type="checkbox" id="showHiddenBookings"> 선택한 날짜의 숨긴 예약 표시</label><label class="archive-toggle"><input type="checkbox" id="mask"> 환자 이름 가리기</label><label class="archive-toggle price-toggle"><input type="checkbox" id="priceToggle" autocomplete="off"> 가격 표시</label></div></section></div><details id="protocolAdmin" class="panel admin-settings"><summary>관리자 영역 · 시술 소요시간 설정 (분)</summary><div id="protocolEditor"><div id="protocols"></div><div class="protocol-toolbar"><button type="button" id="addProtocol">시술 추가</button><button type="button" id="syncProtocols" class="protocol-save">동기화</button></div><p id="protocolStatus" role="status"></p></div>
 <div id="menuAdmin" class="menu-admin">
   <h3>메뉴 · 패키지 프리셋</h3>
-  <p class="muted menu-admin-desc">예약·시술 추가 창의 메뉴 칩과 원클릭 단계 세트입니다. 저장하면 원내 동기화(main_state)로 모든 PC에 반영됩니다. 가격은 아래 <strong>가격 표시</strong>를 체크할 때만 화면에 나타납니다.</p>
+  <p class="muted menu-admin-desc">예약·시술 추가 창의 메뉴 칩과 단품/패키지 토글, 원클릭 단계 세트입니다. 저장하면 원내 동기화(main_state)로 모든 PC에 반영됩니다. 가격은 아래 <strong>가격 표시</strong>를 체크할 때만 화면에 나타납니다.</p>
   <div id="menuAdminList"></div>
   <div class="protocol-toolbar"><button type="button" id="addMenuPreset" class="protocol-save">메뉴 추가</button><button type="button" id="resetMenuPresets">기본 메뉴로 되돌리기</button></div>
   <p id="menuAdminStatus" role="status"></p>
-  <datalist id="menuCategoryOptions"><option value="토닝·패키지"></option><option value="기본관리"></option><option value="리프팅·단품"></option></datalist>
+  <datalist id="menuCategoryOptions"><option value="토닝·조합"></option><option value="기본관리"></option><option value="리프팅·단품"></option></datalist>
 </div>
 <div id="cloudAdminBox" class="cloud-admin">
   <h3>실시간 동기화 · 데이터 반영</h3>
@@ -799,10 +811,11 @@ header.clinic .cloud-badge[data-state="saving"]{background:#fff3df;border-color:
 <div class="se-head"><h3 id="editTitle"></h3><div id="stageTopActions" class="se-top-actions"><button type="button" class="se-ghost" id="changeBookingProcedure">예약 시술 변경</button><button type="button" class="se-ghost" id="quickNoteFromEdit">빠른 메모</button></div></div>
 <div class="se-body">
 <div class="se-field" id="menuPresetField" hidden>
-<div class="se-labelrow"><span class="se-label" id="menuPresetHeading">메뉴·패키지 빠른 선택</span><span class="se-hint">누르면 이름·단계·시간이 채워집니다</span></div>
+<div class="se-labelrow menu-topline"><span class="se-label" id="menuPresetHeading">메뉴·패키지 빠른 선택</span><div id="menuPackageToggle" class="menu-pkg-toggle" role="group" aria-label="패키지 이용 여부"><button type="button" class="menu-pkg-btn" data-package="0" aria-pressed="true">단품 (패키지 아님)</button><button type="button" class="menu-pkg-btn" data-package="1" aria-pressed="false">패키지 이용중</button></div></div>
+<div id="menuRoundRow" class="menu-round-row" hidden><span class="menu-round-label">회차</span><div id="menuRoundChips" class="menu-round-chips" role="group" aria-label="회차 빠른 선택"></div><span class="menu-round-input-wrap"><span>직접</span><input id="menuRoundInput" type="number" inputmode="numeric" min="1" max="99" step="1" aria-label="회차"><span id="menuRoundTotal">/10</span></span></div>
 <div id="menuPresetChips" class="menu-pick-cats" role="group" aria-labelledby="menuPresetHeading"></div>
-<div id="menuVariantRow" class="se-presets menu-variant-row" role="group" aria-label="회차 종류 선택" hidden></div>
-<div id="menuRoundRow" class="menu-round-row" hidden><span class="se-label">회차</span><div id="menuRoundChips" class="se-presets menu-round-chips" role="group" aria-label="회차 빠른 선택"></div><span class="menu-round-input-wrap"><span>직접</span><input id="menuRoundInput" type="number" inputmode="numeric" min="1" max="99" step="1" aria-label="회차"><span id="menuRoundTotal">/10</span></span></div>
+<div id="menuVariantRow" class="menu-variant-row" role="group" aria-label="회차 종류 선택" hidden></div>
+<div id="menuRfRow" class="menu-rf-row" hidden><button type="button" id="menuRfToggle" class="menu-chip menu-rf-toggle" aria-pressed="false">+ 퓨라셀 고주파 함께</button></div>
 <div id="menuPlanPreview" class="menu-plan-preview" hidden></div>
 <p id="menuPlanHint" class="menu-plan-hint" role="status" hidden></p>
 </div>
@@ -824,7 +837,7 @@ header.clinic .cloud-badge[data-state="saving"]{background:#fff3df;border-color:
       <label>환자 이름<input id="walkinName" type="text" maxlength="40"></label>
       <label id="walkinDateField">날짜<input id="walkinDate" type="date"></label>
       <label>시간<input id="walkinTime" type="time"></label>
-      <label>초진·재진<select id="walkinVisitType"><option value="">미확인</option><option>초진</option><option>재진</option></select></label><label>시술·예약 내용<input id="walkinProcedure" type="text" maxlength="120"></label><div class="quick-treatment-options" role="group" aria-label="자주 쓰는 시술" data-procedure-input="walkinProcedure"></div><div id="walkinMenuPick" class="menu-pick"><div class="menu-pick-head"><span class="menu-pick-title">메뉴·패키지 빠른 선택</span><span class="menu-pick-hint">누르면 예약 내용에 들어갑니다</span></div><div id="walkinMenuChips" class="menu-pick-cats" role="group" aria-label="메뉴·패키지 빠른 선택"></div><div id="walkinMenuVariants" class="menu-variant-row" role="group" aria-label="회차 종류 선택" hidden></div><div id="walkinMenuRounds" class="menu-round-chips" role="group" aria-label="회차 빠른 선택" hidden></div><p id="walkinMenuHint" class="menu-plan-hint" role="status" hidden></p></div><button type="button" class="booking-action" id="walkinManageProtocols">시술 목록 관리</button><p class="reservation-time-preview" id="walkinTimePreview" role="status" hidden></p>
+      <label>초진·재진<select id="walkinVisitType"><option value="">미확인</option><option>초진</option><option>재진</option></select></label><label>시술·예약 내용<input id="walkinProcedure" type="text" maxlength="120"></label><div class="quick-treatment-options" role="group" aria-label="자주 쓰는 시술" data-procedure-input="walkinProcedure"></div><div id="walkinMenuPick" class="menu-pick"><div class="menu-pick-head"><span class="menu-pick-title">메뉴·패키지 빠른 선택</span><div id="walkinMenuPackageToggle" class="menu-pkg-toggle" role="group" aria-label="패키지 이용 여부"><button type="button" class="menu-pkg-btn" data-package="0" aria-pressed="true">단품 (패키지 아님)</button><button type="button" class="menu-pkg-btn" data-package="1" aria-pressed="false">패키지 이용중</button></div></div><div id="walkinMenuRoundRow" class="menu-round-row" hidden><span class="menu-round-label">회차</span><div id="walkinMenuRounds" class="menu-round-chips" role="group" aria-label="회차 빠른 선택"></div></div><div id="walkinMenuChips" class="menu-pick-cats" role="group" aria-label="메뉴·패키지 빠른 선택"></div><div id="walkinMenuVariants" class="menu-variant-row" role="group" aria-label="회차 종류 선택" hidden></div><div id="walkinMenuRfRow" class="menu-rf-row" hidden><button type="button" id="walkinMenuRfToggle" class="menu-chip menu-rf-toggle" aria-pressed="false">+ 퓨라셀 고주파 함께</button></div><p id="walkinMenuHint" class="menu-plan-hint" role="status" hidden></p></div><button type="button" class="booking-action" id="walkinManageProtocols">시술 목록 관리</button><p class="reservation-time-preview" id="walkinTimePreview" role="status" hidden></p>
     </div>
     <p id="walkinError" role="status"></p>
     <div class="bar walkin-dialog-actions"><button type="submit" id="walkinSave" class="protocol-save">저장</button><button type="button" id="walkinClose">닫기</button></div>
@@ -957,13 +970,20 @@ header.clinic .cloud-badge[data-state="saving"]{background:#fff3df;border-color:
 </div>
 <script id="yunhwaMenuPresetScript">
 /* ============================================================
-   봄꽃한의원 예약판 · 메뉴·패키지 프리셋 / 가격 표시(기본 숨김)
-   / 회차 / 원장 시술베드 1개 중복 경고
-   - 메뉴 프리셋은 main_state(menuPresets)로 원내 동기화됩니다.
+   봄꽃한의원 예약판 · 메뉴·패키지 프리셋 / 단품·패키지 토글(회차)
+   / 가격 표시(기본 숨김) / 원장 시술베드 1개 중복 경고
+   - 메뉴 칩은 토닝·조합 / 기본관리 / 리프팅·단품 핵심 메뉴만 슬림하게 보여줍니다.
+   - 패키지 여부는 메뉴와 분리된 [단품 (패키지 아님) | 패키지 이용중] 토글로 고릅니다.
+     · 단품: 회차 숨김  · 패키지 이용중: 회차(1/10~10/10) 선택
+     · 환자 예약 내용에 '10회' 또는 '3/10' 같은 패키지 표시가 있으면 패키지 이용중으로 시작합니다.
+   - 리프팅 칩(슈링크·아이슈링크·볼뉴머·아이볼뉴머)을 고르면 '+ 퓨라셀 고주파 함께' 토글이 붙습니다.
+   - 메뉴 프리셋은 main_state(menuPresets·menuPresetsRev)로 원내 동기화됩니다.
    - 가격은 화면 아래 '가격 표시'를 체크할 때만 화면에 나타납니다.
    ============================================================ */
-const MENU_CATEGORY_ORDER = ['토닝·패키지', '기본관리', '리프팅·단품'];
+const MENU_CATEGORY_ORDER = ['토닝·조합', '기본관리', '리프팅·단품'];
 const MENU_ROLES = ['원장', '실장', '피부관리사'];
+const MENU_PRESETS_REV = 2;
+const MENU_LEGACY_PRESET_IDS = ['dual-10', 'dual-diamang-10', 'dual-placenta-10', 'eye-rf'];
 const MENU_MOISTURE_CONFLICT_TEXT = '같은 날 수분관리와 고주파(기본탄력관리)는 함께 시술할 수 없습니다 — 고주파 크림 유분';
 
 function ms(label, role, dur) { return { label: label, role: role, dur: dur }; }
@@ -976,35 +996,59 @@ function defaultMenuPresets() {
   const rf = function (target, dur) { return [ms(target, '원장', dur), ms('기본탄력관리', '피부관리사', 30)]; };
   const rfWarn = '고주파 크림 유분 때문에 같은 날 기본수분관리(수분)와 함께 시술할 수 없습니다.';
   return [
-    { id: 'dual', name: '듀얼토닝', category: '토닝·패키지', price: 65000, sessions: null, steps: dualSteps.slice(), note: '제네시스 듀얼토닝 단품 (1회)', builtin: true },
-    { id: 'dual-10', name: '듀얼토닝 10회', category: '토닝·패키지', price: 560000, sessions: 10, steps: dualSteps.slice(), note: '듀얼토닝 10회 패키지', builtin: true },
-    { id: 'dual-diamang', name: '듀얼토닝 + 디아망', category: '토닝·패키지', price: null, sessions: null, steps: diamangSteps.slice(), note: '디아망 약침을 퓨라셀 어븀야그 레이저로 딜리버리 후 초음파 흡수', builtin: true },
-    { id: 'dual-diamang-10', name: '듀얼토닝 + 디아망 10회', category: '토닝·패키지', price: null, sessions: 10, steps: diamangSteps.slice(), note: '듀얼토닝 + 디아망 10회 패키지', builtin: true },
-    { id: 'dual-placenta', name: '듀얼토닝 + 태반', category: '토닝·패키지', price: null, sessions: null, steps: placentaSteps.slice(), note: '태반 약침 · 디아망과 단가 동일 (혈관 확장용)', builtin: true },
-    { id: 'dual-placenta-10', name: '듀얼토닝 + 태반 10회', category: '토닝·패키지', price: null, sessions: 10, steps: placentaSteps.slice(), note: '듀얼토닝 + 태반 10회 패키지', builtin: true },
-    { id: 'dual-mix-10', name: '듀얼토닝 + 기본수분5·디아망5 (10회)', category: '토닝·패키지', price: null, sessions: 10, steps: moistureMixSteps.slice(), note: '10회 중 기본수분 5회 + 디아망 5회 — 방문 시 회차 종류 선택',
+    /* ---- 토닝·조합 (핵심 칩 4개) ---- */
+    { id: 'dual', name: '듀얼토닝', category: '토닝·조합', price: 65000, packagePrice: 560000, sessions: 10, steps: dualSteps.slice(),
+      note: '제네시스 듀얼토닝 — 단품 1회 또는 10회 패키지', builtin: true },
+    { id: 'dual-diamang', name: '듀얼토닝 + 디아망', category: '토닝·조합', price: null, packagePrice: null, sessions: null, steps: diamangSteps.slice(),
+      note: '디아망 약침을 퓨라셀 어븀야그 레이저로 딜리버리 후 초음파 흡수', builtin: true },
+    { id: 'dual-placenta', name: '듀얼토닝 + 태반', category: '토닝·조합', price: null, packagePrice: null, sessions: null, steps: placentaSteps.slice(),
+      note: '태반 약침 · 디아망과 단가 동일 (혈관 확장용)', builtin: true },
+    { id: 'dual-mix-10', name: '듀얼토닝 + 수분5·디아망5', category: '토닝·조합', price: null, packagePrice: null, sessions: 10, packageOnly: true, steps: moistureMixSteps.slice(),
+      note: '10회 패키지 — 방문 시 회차 종류(기본수분 회차 / 디아망 회차) 선택', packageNote: true,
+      aliases: ['듀얼토닝 + 기본수분5·디아망5 (10회)', '듀얼토닝 + 기본수분5·디아망5'],
       variants: [
         { key: 'moisture', label: '기본수분 회차', memoName: '듀얼토닝 + 기본수분', steps: moistureMixSteps.slice() },
         { key: 'diamang', label: '디아망 회차', memoName: '듀얼토닝 + 디아망', steps: diamangSteps.slice() }
       ] },
-    { id: 'basic-moisture', name: '기본수분관리', category: '기본관리', price: 55000, sessions: null, steps: [ms('기본수분관리', '피부관리사', 30)], note: '퓨라셀 초음파 관리 (기본수분)' },
-    { id: 'basic-elastic', name: '기본탄력관리', category: '기본관리', price: 55000, sessions: null, steps: [ms('기본탄력관리', '피부관리사', 30)], note: '퓨라셀 고주파 팁 · 따뜻한 고주파 열로 탄력', conflict: 'moisture', warn: rfWarn },
-    { id: 'shrink', name: '슈링크', category: '리프팅·단품', price: 150000, sessions: null, steps: [ms('슈링크', '원장', 20)], note: '슈링크 300샷', builtin: true },
-    { id: 'shrink-eye', name: '아이슈링크', category: '리프팅·단품', price: null, sessions: null, steps: [ms('아이슈링크', '원장', 20)], note: '아이슈링크 (아이팁)' },
-    { id: 'volnewmer', name: '볼뉴머', category: '리프팅·단품', price: 440000, sessions: null, steps: [ms('볼뉴머', '원장', 20)], note: '볼뉴머 300샷', builtin: true },
-    { id: 'volnewmer-eye', name: '아이볼뉴머', category: '리프팅·단품', price: 300000, sessions: null, steps: [ms('아이볼뉴머', '원장', 20)], note: '아이볼뉴머 200샷' },
-    { id: 'konda', name: 'K온다', category: '리프팅·단품', price: 100000, sessions: null, steps: [ms('K온다', '원장', 20)], note: 'K온다 지방분해 리프팅' },
-    { id: 'mijuran', name: '미주란', category: '리프팅·단품', price: 130000, sessions: null, steps: [ms('미주란', '원장', 20)], note: '미주란 2cc 초음파 흡수' },
-    { id: 'radiju', name: '라디쥬', category: '리프팅·단품', price: 220000, sessions: null, steps: [ms('라디쥬', '원장', 20)], note: '라디쥬 3.5cc 초음파 흡수' },
-    { id: 'co2', name: 'CO₂ 프락셀', category: '리프팅·단품', price: 150000, sessions: null, steps: [ms('CO₂ 프락셀', '원장', 30), ms('진정·후처치', '피부관리사', 20)], note: 'CO₂ 프락셀 풀페이스 1회 · 마취 40분은 따로 추가', builtin: true },
-    { id: 'shrink-rf', name: '슈링크 + 퓨라셀 고주파', category: '리프팅·단품', price: null, sessions: null, steps: rf('슈링크', 20), note: '리프팅 + 퓨라셀 고주파 탄력 패키지 템플릿 (가격·횟수는 관리자 영역에서 조정)', conflict: 'moisture', warn: rfWarn },
-    { id: 'volnewmer-rf', name: '볼뉴머 + 퓨라셀 고주파', category: '리프팅·단품', price: null, sessions: null, steps: rf('볼뉴머', 20), note: '리프팅 + 퓨라셀 고주파 탄력 패키지 템플릿', conflict: 'moisture', warn: rfWarn },
-    { id: 'eye-rf', name: '아이슈링크/아이볼뉴머 + 퓨라셀 고주파', category: '리프팅·단품', price: null, sessions: null, steps: rf('아이슈링크', 20), note: '눈가 리프팅 + 퓨라셀 고주파 탄력 패키지 템플릿', conflict: 'moisture', warn: rfWarn,
-      variants: [
-        { key: 'eye-shrink', label: '아이슈링크', memoName: '아이슈링크 + 퓨라셀 고주파', steps: rf('아이슈링크', 20) },
-        { key: 'eye-volnewmer', label: '아이볼뉴머', memoName: '아이볼뉴머 + 퓨라셀 고주파', steps: rf('아이볼뉴머', 20) }
-      ] }
+    /* ---- 기본관리 (핵심 칩 2개) ---- */
+    { id: 'basic-moisture', name: '기본수분', category: '기본관리', price: 55000, packagePrice: null, sessions: null, steps: [ms('기본수분관리', '피부관리사', 30)],
+      note: '퓨라셀 초음파 관리 (기본수분)', aliases: ['기본수분관리'] },
+    { id: 'basic-elastic', name: '기본탄력(고주파)', category: '기본관리', price: 55000, packagePrice: null, sessions: null, steps: [ms('기본탄력관리', '피부관리사', 30)],
+      note: '퓨라셀 고주파 팁 · 따뜻한 고주파 열로 탄력', conflict: 'moisture', warn: rfWarn, aliases: ['기본탄력관리'] },
+    /* ---- 리프팅·단품 (핵심 칩 8개) — 고주파 함께는 아래 숨김 프리셋을 토글로 붙입니다 ---- */
+    { id: 'shrink', name: '슈링크', category: '리프팅·단품', price: 150000, packagePrice: null, sessions: null, steps: [ms('슈링크', '원장', 20)], note: '슈링크 300샷', builtin: true, rfPresetId: 'shrink-rf' },
+    { id: 'shrink-eye', name: '아이슈링크', category: '리프팅·단품', price: null, packagePrice: null, sessions: null, steps: [ms('아이슈링크', '원장', 20)], note: '아이슈링크 (아이팁)', rfPresetId: 'shrink-eye-rf' },
+    { id: 'volnewmer', name: '볼뉴머', category: '리프팅·단품', price: 440000, packagePrice: null, sessions: null, steps: [ms('볼뉴머', '원장', 20)], note: '볼뉴머 300샷', builtin: true, rfPresetId: 'volnewmer-rf' },
+    { id: 'volnewmer-eye', name: '아이볼뉴머', category: '리프팅·단품', price: 300000, packagePrice: null, sessions: null, steps: [ms('아이볼뉴머', '원장', 20)], note: '아이볼뉴머 200샷', rfPresetId: 'volnewmer-eye-rf' },
+    { id: 'konda', name: 'K온다', category: '리프팅·단품', price: 100000, packagePrice: null, sessions: null, steps: [ms('K온다', '원장', 20)], note: 'K온다 지방분해 리프팅' },
+    { id: 'mijuran', name: '미주란', category: '리프팅·단품', price: 130000, packagePrice: null, sessions: null, steps: [ms('미주란', '원장', 20)], note: '미주란 2cc 초음파 흡수' },
+    { id: 'radiju', name: '라디쥬', category: '리프팅·단품', price: 220000, packagePrice: null, sessions: null, steps: [ms('라디쥬', '원장', 20)], note: '라디쥬 3.5cc 초음파 흡수' },
+    { id: 'co2', name: 'CO₂ 프락셀', category: '리프팅·단품', price: 150000, packagePrice: null, sessions: null, steps: [ms('CO₂ 프락셀', '원장', 30), ms('진정·후처치', '피부관리사', 20)],
+      note: 'CO₂ 프락셀 풀페이스 1회 · 마취 40분은 따로 추가', builtin: true },
+    /* ---- 숨김 보조 프리셋: 리프팅 칩의 '+ 퓨라셀 고주파 함께' 토글·예약 내용 자동 계획용 (칩 목록엔 안 보임) ---- */
+    { id: 'shrink-rf', name: '슈링크 + 퓨라셀 고주파', category: '리프팅·단품', price: null, packagePrice: null, sessions: null, steps: rf('슈링크', 20),
+      note: '리프팅 + 퓨라셀 고주파 탄력 패키지 템플릿 (가격·횟수는 관리자 영역에서 조정)', conflict: 'moisture', warn: rfWarn, chipHidden: true, rfFor: 'shrink' },
+    { id: 'shrink-eye-rf', name: '아이슈링크 + 퓨라셀 고주파', category: '리프팅·단품', price: null, packagePrice: null, sessions: null, steps: rf('아이슈링크', 20),
+      note: '눈가 리프팅 + 퓨라셀 고주파 탄력 패키지 템플릿', conflict: 'moisture', warn: rfWarn, chipHidden: true, rfFor: 'shrink-eye' },
+    { id: 'volnewmer-rf', name: '볼뉴머 + 퓨라셀 고주파', category: '리프팅·단품', price: null, packagePrice: null, sessions: null, steps: rf('볼뉴머', 20),
+      note: '리프팅 + 퓨라셀 고주파 탄력 패키지 템플릿', conflict: 'moisture', warn: rfWarn, chipHidden: true, rfFor: 'volnewmer' },
+    { id: 'volnewmer-eye-rf', name: '아이볼뉴머 + 퓨라셀 고주파', category: '리프팅·단품', price: null, packagePrice: null, sessions: null, steps: rf('아이볼뉴머', 20),
+      note: '눈가 리프팅 + 퓨라셀 고주파 탄력 패키지 템플릿', conflict: 'moisture', warn: rfWarn, chipHidden: true, rfFor: 'volnewmer-eye' }
   ];
+}
+
+/* 이전 버전(20개 기본 목록)에서 저장된 프리셋을 새 슬림 기본 메뉴로 자동 교체하기 위한 판별 */
+function menuPresetsAreLegacy(list) {
+  if (!Array.isArray(list)) return false;
+  return list.some(function (p) {
+    return p && (MENU_LEGACY_PRESET_IDS.indexOf(p.id) >= 0 || p.category === '토닝·패키지');
+  });
+}
+function normalizeMenuPresets(list, rev) {
+  if (!Array.isArray(list) || !list.length) return defaultMenuPresets();
+  if (rev === MENU_PRESETS_REV) return list;
+  if (menuPresetsAreLegacy(list)) return defaultMenuPresets();
+  return list.filter(Boolean);
 }
 
 function menuNormText(s) {
@@ -1036,7 +1080,28 @@ function menuActiveSteps(preset, variantKey) {
   });
 }
 
-/* 예약 내용(memo)이 메뉴 프리셋 이름과 같으면 그 메뉴의 단계로 자동 계획을 만든다.
+function menuPackageTotal(preset) {
+  const s = preset && Number(preset.sessions);
+  return s > 0 ? s : 10;
+}
+function menuCanRf(preset) { return !!(preset && preset.rfPresetId); }
+function menuRfPresetFor(preset) { return preset && preset.rfPresetId ? menuPresetById(preset.rfPresetId) : null; }
+function menuPriceFor(preset, pkg) {
+  if (!preset) return null;
+  const raw = pkg ? preset.packagePrice : preset.price;
+  return raw == null ? null : raw;
+}
+/* 선택한 메뉴 + 변형 + '+ 퓨라셀 고주파 함께' 토글을 합친 단계 목록 */
+function menuStepsFor(preset, variantKey, rfOn) {
+  const steps = menuActiveSteps(preset, variantKey);
+  if (!rfOn || !menuCanRf(preset)) return steps;
+  const rfPreset = menuRfPresetFor(preset);
+  const rfSteps = rfPreset ? menuActiveSteps(rfPreset, '') : [{ label: '기본탄력관리', role: '피부관리사', dur: 30 }];
+  const extra = rfSteps.length > 1 ? rfSteps.slice(1) : rfSteps;
+  return steps.concat(extra);
+}
+
+/* 예약 내용(memo)이 메뉴 프리셋 이름(또는 별칭)과 같으면 그 메뉴의 단계로 자동 계획을 만든다.
    builtin 표시 메뉴는 기존 basePlan 프로토콜 엔진이 그대로 처리한다. */
 function menuMemoPlan(memo) {
   if (!Array.isArray(menuPresets) || !menuPresets.length) return null;
@@ -1053,10 +1118,13 @@ function menuMemoPlan(memo) {
       if (v && v.memoName && menuNormText(v.memoName) === key) hits.push({ preset: p, variant: v, score: 1600 + key.length });
     }
     if (p.builtin) continue;
-    const nameKey = menuNormText(p.name);
-    if (!nameKey) continue;
-    if (key === nameKey) hits.push({ preset: p, variant: null, score: 2000 + nameKey.length });
-    else if (nameKey.length >= 3 && key.indexOf(nameKey) >= 0) hits.push({ preset: p, variant: null, score: 400 + nameKey.length });
+    const nameKeys = [p.name].concat(Array.isArray(p.aliases) ? p.aliases : []);
+    for (const nm of nameKeys) {
+      const nameKey = menuNormText(nm);
+      if (!nameKey) continue;
+      if (key === nameKey) hits.push({ preset: p, variant: null, score: 2000 + nameKey.length });
+      else if (nameKey.length >= 3 && key.indexOf(nameKey) >= 0) hits.push({ preset: p, variant: null, score: 400 + nameKey.length });
+    }
   }
   if (!hits.length) return null;
   hits.sort(function (a, b) { return b.score - a.score; });
@@ -1064,6 +1132,86 @@ function menuMemoPlan(memo) {
   const steps = menuActiveSteps(hit.preset, hit.variant ? hit.variant.key : '');
   if (!steps.length) return null;
   return { preset: hit.preset, variant: hit.variant, steps: steps, round: parsed.round, price: hit.preset.price == null ? null : hit.preset.price };
+}
+
+/* 텍스트 안에서 메뉴 프리셋 찾기 (긴 이름 우선, 숨김 고주파 프리셋은 기본 리프팅 메뉴 + rf:true 로 변환) */
+function menuPresetHitFromText(text) {
+  const key = menuNormText(text);
+  if (!key) return null;
+  const cand = [];
+  const presets = Array.isArray(menuPresets) ? menuPresets : [];
+  for (const p of presets) {
+    if (!p || !p.name) continue;
+    const names = [p.name].concat(Array.isArray(p.aliases) ? p.aliases : []);
+    for (const nm of names) {
+      const nk = menuNormText(nm);
+      if (nk && key.indexOf(nk) >= 0) cand.push({ preset: p, variantKey: '', len: nk.length });
+    }
+    for (const v of (Array.isArray(p.variants) ? p.variants : [])) {
+      if (!v) continue;
+      for (const nm of [v.memoName, v.label]) {
+        const nk = menuNormText(nm);
+        if (nk && key.indexOf(nk) >= 0) cand.push({ preset: p, variantKey: v.key, len: nk.length });
+      }
+    }
+  }
+  if (!cand.length) return null;
+  cand.sort(function (a, b) { return b.len - a.len; });
+  const top = cand[0];
+  if (top.preset.chipHidden && top.preset.rfFor) {
+    const base = menuPresetById(top.preset.rfFor);
+    if (!base) return null;
+    return { preset: base, variantKey: '', rf: true };
+  }
+  if (top.preset.chipHidden) return null;
+  return { preset: top.preset, variantKey: top.variantKey || '', rf: false };
+}
+
+/* 예약 내용에서 패키지 표시(예: '3/10', '10회')를 찾는다 */
+function parseMenuPackageHint(text) {
+  const raw = String(text == null ? '' : text);
+  const slash = /(?:^|[^\d])(\d{1,2})\s*\/\s*(\d{1,2})(?!\d)/.exec(raw);
+  if (slash) {
+    const n = Number(slash[1]), total = Number(slash[2]);
+    if (n >= 1 && total >= 2 && total <= 20 && n <= total) return { round: { n: n, total: total }, total: total };
+  }
+  const hoe = /(?:^|[^\d])(\d{1,2})\s*회(?!\s*(?:차|째))/.exec(raw);
+  if (hoe) {
+    const total = Number(hoe[1]);
+    if (total >= 2 && total <= 30) return { round: null, total: total };
+  }
+  return null;
+}
+/* 환자 예약(예약 내용·시술 단계)에 이미 패키지 표시가 있는지 → 있으면 패키지 이용중으로 시작 */
+function menuRowPackageHint(row) {
+  if (!row) return null;
+  const texts = [];
+  try { const bp = typeof bookingProcedure === 'function' ? bookingProcedure(row) : ''; if (bp) texts.push(bp); } catch (e) {}
+  if (row.memo) texts.push(row.memo);
+  if (row.treatmentPlan) texts.push(row.treatmentPlan);
+  try {
+    for (const s of (displayedStages(row) || [])) {
+      if (!s) continue;
+      if (s.round) texts.push((s.menuName || s.label || '') + ' ' + s.round);
+      else if (/\d\s*\/\s*\d|\d+\s*회/.test(String(s.label || ''))) texts.push(s.label);
+    }
+  } catch (e) {}
+  const seen = {};
+  for (const t of texts) {
+    const text = String(t || '').trim();
+    if (!text || seen[text]) continue;
+    seen[text] = 1;
+    const hint = parseMenuPackageHint(text);
+    if (!hint) continue;
+    const hit = menuPresetHitFromText(text);
+    if (!hit) continue;
+    /* '1/6' 같은 날짜 표기를 패키지 회차로 잘못 읽지 않도록 회차 총수는 그 메뉴의 패키지 회차와 같을 때만 인정한다 */
+    if (hint.total && hint.total !== menuPackageTotal(hit.preset)) continue;
+    hint.text = text;
+    hint.hit = hit;
+    return hint;
+  }
+  return null;
 }
 
 /* ---------- 가격 표시 (기본 숨김) ---------- */
@@ -1128,6 +1276,24 @@ function menuMemoConflictText(memo) {
   const text = String(memo || '');
   return /수분/.test(text) && /탄력|고주파/.test(text) ? MENU_MOISTURE_CONFLICT_TEXT : '';
 }
+/* 예약 추가(워크인) 저장 가드: 메모 자체 + 같은 환자 같은 날 다른 예약의 수분↔고주파 충돌까지 확인 */
+function menuWalkinConflict(patient, date, memo, excludeId) {
+  const own = menuMemoConflictText(memo);
+  if (own) return own;
+  const elastic = /탄력|고주파/.test(String(memo || ''));
+  const moisture = /수분/.test(String(memo || ''));
+  if (!elastic && !moisture) return '';
+  if (!patient || !date) return '';
+  let others = [];
+  try {
+    others = (typeof merged === 'function' ? merged() : []).filter(function (r) {
+      return r && r.id !== excludeId && r.name === patient && r.date === date && !inactive(r);
+    });
+  } catch (e) { others = []; }
+  if (elastic && others.some(menuRowHasMoisture)) return MENU_MOISTURE_CONFLICT_TEXT;
+  if (moisture && others.some(menuRowHasElastic)) return MENU_MOISTURE_CONFLICT_TEXT;
+  return '';
+}
 
 /* ---------- 메뉴 칩 UI (모달·예약 추가 공용) ---------- */
 function buildMenuChipGroups(container, onPick) {
@@ -1137,22 +1303,25 @@ function buildMenuChipGroups(container, onPick) {
   const showPrice = priceVisible();
   const extra = [];
   for (const p of presets) {
+    if (p && p.chipHidden) continue;
     if (p && p.category && MENU_CATEGORY_ORDER.indexOf(p.category) < 0 && extra.indexOf(p.category) < 0) extra.push(p.category);
   }
   const cats = MENU_CATEGORY_ORDER.concat(extra);
   let count = 0;
   for (const cat of cats) {
-    const list = presets.filter(function (p) { return p && (p.category || '기타') === cat; });
+    const list = presets.filter(function (p) { return p && !p.chipHidden && (p.category || '기타') === cat; });
     if (!list.length) continue;
-    const row = document.createElement('div');
-    row.className = 'menu-cat';
-    row.dataset.menuCategory = cat;
+    /* 분류 캡션은 첫 메뉴 칩과 한 묶음(lead)으로 두어 캡션만 줄 끝에 남지 않게 한다 */
+    const lead = document.createElement('span');
+    lead.className = 'menu-cat';
+    lead.dataset.menuCategory = cat;
     const label = document.createElement('span');
     label.className = 'menu-cat-label';
     label.textContent = cat;
-    const chips = document.createElement('div');
-    chips.className = 'menu-cat-chips';
-    for (const preset of list) {
+    lead.append(label);
+    container.append(lead);
+    for (let i = 0; i < list.length; i++) {
+      const preset = list[i];
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'menu-chip';
@@ -1172,11 +1341,9 @@ function buildMenuChipGroups(container, onPick) {
       }
       if (preset.note || preset.warn) btn.title = preset.warn || preset.note;
       btn.onclick = function () { onPick(preset); };
-      chips.append(btn);
+      if (i === 0) lead.append(btn); else container.append(btn);
       count++;
     }
-    row.append(label, chips);
-    container.append(row);
   }
   if (!count) {
     const empty = document.createElement('span');
@@ -1186,50 +1353,140 @@ function buildMenuChipGroups(container, onPick) {
   }
 }
 
-/* ---------- #dlg 시술 추가 모달 ---------- */
-let menuPickState = null;
-
-function resetMenuPickState() {
-  menuPickState = null;
-  const vr = document.getElementById('menuVariantRow'); if (vr) { vr.hidden = true; vr.replaceChildren(); }
-  const rr = document.getElementById('menuRoundRow'); if (rr) rr.hidden = true;
-  const pv = document.getElementById('menuPlanPreview'); if (pv) { pv.hidden = true; pv.textContent = ''; }
-  const hint = document.getElementById('menuPlanHint'); if (hint) { hint.hidden = true; hint.textContent = ''; hint.classList.remove('is-blocked'); }
-  const chips = document.getElementById('menuPresetChips');
-  if (chips) for (const b of chips.querySelectorAll('.menu-chip')) b.setAttribute('aria-pressed', 'false');
-}
-
-function renderModalMenuChips() {
-  const box = document.getElementById('menuPresetChips');
-  if (!box) return;
-  buildMenuChipGroups(box, pickMenuPresetInModal);
-  if (menuPickState && menuPresetById(menuPickState.presetId)) {
-    const preset = menuPresetById(menuPickState.presetId);
-    menuPickState.steps = menuActiveSteps(preset, menuPickState.variantKey);
-    menuPickState.price = preset.price == null ? null : preset.price;
-    menuPickState.conflict = preset.conflict || '';
-    menuPickState.warn = preset.warn || '';
-    renderMenuPickExtras();
-  } else {
-    resetMenuPickState();
+/* 회차 칩(1/10~10/10) 공용 렌더러 */
+function renderRoundChips(o) {
+  const total = o.total || 10;
+  if (o.totalEl) o.totalEl.textContent = '/' + total;
+  if (o.chipsBox) {
+    o.chipsBox.replaceChildren();
+    for (let n = 1; n <= total; n++) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'menu-chip menu-round'; b.dataset.round = String(n);
+      b.textContent = n + '/' + total;
+      b.setAttribute('aria-pressed', String(!!o.round && o.round.n === n));
+      b.onclick = function () { o.onPick(o.round && o.round.n === n ? null : { n: n, total: total }); };
+      o.chipsBox.append(b);
+    }
+  }
+  if (o.input) {
+    o.input.max = String(total);
+    if (document.activeElement !== o.input) o.input.value = o.round ? String(o.round.n) : '';
   }
 }
 
-function pickMenuPresetInModal(preset) {
+/* 단품 / 패키지 이용중 토글 상태 표시 (두 버튼) */
+function renderMenuPackageToggle(boxId, pkg, lockSingle) {
+  const box = document.getElementById(boxId);
+  if (!box) return;
+  for (const b of box.querySelectorAll('.menu-pkg-btn')) {
+    if (b.dataset.package === '1') { b.setAttribute('aria-pressed', String(!!pkg)); b.removeAttribute('aria-disabled'); }
+    else { b.setAttribute('aria-pressed', String(!pkg)); if (lockSingle) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled'); }
+  }
+}
+
+/* ---------- #dlg 시술 추가 모달 ---------- */
+let menuPickState = null;
+let menuPkgMode = false;
+let menuRfOn = false;
+let menuPendingRound = null;
+
+function resetMenuPickState() {
+  menuPickState = null;
+  menuPkgMode = false;
+  menuRfOn = false;
+  menuPendingRound = null;
+  renderMenuPickExtras();
+}
+
+function syncMenuPickDerived() {
+  if (!menuPickState) return;
+  const preset = menuPresetById(menuPickState.presetId);
+  if (!preset) return;
+  const rfOn = !!(menuRfOn && menuCanRf(preset));
+  const rfPreset = rfOn ? menuRfPresetFor(preset) : null;
+  menuPickState.rf = rfOn;
+  menuPickState.steps = menuStepsFor(preset, menuPickState.variantKey, rfOn);
+  menuPickState.conflict = (rfOn && rfPreset && rfPreset.conflict) ? rfPreset.conflict : (preset.conflict || '');
+  menuPickState.warn = (rfOn && rfPreset && rfPreset.warn) ? rfPreset.warn : (preset.warn || '');
+  menuPickState.presetName = (rfOn && rfPreset && rfPreset.name) ? rfPreset.name : preset.name;
+  const priceSource = (rfOn && rfPreset) ? rfPreset : preset;
+  menuPickState.price = menuPriceFor(priceSource, menuPkgMode);
+  menuPickState.unitPrice = menuPriceFor(priceSource, false);
+  menuPickState.packagePrice = menuPriceFor(priceSource, true);
+}
+
+function renderModalMenuChips(applyRowHint) {
+  const box = document.getElementById('menuPresetChips');
+  if (!box) return;
+  buildMenuChipGroups(box, function (preset) { pickMenuPresetInModal(preset); });
+  if (applyRowHint) applyModalMenuPackageHint();
+  if (menuPickState && menuPresetById(menuPickState.presetId)) {
+    const preset = menuPresetById(menuPickState.presetId);
+    if (preset.packageOnly) menuPkgMode = true;
+    if (!menuCanRf(preset)) menuRfOn = false;
+    if (!menuPkgMode) menuPickState.round = null;
+    syncMenuPickDerived();
+  }
+  renderMenuPickExtras();
+}
+
+/* 환자 예약 내용에 패키지 표시(3/10, 10회 등)가 있으면 패키지 이용중으로 시작하고 해당 메뉴를 채운다 */
+function applyModalMenuPackageHint() {
+  if (!editing || !editing.r || !editing.newStage) return;
+  const hint = menuRowPackageHint(editing.r);
+  if (!hint) return;
+  menuPkgMode = true;
+  if (hint.round) menuPendingRound = hint.round;
+  if (hint.hit && hint.hit.preset) {
+    pickMenuPresetInModal(hint.hit.preset, { variantKey: hint.hit.variantKey, round: hint.round, rf: hint.hit.rf });
+  } else {
+    renderMenuPickExtras();
+  }
+}
+
+function pickMenuPresetInModal(preset, opts) {
   if (!preset || !editing || !editing.newStage) return;
+  opts = opts || {};
   const variants = Array.isArray(preset.variants) ? preset.variants : [];
-  const keepVariant = menuPickState && menuPickState.presetId === preset.id ? menuPickState.variantKey : '';
-  const variant = variants.length ? menuVariantOf(preset, keepVariant) : null;
-  const steps = menuActiveSteps(preset, variant ? variant.key : '');
-  if (!steps.length) return;
-  const total = Number(preset.sessions) > 0 ? Number(preset.sessions) : 10;
-  const keepRound = menuPickState && menuPickState.presetId === preset.id && menuPickState.round && menuPickState.total === total ? menuPickState.round : null;
+  const same = !!(menuPickState && menuPickState.presetId === preset.id);
+  const wantVariant = opts.variantKey != null && opts.variantKey !== '' ? opts.variantKey : (same ? menuPickState.variantKey : '');
+  const variant = variants.length ? menuVariantOf(preset, wantVariant) : null;
+  let total = menuPackageTotal(preset);
+  let round = null;
+  if (same && menuPickState.round && menuPickState.total === total) round = menuPickState.round;
+  if (opts.round) { round = opts.round; if (opts.round.total) total = opts.round.total; }
+  if (!round && menuPendingRound && menuPendingRound.total === total) round = menuPendingRound;
+  if (preset.packageOnly) menuPkgMode = true;
+  if (!menuPkgMode) round = null;
+  menuRfOn = !!(menuCanRf(preset) && ((same && menuRfOn) || opts.rf));
+  menuPendingRound = null;
   menuPickState = {
     presetId: preset.id, presetName: preset.name, variantKey: variant ? variant.key : '',
-    round: keepRound, total: total, steps: steps,
-    price: preset.price == null ? null : preset.price,
-    conflict: preset.conflict || '', warn: preset.warn || ''
+    round: round, total: total
   };
+  syncMenuPickDerived();
+  applyMenuPickToForm();
+  renderMenuPickExtras();
+}
+
+function setMenuPackageMode(pkg) {
+  const preset = menuPickState ? menuPresetById(menuPickState.presetId) : null;
+  if (!pkg && preset && preset.packageOnly) pkg = true;
+  menuPkgMode = !!pkg;
+  if (!menuPkgMode) {
+    if (menuPickState) menuPickState.round = null;
+    menuPendingRound = null;
+  }
+  if (menuPickState) { syncMenuPickDerived(); applyMenuPickToForm(); }
+  renderMenuPickExtras();
+}
+
+function setMenuRf(on) {
+  if (!menuPickState) return;
+  const preset = menuPresetById(menuPickState.presetId);
+  if (!menuCanRf(preset)) return;
+  menuRfOn = !!on;
+  syncMenuPickDerived();
   applyMenuPickToForm();
   renderMenuPickExtras();
 }
@@ -1237,7 +1494,8 @@ function pickMenuPresetInModal(preset) {
 function menuPickLabelText() {
   if (!menuPickState) return '';
   const step = menuPickState.steps[0] || { label: '' };
-  return step.label + (menuPickState.round ? ' ' + menuPickState.round.n + '/' + menuPickState.total : '');
+  const round = menuPkgMode ? menuPickState.round : null;
+  return step.label + (round ? ' ' + round.n + '/' + round.total : '');
 }
 
 function applyMenuPickToForm() {
@@ -1257,23 +1515,21 @@ function renderMenuPickExtras() {
   if (chips) {
     for (const b of chips.querySelectorAll('.menu-chip')) b.setAttribute('aria-pressed', String(!!preset && b.dataset.menuId === preset.id));
   }
+  renderMenuPackageToggle('menuPackageToggle', menuPkgMode, !!(preset && preset.packageOnly));
+
   const variantRow = document.getElementById('menuVariantRow');
   const roundRow = document.getElementById('menuRoundRow');
+  const rfRow = document.getElementById('menuRfRow');
+  const rfBtn = document.getElementById('menuRfToggle');
   const preview = document.getElementById('menuPlanPreview');
   const hint = document.getElementById('menuPlanHint');
-  if (!preset || !menuPickState) {
-    if (variantRow) { variantRow.hidden = true; variantRow.replaceChildren(); }
-    if (roundRow) roundRow.hidden = true;
-    if (preview) { preview.hidden = true; preview.textContent = ''; }
-    if (hint) { hint.hidden = true; hint.textContent = ''; hint.classList.remove('is-blocked'); }
-    return;
-  }
-  const variants = Array.isArray(preset.variants) ? preset.variants : [];
+
   if (variantRow) {
-    if (variants.length > 1) {
+    const variants = preset && Array.isArray(preset.variants) ? preset.variants : [];
+    if (preset && variants.length > 1) {
       variantRow.replaceChildren();
       const lab = document.createElement('span');
-      lab.className = 'se-label menu-variant-label';
+      lab.className = 'menu-variant-label';
       lab.textContent = '회차 종류';
       variantRow.append(lab);
       for (const v of variants) {
@@ -1284,7 +1540,7 @@ function renderMenuPickExtras() {
         b.onclick = function () {
           if (!menuPickState) return;
           menuPickState.variantKey = v.key;
-          menuPickState.steps = menuActiveSteps(preset, v.key);
+          syncMenuPickDerived();
           applyMenuPickToForm();
           renderMenuPickExtras();
         };
@@ -1293,51 +1549,70 @@ function renderMenuPickExtras() {
       variantRow.hidden = false;
     } else { variantRow.hidden = true; variantRow.replaceChildren(); }
   }
-  if (roundRow) {
-    roundRow.hidden = false;
-    const total = menuPickState.total || 10;
-    const totalEl = document.getElementById('menuRoundTotal');
-    if (totalEl) totalEl.textContent = '/' + total;
-    const roundChips = document.getElementById('menuRoundChips');
-    if (roundChips) {
-      roundChips.replaceChildren();
-      for (let n = 1; n <= total; n++) {
-        const b = document.createElement('button');
-        b.type = 'button'; b.className = 'menu-chip menu-round'; b.dataset.round = String(n);
-        b.textContent = n + '/' + total;
-        b.setAttribute('aria-pressed', String(!!menuPickState.round && menuPickState.round.n === n));
-        b.onclick = function () {
-          if (!menuPickState) return;
-          menuPickState.round = menuPickState.round && menuPickState.round.n === n ? null : { n: n, total: total };
-          applyMenuPickToForm();
-          renderMenuPickExtras();
-        };
-        roundChips.append(b);
+
+  if (rfRow) {
+    if (preset && menuCanRf(preset)) {
+      rfRow.hidden = false;
+      if (rfBtn) {
+        rfBtn.setAttribute('aria-pressed', String(!!menuRfOn));
+        rfBtn.textContent = '+ 퓨라셀 고주파 함께';
+        rfBtn.setAttribute('aria-label', preset.name + ' + 퓨라셀 고주파 함께');
       }
-    }
-    const input = document.getElementById('menuRoundInput');
-    if (input) {
-      input.max = String(total);
-      if (document.activeElement !== input) input.value = menuPickState.round ? String(menuPickState.round.n) : '';
+    } else {
+      rfRow.hidden = true;
+      if (rfBtn) rfBtn.setAttribute('aria-pressed', 'false');
     }
   }
+
+  if (roundRow) {
+    if (menuPkgMode) {
+      roundRow.hidden = false;
+      renderRoundChips({
+        chipsBox: document.getElementById('menuRoundChips'),
+        totalEl: document.getElementById('menuRoundTotal'),
+        input: document.getElementById('menuRoundInput'),
+        total: menuPickState ? menuPickState.total : (menuPendingRound ? menuPendingRound.total : 10),
+        round: menuPickState ? menuPickState.round : menuPendingRound,
+        onPick: function (round) {
+          if (menuPickState) { menuPickState.round = round; syncMenuPickDerived(); applyMenuPickToForm(); }
+          else menuPendingRound = round;
+          renderMenuPickExtras();
+        }
+      });
+    } else {
+      roundRow.hidden = true;
+    }
+  }
+
   if (preview) {
-    const steps = menuPickState.steps;
-    const totalDur = steps.reduce(function (a, s) { return a + (Number(s.dur) || 0); }, 0);
-    const seq = steps.map(function (s, i) {
-      return s.label + (i === 0 && menuPickState.round ? ' ' + menuPickState.round.n + '/' + menuPickState.total : '') + ' (' + s.role + ' ' + s.dur + '분)';
-    }).join(' → ');
-    let text = steps.length > 1 ? '단계 ' + steps.length + '개 · 총 ' + totalDur + '분 — ' + seq : seq;
-    if (priceVisible()) text += preset.price != null && Number(preset.price) > 0 ? ' · ' + fmtMenuPrice(preset.price) : ' · 가격 미정';
-    preview.textContent = text;
-    preview.hidden = false;
+    if (!preset || !menuPickState) {
+      preview.hidden = true; preview.textContent = '';
+    } else {
+      const steps = menuPickState.steps;
+      const totalDur = steps.reduce(function (a, s) { return a + (Number(s.dur) || 0); }, 0);
+      const round = menuPkgMode ? menuPickState.round : null;
+      const seq = steps.map(function (s, i) {
+        return s.label + (i === 0 && round ? ' ' + round.n + '/' + round.total : '') + ' (' + s.role + ' ' + s.dur + '분)';
+      }).join(' → ');
+      let text = steps.length > 1 ? '단계 ' + steps.length + '개 · 총 ' + totalDur + '분 — ' + seq : seq;
+      if (priceVisible()) {
+        const price = menuPickState.price;
+        if (price != null && Number(price) > 0) text += (menuPkgMode ? ' · 패키지 ' : ' · ') + fmtMenuPrice(price);
+        else text += ' · 가격 미정';
+      }
+      preview.textContent = text;
+      preview.hidden = false;
+    }
   }
   if (hint) {
-    const conflict = editing && editing.r ? menuPickConflict(editing.r, menuPickState) : '';
-    const warn = menuPickState.warn || '';
-    if (conflict) { hint.textContent = '⚠ ' + conflict; hint.hidden = false; hint.classList.add('is-blocked'); }
-    else if (warn) { hint.textContent = '※ ' + warn; hint.hidden = false; hint.classList.remove('is-blocked'); }
-    else { hint.hidden = true; hint.textContent = ''; hint.classList.remove('is-blocked'); }
+    if (!preset || !menuPickState) { hint.hidden = true; hint.textContent = ''; hint.classList.remove('is-blocked'); }
+    else {
+      const conflict = editing && editing.r ? menuPickConflict(editing.r, menuPickState) : '';
+      const warn = menuPickState.warn || '';
+      if (conflict) { hint.textContent = '⚠ ' + conflict; hint.hidden = false; hint.classList.add('is-blocked'); }
+      else if (warn) { hint.textContent = '※ ' + warn; hint.hidden = false; hint.classList.remove('is-blocked'); }
+      else { hint.hidden = true; hint.textContent = ''; hint.classList.remove('is-blocked'); }
+    }
   }
 }
 
@@ -1361,7 +1636,7 @@ function saveMenuStageSequence(row, stages) {
     if (k === 0 && menuPickState) {
       if (menuPickState.price != null && Number(menuPickState.price) > 0) stage.menuPrice = Number(menuPickState.price);
       stage.menuName = menuPickState.presetName || '';
-      if (menuPickState.round) stage.round = menuPickState.round.n + '/' + menuPickState.round.total;
+      if (menuPkgMode && menuPickState.round) stage.round = menuPickState.round.n + '/' + menuPickState.round.total;
     }
     if (!saveTreatmentSequence(row, stage, true)) { over = previous; return null; }
     const placed = plan(row).find(function (b) { return b.id === stage.id; });
@@ -1374,14 +1649,27 @@ function saveMenuStageSequence(row, stages) {
 
 /* ---------- 예약 추가(#walkinDialog) ---------- */
 let walkinMenuPickState = null;
+let walkinMenuPkgMode = false;
+let walkinMenuRfOn = false;
+let walkinMenuPendingRound = null;
 
 function resetWalkinMenuPick() {
   walkinMenuPickState = null;
-  const vr = document.getElementById('walkinMenuVariants'); if (vr) { vr.hidden = true; vr.replaceChildren(); }
-  const rr = document.getElementById('walkinMenuRounds'); if (rr) { rr.hidden = true; rr.replaceChildren(); }
-  const hint = document.getElementById('walkinMenuHint'); if (hint) { hint.hidden = true; hint.textContent = ''; hint.classList.remove('is-blocked'); }
-  const chips = document.getElementById('walkinMenuChips');
-  if (chips) for (const b of chips.querySelectorAll('.menu-chip')) b.setAttribute('aria-pressed', 'false');
+  walkinMenuPkgMode = false;
+  walkinMenuRfOn = false;
+  walkinMenuPendingRound = null;
+  renderWalkinMenuPickExtras();
+}
+
+function syncWalkinMenuPickDerived() {
+  if (!walkinMenuPickState) return;
+  const preset = menuPresetById(walkinMenuPickState.presetId);
+  if (!preset) return;
+  const rfOn = !!(walkinMenuRfOn && menuCanRf(preset));
+  const rfPreset = rfOn ? menuRfPresetFor(preset) : null;
+  walkinMenuPickState.rf = rfOn;
+  walkinMenuPickState.conflict = (rfOn && rfPreset && rfPreset.conflict) ? rfPreset.conflict : (preset.conflict || '');
+  walkinMenuPickState.warn = (rfOn && rfPreset && rfPreset.warn) ? rfPreset.warn : (preset.warn || '');
 }
 
 function walkinMenuText() {
@@ -1389,8 +1677,13 @@ function walkinMenuText() {
   const preset = menuPresetById(walkinMenuPickState.presetId);
   if (!preset) return '';
   const v = menuVariantOf(preset, walkinMenuPickState.variantKey);
-  const base = v && v.memoName ? v.memoName : preset.name;
-  return base + (walkinMenuPickState.round ? ' ' + walkinMenuPickState.round.n + '/' + walkinMenuPickState.total : '');
+  let base = v && v.memoName ? v.memoName : preset.name;
+  if (walkinMenuRfOn && menuCanRf(preset)) {
+    const rfPreset = menuRfPresetFor(preset);
+    base = rfPreset ? rfPreset.name : preset.name + ' + 퓨라셀 고주파';
+  }
+  const round = walkinMenuPkgMode ? walkinMenuPickState.round : null;
+  return base + (round ? ' ' + round.n + '/' + round.total : '');
 }
 
 function renderWalkinMenuChips() {
@@ -1398,11 +1691,20 @@ function renderWalkinMenuChips() {
   if (!box) return;
   buildMenuChipGroups(box, function (preset) {
     if (!preset) return;
+    const same = !!(walkinMenuPickState && walkinMenuPickState.presetId === preset.id);
     const variants = Array.isArray(preset.variants) ? preset.variants : [];
-    const keepVariant = walkinMenuPickState && walkinMenuPickState.presetId === preset.id ? walkinMenuPickState.variantKey : '';
+    const keepVariant = same ? walkinMenuPickState.variantKey : '';
     const v = variants.length ? menuVariantOf(preset, keepVariant) : null;
-    const total = Number(preset.sessions) > 0 ? Number(preset.sessions) : 10;
-    walkinMenuPickState = { presetId: preset.id, variantKey: v ? v.key : '', round: null, total: total, conflict: preset.conflict || '', warn: preset.warn || '' };
+    const total = menuPackageTotal(preset);
+    let round = null;
+    if (same && walkinMenuPickState.round && walkinMenuPickState.total === total) round = walkinMenuPickState.round;
+    if (!round && walkinMenuPendingRound && walkinMenuPendingRound.total === total) round = walkinMenuPendingRound;
+    if (preset.packageOnly) walkinMenuPkgMode = true;
+    if (!walkinMenuPkgMode) round = null;
+    walkinMenuRfOn = !!(menuCanRf(preset) && same && walkinMenuRfOn);
+    walkinMenuPendingRound = null;
+    walkinMenuPickState = { presetId: preset.id, variantKey: v ? v.key : '', round: round, total: total };
+    syncWalkinMenuPickDerived();
     applyWalkinMenuPick();
   });
   renderWalkinMenuPickExtras();
@@ -1416,25 +1718,68 @@ function applyWalkinMenuPick() {
   renderWalkinMenuPickExtras();
 }
 
+function setWalkinMenuPackageMode(pkg) {
+  const preset = walkinMenuPickState ? menuPresetById(walkinMenuPickState.presetId) : null;
+  if (!pkg && preset && preset.packageOnly) pkg = true;
+  walkinMenuPkgMode = !!pkg;
+  if (!walkinMenuPkgMode) {
+    if (walkinMenuPickState) walkinMenuPickState.round = null;
+    walkinMenuPendingRound = null;
+  }
+  if (walkinMenuPickState) applyWalkinMenuPick(); else renderWalkinMenuPickExtras();
+}
+
+function setWalkinMenuRf(on) {
+  if (!walkinMenuPickState) return;
+  const preset = menuPresetById(walkinMenuPickState.presetId);
+  if (!menuCanRf(preset)) return;
+  walkinMenuRfOn = !!on;
+  syncWalkinMenuPickDerived();
+  applyWalkinMenuPick();
+}
+
+/* 예약 추가 창을 열 때 예약 내용이 메뉴 텍스트와 똑같으면(수정 모드) 그 메뉴·패키지 상태를 맞춘다 */
+function syncWalkinMenuFromInput() {
+  const input = document.getElementById('walkinProcedure');
+  const raw = input ? input.value.trim() : '';
+  if (!raw) return;
+  const parsed = parseMenuRoundSuffix(raw);
+  const key = menuNormText(parsed.text);
+  const hit = menuPresetHitFromText(parsed.text);
+  if (!hit || !hit.preset) return;
+  const preset = hit.preset;
+  const v = hit.variantKey ? menuVariantOf(preset, hit.variantKey) : null;
+  const rfPreset = hit.rf ? menuRfPresetFor(preset) : null;
+  const names = [preset.name].concat(Array.isArray(preset.aliases) ? preset.aliases : []);
+  if (v && v.memoName) names.push(v.memoName);
+  if (rfPreset) names.push(rfPreset.name);
+  const exact = names.some(function (nm) { return menuNormText(nm) === key; });
+  if (!exact) return;
+  const total = parsed.round && parsed.round.total ? parsed.round.total : menuPackageTotal(preset);
+  walkinMenuPickState = { presetId: preset.id, variantKey: v ? v.key : '', round: parsed.round || null, total: total };
+  walkinMenuPkgMode = !!(parsed.round || preset.packageOnly);
+  walkinMenuRfOn = !!hit.rf;
+  syncWalkinMenuPickDerived();
+  renderWalkinMenuPickExtras();
+}
+
 function renderWalkinMenuPickExtras() {
   const preset = walkinMenuPickState ? menuPresetById(walkinMenuPickState.presetId) : null;
   const chips = document.getElementById('walkinMenuChips');
   if (chips) {
     for (const b of chips.querySelectorAll('.menu-chip')) b.setAttribute('aria-pressed', String(!!preset && b.dataset.menuId === preset.id));
   }
+  renderMenuPackageToggle('walkinMenuPackageToggle', walkinMenuPkgMode, !!(preset && preset.packageOnly));
+
   const variantRow = document.getElementById('walkinMenuVariants');
-  const roundRow = document.getElementById('walkinMenuRounds');
-  const hint = document.getElementById('walkinMenuHint');
-  if (!preset || !walkinMenuPickState) {
-    if (variantRow) { variantRow.hidden = true; variantRow.replaceChildren(); }
-    if (roundRow) { roundRow.hidden = true; roundRow.replaceChildren(); }
-    if (hint) { hint.hidden = true; hint.textContent = ''; hint.classList.remove('is-blocked'); }
-    return;
-  }
-  const variants = Array.isArray(preset.variants) ? preset.variants : [];
   if (variantRow) {
-    if (variants.length > 1) {
+    const variants = preset && Array.isArray(preset.variants) ? preset.variants : [];
+    if (preset && variants.length > 1) {
       variantRow.replaceChildren();
+      const lab = document.createElement('span');
+      lab.className = 'menu-variant-label';
+      lab.textContent = '회차 종류';
+      variantRow.append(lab);
       for (const v of variants) {
         const b = document.createElement('button');
         b.type = 'button'; b.className = 'menu-chip menu-variant'; b.dataset.variant = v.key;
@@ -1450,27 +1795,51 @@ function renderWalkinMenuPickExtras() {
       variantRow.hidden = false;
     } else { variantRow.hidden = true; variantRow.replaceChildren(); }
   }
-  if (roundRow) {
-    roundRow.hidden = false;
-    roundRow.replaceChildren();
-    const total = walkinMenuPickState.total || 10;
-    for (let n = 1; n <= total; n++) {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'menu-chip menu-round'; b.dataset.round = String(n);
-      b.textContent = n + '/' + total;
-      b.setAttribute('aria-pressed', String(!!walkinMenuPickState.round && walkinMenuPickState.round.n === n));
-      b.onclick = function () {
-        if (!walkinMenuPickState) return;
-        walkinMenuPickState.round = walkinMenuPickState.round && walkinMenuPickState.round.n === n ? null : { n: n, total: total };
-        applyWalkinMenuPick();
-      };
-      roundRow.append(b);
+
+  const rfRow = document.getElementById('walkinMenuRfRow');
+  const rfBtn = document.getElementById('walkinMenuRfToggle');
+  if (rfRow) {
+    if (preset && menuCanRf(preset)) {
+      rfRow.hidden = false;
+      if (rfBtn) {
+        rfBtn.setAttribute('aria-pressed', String(!!walkinMenuRfOn));
+        rfBtn.textContent = '+ 퓨라셀 고주파 함께';
+        rfBtn.setAttribute('aria-label', preset.name + ' + 퓨라셀 고주파 함께');
+      }
+    } else {
+      rfRow.hidden = true;
+      if (rfBtn) rfBtn.setAttribute('aria-pressed', 'false');
     }
   }
+
+  const roundRow = document.getElementById('walkinMenuRoundRow');
+  if (roundRow) {
+    if (walkinMenuPkgMode) {
+      roundRow.hidden = false;
+      renderRoundChips({
+        chipsBox: document.getElementById('walkinMenuRounds'),
+        totalEl: null,
+        input: null,
+        total: walkinMenuPickState ? walkinMenuPickState.total : (walkinMenuPendingRound ? walkinMenuPendingRound.total : 10),
+        round: walkinMenuPickState ? walkinMenuPickState.round : walkinMenuPendingRound,
+        onPick: function (round) {
+          if (walkinMenuPickState) { walkinMenuPickState.round = round; applyWalkinMenuPick(); }
+          else { walkinMenuPendingRound = round; renderWalkinMenuPickExtras(); }
+        }
+      });
+    } else {
+      roundRow.hidden = true;
+    }
+  }
+
+  const hint = document.getElementById('walkinMenuHint');
   if (hint) {
     const input = document.getElementById('walkinProcedure');
-    const conflict = menuMemoConflictText(input ? input.value : '');
-    const warn = walkinMenuPickState.warn || '';
+    const nameEl = document.getElementById('walkinName');
+    const dateEl = document.getElementById('walkinDate');
+    const memo = input ? input.value : '';
+    const conflict = menuWalkinConflict(nameEl ? nameEl.value.trim() : '', dateEl ? dateEl.value : '', memo, null);
+    const warn = walkinMenuPickState && walkinMenuPickState.warn ? walkinMenuPickState.warn : '';
     if (conflict) { hint.textContent = '⚠ ' + conflict; hint.hidden = false; hint.classList.add('is-blocked'); }
     else if (warn) { hint.textContent = '※ ' + warn; hint.hidden = false; hint.classList.remove('is-blocked'); }
     else { hint.hidden = true; hint.textContent = ''; hint.classList.remove('is-blocked'); }
@@ -1513,7 +1882,14 @@ function createMenuAdminCard(preset, showPrice) {
     priceInput.min = '0'; priceInput.step = '1000'; priceInput.setAttribute('inputmode', 'numeric');
     priceInput.value = preset.price == null ? '' : String(preset.price);
     priceInput.placeholder = '미정'; priceInput.setAttribute('aria-label', (preset.name || '메뉴') + ' 가격(원)');
-    priceWrap.append(priceLabel, priceInput);
+    const pkgLabel = document.createElement('span');
+    pkgLabel.textContent = '패키지';
+    const pkgInput = document.createElement('input');
+    pkgInput.type = 'number'; pkgInput.className = 'menu-admin-package-price';
+    pkgInput.min = '0'; pkgInput.step = '1000'; pkgInput.setAttribute('inputmode', 'numeric');
+    pkgInput.value = preset.packagePrice == null ? '' : String(preset.packagePrice);
+    pkgInput.placeholder = '미정'; pkgInput.setAttribute('aria-label', (preset.name || '메뉴') + ' 패키지 가격(원)');
+    priceWrap.append(priceLabel, priceInput, pkgLabel, pkgInput);
     head.append(priceWrap);
   } else {
     const hidden = document.createElement('span');
@@ -1527,12 +1903,12 @@ function createMenuAdminCard(preset, showPrice) {
   const sessWrap = document.createElement('span');
   sessWrap.className = 'menu-admin-sess';
   const sessLabel = document.createElement('span');
-  sessLabel.textContent = '회차 총';
+  sessLabel.textContent = '패키지 회차';
   const sessInput = document.createElement('input');
   sessInput.type = 'number'; sessInput.className = 'menu-admin-sessions';
   sessInput.min = '1'; sessInput.max = '99'; sessInput.step = '1'; sessInput.setAttribute('inputmode', 'numeric');
   sessInput.value = preset.sessions == null ? '' : String(preset.sessions);
-  sessInput.placeholder = '—'; sessInput.setAttribute('aria-label', (preset.name || '메뉴') + ' 총 회차');
+  sessInput.placeholder = '10'; sessInput.setAttribute('aria-label', (preset.name || '메뉴') + ' 패키지 회차 총');
   sessWrap.append(sessLabel, sessInput);
   head.append(sessWrap);
 
@@ -1590,7 +1966,14 @@ function createMenuAdminCard(preset, showPrice) {
     stepsBox.append(variantNote);
   }
 
-  card.append(head, stepsBox, addStepBtn, noteInput);
+  card.append(head);
+  if (preset.chipHidden) {
+    const hiddenNote = document.createElement('div');
+    hiddenNote.className = 'menu-admin-hidden-note';
+    hiddenNote.textContent = '칩 목록 숨김 · 리프팅 메뉴의 "+ 퓨라셀 고주파 함께" 토글과 예약 내용 자동 계획용';
+    card.append(hiddenNote);
+  }
+  card.append(stepsBox, addStepBtn, noteInput);
 
   saveBtn.onclick = function () {
     const name = nameInput.value.trim();
@@ -1622,6 +2005,11 @@ function createMenuAdminCard(preset, showPrice) {
       const priceEl = card.querySelector('.menu-admin-price');
       const raw = priceEl ? priceEl.value.trim() : '';
       next.price = raw === '' ? null : Math.max(0, Math.round(Number(raw)) || 0);
+      const pkgEl = card.querySelector('.menu-admin-package-price');
+      if (pkgEl) {
+        const pkgRaw = pkgEl.value.trim();
+        next.packagePrice = pkgRaw === '' ? null : Math.max(0, Math.round(Number(pkgRaw)) || 0);
+      }
     }
     menuPresets = (Array.isArray(menuPresets) ? menuPresets : []).map(function (p) { return p && p.id === preset.id ? next : p; });
     if (!store()) { setMenuAdminStatus('메뉴 설정을 저장하지 못했습니다.', true); return; }
@@ -1676,17 +2064,38 @@ function initMenuPresetUi() {
 
   const roundInput = document.getElementById('menuRoundInput');
   if (roundInput) roundInput.addEventListener('input', function () {
-    if (!menuPickState) return;
-    const total = menuPickState.total || 10;
-    const n = Math.round(Number(roundInput.value));
-    menuPickState.round = roundInput.value.trim() !== '' && Number.isFinite(n) && n >= 1 && n <= total ? { n: n, total: total } : null;
-    applyMenuPickToForm();
+    const total = menuPickState ? menuPickState.total : (menuPendingRound ? menuPendingRound.total : 10);
+    const raw = roundInput.value.trim();
+    const n = Math.round(Number(raw));
+    const round = raw !== '' && Number.isFinite(n) && n >= 1 && n <= total ? { n: n, total: total } : null;
+    if (menuPickState) { menuPickState.round = round; syncMenuPickDerived(); applyMenuPickToForm(); }
+    else menuPendingRound = round;
     renderMenuPickExtras();
   });
 
+  const bindPackage = function (boxId, setter) {
+    const box = document.getElementById(boxId);
+    if (!box) return;
+    for (const b of box.querySelectorAll('.menu-pkg-btn')) {
+      b.addEventListener('click', function () { setter(b.dataset.package === '1'); });
+    }
+  };
+  bindPackage('menuPackageToggle', setMenuPackageMode);
+  bindPackage('walkinMenuPackageToggle', setWalkinMenuPackageMode);
+
+  const rfBtn = document.getElementById('menuRfToggle');
+  if (rfBtn) rfBtn.addEventListener('click', function () { setMenuRf(!menuRfOn); });
+  const walkinRfBtn = document.getElementById('walkinMenuRfToggle');
+  if (walkinRfBtn) walkinRfBtn.addEventListener('click', function () { setWalkinMenuRf(!walkinMenuRfOn); });
+
+  for (const id of ['walkinName', 'walkinDate', 'walkinProcedure']) {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', function () { renderWalkinMenuPickExtras(); });
+  }
+
   const addBtn = document.getElementById('addMenuPreset');
   if (addBtn) addBtn.onclick = function () {
-    const next = { id: 'menu-' + crypto.randomUUID(), name: '새 메뉴', category: '기본관리', price: null, sessions: null, steps: [ms('새 메뉴', '원장', 20)], note: '' };
+    const next = { id: 'menu-' + crypto.randomUUID(), name: '새 메뉴', category: '기본관리', price: null, packagePrice: null, sessions: null, steps: [ms('새 메뉴', '원장', 20)], note: '' };
     menuPresets = (Array.isArray(menuPresets) ? menuPresets : []).concat([next]);
     if (!store()) { setMenuAdminStatus('메뉴를 추가하지 못했습니다.', true); return; }
     renderMenuAdmin(); refreshMenuCatalogs(); render();
@@ -1747,7 +2156,7 @@ window.YUNHWA_CLOUD = (function () {
   };
 })();
 const $=id=>document.getElementById(id), key='florence-v08', defaults={genesis:[0,15,15],dual:[0,25,15],rf:[60,30,20],co2:[40,30,20],thread:[30,20,10],hair:[0,15,10],largehair:[0,30,10],care:[0,0,30],consult:[0,20,0],janus:[0,0,10],diamang:[0,20,0],placenta:[0,20,0],mijuan:[0,20,0],radiju:[0,20,0],
-skinbooster:[0,20,0],fullFaceSpot:[40,30,20],fullFacePigment:[0,20,0],volnewmer:[0,20,0],shrink:[0,20,0],exoWaveFace:[0,15,15]};let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch{}const timeSelections=saved.timeSelections||{};let visits=saved.visits||{},protocolEdits=saved.protocolEdits||{},protocolScheduleVersions=saved.protocolScheduleVersions||[];let menuPresets=Array.isArray(saved.menuPresets)?saved.menuPresets:defaultMenuPresets();let cfg={...defaults,...saved.cfg},over=saved.over||{},manual=saved.manual||[],records=[],handle=null,last='',editing=null;function store(){try{localStorage.setItem(key,JSON.stringify({cfg,over,manual,visits,timeSelections,protocolEdits,protocolScheduleVersions,serviceHours,clinicHolidays,menuPresets}));return true}catch(e){$('msg').textContent='로컬 저장 실패: 브라우저 설정을 확인하세요.';return false}}function min(s){let [h,m]=s.split(':').map(Number);return h*60+m}function fmt(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}function localdate(){let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')} $('date').value=localdate();function parse(s){let rows=[],row=[],v='',q=false;for(let i=0;i<s.length;i++){let c=s[i];if(c==='"'){if(q&&s[i+1]==='"'){v+='"';i++}else q=!q}else if(!q&&c==='\t'){row.push(v);v=''}else if(!q&&c==='\n'){row.push(v.replace(/\r$/,''));rows.push(row);row=[];v=''}else v+=c}if(v||row.length){row.push(v.replace(/\r$/,''));rows.push(row)}return rows}function norm(s){return s.replace(/\s/g,'').replace(/^\ufeff/,'')}async function read(f){let b=await f.arrayBuffer(),s;try{s=new TextDecoder('utf-8',{fatal:true}).decode(b)}catch{s=new TextDecoder('euc-kr').decode(b)}if(s===last)return;let rows=parse(s),h=rows.shift().map(norm);let ix=n=>h.indexOf(n),required=['진료예약일자','예약시각','환자명','예약한의사','예약내역','고유키'];if(required.some(n=>ix(n)<0))throw Error('예약 TXT 열 제목을 찾지 못했습니다.');let count=0;records=rows.filter(r=>r[ix('예약한의사')]?.trim()==='민길주').map(r=>({date:r[ix('진료예약일자')],time:r[ix('예약시각')],name:r[ix('환자명')],memo:r[ix('예약내역')]||'',emr:r[ix('접수진료')]||'',tail:(r[ix('휴대전화')]||'').replace(/\D/g,'').slice(-4),id:r[ix('고유키')]+'|'+(r[ix('예약한일시')]||'')+'|'+(r[ix('예약시각')]||'')})).filter(r=>/^\d{2}:\d{2}$/.test(r.time));last=s;const importedAt=new Date();
+skinbooster:[0,20,0],fullFaceSpot:[40,30,20],fullFacePigment:[0,20,0],volnewmer:[0,20,0],shrink:[0,20,0],exoWaveFace:[0,15,15]};let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch{}const timeSelections=saved.timeSelections||{};let visits=saved.visits||{},protocolEdits=saved.protocolEdits||{},protocolScheduleVersions=saved.protocolScheduleVersions||[];let menuPresets=normalizeMenuPresets(saved.menuPresets,saved.menuPresetsRev);let cfg={...defaults,...saved.cfg},over=saved.over||{},manual=saved.manual||[],records=[],handle=null,last='',editing=null;function store(){try{localStorage.setItem(key,JSON.stringify({cfg,over,manual,visits,timeSelections,protocolEdits,protocolScheduleVersions,serviceHours,clinicHolidays,menuPresets,menuPresetsRev:MENU_PRESETS_REV}));return true}catch(e){$('msg').textContent='로컬 저장 실패: 브라우저 설정을 확인하세요.';return false}}function min(s){let [h,m]=s.split(':').map(Number);return h*60+m}function fmt(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}function localdate(){let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')} $('date').value=localdate();function parse(s){let rows=[],row=[],v='',q=false;for(let i=0;i<s.length;i++){let c=s[i];if(c==='"'){if(q&&s[i+1]==='"'){v+='"';i++}else q=!q}else if(!q&&c==='\t'){row.push(v);v=''}else if(!q&&c==='\n'){row.push(v.replace(/\r$/,''));rows.push(row);row=[];v=''}else v+=c}if(v||row.length){row.push(v.replace(/\r$/,''));rows.push(row)}return rows}function norm(s){return s.replace(/\s/g,'').replace(/^\ufeff/,'')}async function read(f){let b=await f.arrayBuffer(),s;try{s=new TextDecoder('utf-8',{fatal:true}).decode(b)}catch{s=new TextDecoder('euc-kr').decode(b)}if(s===last)return;let rows=parse(s),h=rows.shift().map(norm);let ix=n=>h.indexOf(n),required=['진료예약일자','예약시각','환자명','예약한의사','예약내역','고유키'];if(required.some(n=>ix(n)<0))throw Error('예약 TXT 열 제목을 찾지 못했습니다.');let count=0;records=rows.filter(r=>r[ix('예약한의사')]?.trim()==='민길주').map(r=>({date:r[ix('진료예약일자')],time:r[ix('예약시각')],name:r[ix('환자명')],memo:r[ix('예약내역')]||'',emr:r[ix('접수진료')]||'',tail:(r[ix('휴대전화')]||'').replace(/\D/g,'').slice(-4),id:r[ix('고유키')]+'|'+(r[ix('예약한일시')]||'')+'|'+(r[ix('예약시각')]||'')})).filter(r=>/^\d{2}:\d{2}$/.test(r.time));last=s;const importedAt=new Date();
 updateEmrSummary(records.length,importedAt.toISOString());
 $('msg').textContent=`불러오기 완료 · 민길주 원장 ${records.length}건 · ${new Date().toLocaleTimeString('ko-KR')} · 원본 파일은 저장하거나 전송하지 않음`;render()}
 
@@ -3230,7 +3639,7 @@ function openEdit(b){
   $('editFlags').replaceChildren();
   flags(b.r,$('editFlags'),false);
   const menuField=$('menuPresetField');
-  if(menuField){menuField.hidden=!b.newStage;resetMenuPickState();if(b.newStage)renderModalMenuChips();}
+  if(menuField){menuField.hidden=!b.newStage;resetMenuPickState();if(b.newStage)renderModalMenuChips(true);}
   if(!$('dlg').open)$('dlg').showModal();
 }
 $('edit').onsubmit=(e,chosenCompletion)=>{
@@ -6091,7 +6500,7 @@ function openWalkin(mode,view,slot){
   }
   walkinCandidate.value=available[0]?.id||'';
   populateWalkin(mode==='add'?(slot||{date:selected}):available[0]);
-  resetWalkinMenuPick();renderWalkinMenuChips();
+  resetWalkinMenuPick();renderWalkinMenuChips();syncWalkinMenuFromInput();
   walkinDialog.showModal();
 }
 walkinCandidate.onchange=()=>populateWalkin(merged().find(r=>r.id===walkinCandidate.value));
@@ -6116,7 +6525,7 @@ $('walkinForm').onsubmit=event=>{
     if(merged().some(r=>r.id!==chosen?.id&&r.name===patient&&r.date===date&&r.time===time&&!inactive(r))){
       $('walkinError').textContent='같은 이름과 시각의 예약이 이미 있습니다.';return;
     }
-    const menuMemoBlock=menuMemoConflictText(memo);
+    const menuMemoBlock=menuWalkinConflict(patient,date,memo,chosen?.id);
     if(menuMemoBlock){$('walkinError').textContent=menuMemoBlock;return}
     if(chosen){
       const state=workState(chosen);
@@ -7092,7 +7501,7 @@ setScheduleMode('day');
       case 'main_state':
         return { cfg: cfg, over: over, manual: manual, visits: visits, timeSelections: timeSelections,
           protocolEdits: protocolEdits, protocolScheduleVersions: protocolScheduleVersions,
-          serviceHours: serviceHours, clinicHolidays: clinicHolidays, menuPresets: (typeof menuPresets !== 'undefined' ? menuPresets : []) };
+          serviceHours: serviceHours, clinicHolidays: clinicHolidays, menuPresets: (typeof menuPresets !== 'undefined' ? menuPresets : []), menuPresetsRev: (typeof MENU_PRESETS_REV !== 'undefined' ? MENU_PRESETS_REV : undefined) };
       case 'desk_log': return Array.isArray(deskLog) ? deskLog : [];
       case 'work_checks': return (workChecks && typeof workChecks === 'object' && !Array.isArray(workChecks)) ? workChecks : {};
       case 'emr_records': return Array.isArray(records) ? records : [];
@@ -7156,13 +7565,22 @@ setScheduleMode('day');
       }
       clinicHolidays = Array.isArray(payload.clinicHolidays) ? payload.clinicHolidays : [];
       const beforeMenuPresets = JSON.stringify(menuPresets);
-      if (Array.isArray(payload.menuPresets)) menuPresets = payload.menuPresets;
+      if (Array.isArray(payload.menuPresets)) {
+        const incomingRev = payload.menuPresetsRev;
+        if (incomingRev === MENU_PRESETS_REV || (incomingRev == null && !menuPresetsAreLegacy(payload.menuPresets))) {
+          menuPresets = payload.menuPresets;
+        } else {
+          // 이전 버전 기본 프리셋(메뉴 칩 20개) → 슬림 기본 메뉴로 자동 교체하고 원내에 다시 올린다
+          menuPresets = defaultMenuPresets();
+          try { markDirty('main_state'); } catch (e) {}
+        }
+      }
       if (JSON.stringify(menuPresets) !== beforeMenuPresets) menuNeedsRender = true;
       if (JSON.stringify([cfg, protocolEdits]) !== beforeProto) protoNeedsRender = true;
       try {
         localStorage.setItem(MAIN_LS_KEY, JSON.stringify({ cfg: cfg, over: over, manual: manual, visits: visits,
           timeSelections: timeSelections, protocolEdits: protocolEdits, protocolScheduleVersions: protocolScheduleVersions,
-          serviceHours: serviceHours, clinicHolidays: clinicHolidays, menuPresets: menuPresets }));
+          serviceHours: serviceHours, clinicHolidays: clinicHolidays, menuPresets: menuPresets, menuPresetsRev: MENU_PRESETS_REV }));
       } catch (e) {}
     } catch (e) { console.warn('[cloud] applyMainState', e); }
   }
