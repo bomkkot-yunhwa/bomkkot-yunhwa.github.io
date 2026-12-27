@@ -601,6 +601,11 @@ header.clinic .cloud-badge[data-state="saving"]{background:#fff3df;border-color:
 #importQuickStatus{color:#606778}
 .desk-dont-ask{display:inline-flex;align-items:center;gap:5px;margin:6px 0;font-size:13px}
 </style>
+<style id="yunhwaTimelineEditStyle">
+/* ===== 스케줄표 단계 선택 · Delete 삭제 ===== */
+.block.stage-selected{outline:3px solid #2456b8!important;outline-offset:-1px;box-shadow:0 0 0 2px #2456b8,0 2px 8px #1e3a6b55;z-index:18!important}
+.stage-undo-notice.is-error{background:#8f2f37}
+</style>
 
 <script id="yunLockEarly">
 (function () {
@@ -1263,6 +1268,7 @@ function treatmentSequence(current,stage,isNew,remove=false,extendFollowing=fals
   let end=moved?moved.start+moved.dur:earlierEnd;
   const shifts=[];
   const extension=extendFollowing&&original&&moved&&moved.dur>original.dur?Math.max(0,end-(original.start+original.dur)):0;
+  const pullDelta=!isNew&&!remove&&moved&&original&&moved.start<original.start&&moved.start+moved.dur<original.start+original.dur?moved.start-original.start:0;
   for(const block of order.slice(index+(isNew?0:1))){
     const floor=block.plannedStart??block.start;
     if(extension){
@@ -1274,6 +1280,12 @@ function treatmentSequence(current,stage,isNew,remove=false,extendFollowing=fals
     if(block.status==='완료'){
       if(end>block.start)return null;
       end=block.start+block.dur;
+      continue;
+    }
+    if(pullDelta<0&&block.status==='예정'){
+      const start=Math.max(end,block.start+pullDelta);
+      if(start!==block.start)shifts.push({id:block.id,start,plannedStart:Math.min(start,floor+pullDelta)});
+      end=start+block.dur;
       continue;
     }
     const start=Math.max(floor,end);
@@ -1960,6 +1972,97 @@ $('stageOrderDialog').addEventListener('click',event=>{
   }
 });
 $('stageOrderDialog').addEventListener('close',()=>{stageOrder={rowId:'',message:'',error:false};});
+/* ===== 스케줄표 단계 선택 · Delete/Backspace로 그 단계만 삭제 ===== */
+let selectedTimelineStage=null;
+function timelineStageBlock(rowId,stageId){
+  let fallback=null;
+  for(const el of document.querySelectorAll('#timeline .block, #weekTimeline .block')){
+    const stage=el.dataset.blockId||el.dataset.stageId||'';
+    const row=el.dataset.blockRow||el.dataset.stageRow||'';
+    if(!stage||row!==rowId||stage!==stageId)continue;
+    if(el.getClientRects().length)return el;
+    fallback=fallback||el;
+  }
+  return fallback;
+}
+function applyTimelineStageSelection(){
+  for(const el of document.querySelectorAll('.block.stage-selected'))el.classList.remove('stage-selected');
+  if(!selectedTimelineStage)return;
+  const el=timelineStageBlock(selectedTimelineStage.rowId,selectedTimelineStage.stageId);
+  if(!el){selectedTimelineStage=null;return;}
+  el.classList.add('stage-selected');
+}
+function clearTimelineStageSelection(){
+  selectedTimelineStage=null;
+  for(const el of document.querySelectorAll('.block.stage-selected'))el.classList.remove('stage-selected');
+}
+function selectTimelineStage(rowId,stageId){
+  if(!rowId||!stageId){clearTimelineStageSelection();return;}
+  const row=merged().find(item=>item.id===rowId);
+  const stage=row&&quickBookingAllowed(row)?displayedStages(row).find(item=>item.id===stageId):null;
+  if(!row||!stage){clearTimelineStageSelection();return;}
+  selectedTimelineStage={rowId,stageId};
+  applyTimelineStageSelection();
+}
+function selectedTimelineStageInfo(){
+  if(!selectedTimelineStage)return null;
+  const row=merged().find(item=>item.id===selectedTimelineStage.rowId);
+  if(!row||!quickBookingAllowed(row))return null;
+  const stage=displayedStages(row).find(item=>item.id===selectedTimelineStage.stageId);
+  return stage?{row,stage}:null;
+}
+function timelineStageDeleteBlockReason(stage){
+  if(stage.phase==='u')return '확인 필요 단계는 삭제할 수 없습니다.';
+  if(stage.status!=='예정')return '완료·진행 중인 단계는 삭제할 수 없습니다.';
+  if(isBoosterStaffStage(stage))return '자동 고정된 단계는 삭제할 수 없습니다.';
+  return '';
+}
+function showTimelineStageNotice(text){
+  const host=$('stageUndoNotices');if(!host)return;
+  const notice=document.createElement('div'),message=document.createElement('span');
+  notice.className='stage-undo-notice is-error';message.textContent=text;
+  notice.append(message);host.append(notice);setTimeout(()=>notice.remove(),4500);
+}
+function deleteSelectedTimelineStage(){
+  const info=selectedTimelineStageInfo();
+  if(!info){clearTimelineStageSelection();return;}
+  const {row,stage}=info;
+  const label=maskedPatientText(stage.label||'단계');
+  clearTimelineStageSelection();
+  if(typeof closeQuickBooking==='function')closeQuickBooking();
+  const blocked=timelineStageDeleteBlockReason(stage);
+  if(blocked){showTimelineStageNotice(name(row)+' · '+label+' — '+blocked);return;}
+  const result=removeWorkStage(row,stage.id);
+  if(result?.error)showTimelineStageNotice(name(row)+' · '+label+' — '+result.error);
+}
+document.addEventListener('click',event=>{
+  const block=event.target?.closest?.('#timeline .block, #weekTimeline .block');
+  if(!block)return;
+  const inner=event.target.closest?.('button,.stage-resize-handle');
+  if(inner&&inner!==block)return;
+  const rowId=block.dataset.blockRow||block.dataset.stageRow||'';
+  const stageId=block.dataset.blockId||block.dataset.stageId||'';
+  if(!rowId||!stageId)return;
+  selectTimelineStage(rowId,stageId);
+});
+document.addEventListener('pointerdown',event=>{
+  if(!selectedTimelineStage)return;
+  const target=event.target;
+  if(target?.closest?.('#timeline .block, #weekTimeline .block, #quickBookingPopover'))return;
+  clearTimelineStageSelection();
+},true);
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&selectedTimelineStage){clearTimelineStageSelection();return;}
+  if(event.defaultPrevented||event.isComposing||event.repeat||event.ctrlKey||event.metaKey||event.altKey)return;
+  if(event.key!=='Delete'&&event.key!=='Backspace')return;
+  const inField=node=>!!node&&!!(node.closest?.('input,textarea,select,[contenteditable="true"]')||node.isContentEditable);
+  if(inField(event.target)||inField(document.activeElement))return;
+  if(document.querySelector('dialog[open]'))return;
+  if(!selectedTimelineStage)return;
+  if(!selectedTimelineStageInfo()){clearTimelineStageSelection();return;}
+  event.preventDefault();
+  deleteSelectedTimelineStage();
+});
 let procedureTarget=null;
 function openBookingProcedure(row){
   procedureTarget=row;
@@ -2039,7 +2142,7 @@ for(const [kind,value] of [['time',fmt(b.start)],...(b.scheduleShowName?[['name'
 
 }
 el.append(line);el.title=fmt(b.start)+' '+name(b.r)+' · '+maskedPatientText(details)+' · '+b.status+' · '+maskedPatientText(b.r.memo||'');
-bindScheduleQuickBooking(el,b);makeTreatmentDraggable(el,b,date,scale,sorted);appendTimelineCancelAction(el,b.r);if(!b.r.pending&&!b.r.navOnly&&!inactive(b.r)){const change=document.createElement('button');change.type='button';change.className='timeline-procedure-edit';change.textContent='✎';change.title='시술 변경';change.setAttribute('aria-label',name(b.r)+' 시술 변경');change.onclick=event=>{event.stopPropagation();openBookingProcedure(b.r)};el.append(change);const note=document.createElement("button");note.type="button";note.className="timeline-procedure-edit timeline-quick-note";note.textContent="메모";note.onclick=event=>{event.stopPropagation();openQuickStageNote(b)};el.append(note)}tl.append(el)}$('summary').textContent=`예약 ${rr.length}건 · 동의보감 미등록 ${rr.filter(r=>r.missing).length}건 · 원장 시술/상담 겹침 ${conflicts}블록 · 직원 관리 동시 3건 이상 ${staffOverlap(sorted)?'있음':'없음'} · 확인 필요 ${blocks.filter(b=>b.phase==='u').length}건`;renderChecklist(rr, blocks);updateNowLine()}
+bindScheduleQuickBooking(el,b);makeTreatmentDraggable(el,b,date,scale,sorted);appendTimelineCancelAction(el,b.r);if(!b.r.pending&&!b.r.navOnly&&!inactive(b.r)){const change=document.createElement('button');change.type='button';change.className='timeline-procedure-edit';change.textContent='✎';change.title='시술 변경';change.setAttribute('aria-label',name(b.r)+' 시술 변경');change.onclick=event=>{event.stopPropagation();openBookingProcedure(b.r)};el.append(change);const note=document.createElement("button");note.type="button";note.className="timeline-procedure-edit timeline-quick-note";note.textContent="메모";note.onclick=event=>{event.stopPropagation();openQuickStageNote(b)};el.append(note)}tl.append(el)}$('summary').textContent=`예약 ${rr.length}건 · 동의보감 미등록 ${rr.filter(r=>r.missing).length}건 · 원장 시술/상담 겹침 ${conflicts}블록 · 직원 관리 동시 3건 이상 ${staffOverlap(sorted)?'있음':'없음'} · 확인 필요 ${blocks.filter(b=>b.phase==='u').length}건`;renderChecklist(rr, blocks);updateNowLine();applyTimelineStageSelection()}
 function updateNowLine(){
   const now=koreaNow(),today=now.slice(0,10);
   const minute=min(now.slice(11,16))+new Date().getSeconds()/60;
@@ -4796,6 +4899,7 @@ function renderWeek(){
       if(b.label==='시술 확인 필요')card.classList.add('procedure-unconfirmed');
       const top=Math.max(start,b.start);
       card.dataset.duration=b.start+b.dur-top;
+      card.dataset.stageId=b.id;card.dataset.stageRow=b.r.id;
       attachScheduleVisitLayout(area,card,b,start,scale,b.weekLane,span);
       const first=document.createElement('span');
       first.className='week-card-name';
@@ -4820,6 +4924,7 @@ function renderWeek(){
   sheet.style.gridTemplateColumns='46px '+dayWidths.join(' ');
   $('weekTimeline').replaceChildren(sheet);
   updateNowLine();
+  applyTimelineStageSelection();
 }
 $('dayViewButton').onclick=()=>setScheduleMode('day');
 $('weekViewButton').onclick=()=>setScheduleMode('week');
@@ -4996,7 +5101,9 @@ function bindScheduleQuickBooking(element,block){
     element.tabIndex=0;element.setAttribute('role','button');
     element.onkeydown=event=>{
       if(!['Enter',' '].includes(event.key))return;
-      event.preventDefault();openQuickBooking(row,element,detail,true);
+      event.preventDefault();
+      if(typeof selectTimelineStage==='function')selectTimelineStage(row.id,block.id);
+      openQuickBooking(row,element,detail,true);
     };
   }
   element.onclick=event=>{if(event.detail<=1)openQuickBooking(row,element,detail,event.detail===0);};
