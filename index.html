@@ -440,7 +440,7 @@ main :is(#scheduleTitle,#selectedDayLabel,.booking-heading h2,#workTableTitle){f
 .duplicate-slot-option span{grid-column:2;overflow-wrap:anywhere}
 .duplicate-slot-option .duplicate-slot-meta{color:#586a81;font-size:12px}
 #duplicateSlotDialog .bar{justify-content:flex-end}
-.work-treatment-sequence{margin-top:4px;padding:3px 5px;border:0;border-inline-start:2px solid #a7b9cf;border-radius:3px;background:#f2f6fb;color:#26354a;font-weight:650;white-space:normal}
+.work-treatment-sequence{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;margin-top:4px;padding:3px 5px;border:0;border-inline-start:2px solid #a7b9cf;border-radius:3px;background:#f2f6fb;color:#26354a;font-weight:650;white-space:normal}
 .booking-reconciliation strong{background:#fff0cf;color:#764910;border-radius:3px;padding:1px 4px;margin-inline-end:3px;white-space:nowrap}
 .booking-reconciliation.booking-review-needed{margin-top:4px;padding:4px 6px;border:0;border-radius:4px;background:#fff2bf;color:#573d08;overflow-wrap:anywhere}
 .booking-reconciliation.booking-review-needed strong{background:#ffe494;color:inherit}
@@ -522,14 +522,15 @@ html.yun-locked-pending body > *:not(#yunLockOverlay):not(#yunAuthOverlay){visib
 .work-table tr.search-hit>td{background:#fff6d6}
 #timeline .block.search-dim{opacity:.22!important;filter:saturate(.45)}
 .clinic-week #clinicWeekToday{padding:4px 7px;font-size:12px}
-.work-stage-edit{margin-inline-start:4px;padding:1px 6px;border:1px solid #b9c8de;border-radius:5px;background:#eef3fb;color:#2d4a7c;font:inherit;font-size:11px;line-height:18px;cursor:pointer;white-space:nowrap}
-.work-stage-edit:hover{background:#dfe9f8}
+.work-stage-edit{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;margin:0 0 0 auto;padding:0;width:24px;height:24px;border:1px solid #b9c8de;border-radius:6px;background:#eef3fb;color:#2d4a7c;line-height:1;cursor:pointer}
+.work-stage-edit:hover{background:#dfe9f8;border-color:#9fb6d8}
+.work-stage-edit svg{display:block;width:13px;height:13px}
 .work-stage-chip{display:inline-flex;align-items:center;min-height:22px;margin:0;padding:1px 6px;border:1px solid #b9c8de;border-radius:999px;background:#fff;color:#26354a;font:inherit;font-weight:650;font-size:inherit;line-height:1.25;cursor:pointer;white-space:normal;text-align:left}
 .work-stage-chip:hover{background:#e8f0fb}
 .work-stage-chip.work-step-anesthesia{background:var(--phase-bg,#dceafd);color:var(--phase-text,#2e5289);border-color:#9bb8e3}
 .work-stage-chip.work-step-staff{background:var(--phase-bg,#dcefe2);color:var(--phase-text,#2e6445);border-color:#9ac6a9}
 .work-stage-chip.work-step-consult{background:#efe8fb;color:#4b3a7a;border-color:#c3b3e6}
-#stageOrderDialog{width:min(560px,96vw);max-height:88vh;overflow:auto}
+#stageOrderDialog{width:min(600px,96vw);max-height:88vh;overflow:auto}
 #stageOrderDialog::backdrop{background:#1d2b3f66}
 .stage-order-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .stage-order-head h3{margin:0}
@@ -537,15 +538,27 @@ html.yun-locked-pending body > *:not(#yunLockOverlay):not(#yunAuthOverlay){visib
 .stage-order-sub{margin:2px 0 0;font-size:12px}
 .stage-order-hint{font-size:12px;line-height:1.45;margin:4px 0 8px}
 .stage-order-list{display:grid;gap:4px}
-.stage-order-item{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:5px 6px;border:1px solid #dfe4f0;border-radius:6px;background:#f8fafc}
+.stage-order-cols,.stage-order-item{display:grid;grid-template-columns:24px minmax(0,1fr) 64px 56px auto;align-items:center;column-gap:8px;row-gap:2px}
+.stage-order-cols{padding:0 7px;font-size:11px;font-weight:700;color:#5a6c86;letter-spacing:-.01em}
+.stage-order-cols span{white-space:nowrap}
+.stage-order-cols span:nth-child(1){text-align:center}
+.stage-order-cols span:nth-child(4){text-align:center}
+.stage-order-cols span:nth-child(5){text-align:right}
+.stage-order-item{padding:5px 7px;border:1px solid #dfe4f0;border-radius:6px;background:#f8fafc;cursor:pointer}
+.stage-order-item:focus-visible{outline:2px solid #3c66a8;outline-offset:1px}
 .stage-order-item.is-fixed{background:#f1f3f7;color:#55617a}
-.stage-order-num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:999px;background:#e3eaf6;color:#334b74;font-size:11px;font-weight:700;flex:0 0 auto}
+.stage-order-item.is-selected{border-color:#3c66a8;background:#eaf2ff;box-shadow:inset 0 0 0 1px #3c66a8}
+.stage-order-num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:999px;background:#e3eaf6;color:#334b74;font-size:11px;font-weight:700}
+.stage-order-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 6px;min-width:0}
 .stage-order-label{font-weight:700;min-width:0;overflow-wrap:anywhere}
-.stage-order-mark{flex:0 0 auto;font-size:13px}
-.stage-order-time{font-size:12px;color:#4b5c76;font-variant-numeric:tabular-nums;white-space:nowrap}
-.stage-order-status{font-size:11px;color:#425680;padding:0 5px;border-radius:4px;background:#e8eef8}
-.stage-order-btns{display:inline-flex;flex-wrap:wrap;gap:3px;margin-inline-start:auto}
-.stage-order-btns button{min-height:32px;min-width:32px;margin:0;padding:2px 7px;border:1px solid #c5d2e6;border-radius:5px;background:#fff;color:#2b426b;font:inherit;font-size:12px;line-height:1.1;cursor:pointer;white-space:nowrap}
+.stage-order-span{font-size:11.5px;color:#5b6c85;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stage-order-mark{font-size:13px;text-align:right;justify-self:end}
+.stage-order-status{font-size:11px;color:#425680;padding:0 5px;border-radius:4px;background:#e8eef8;white-space:nowrap}
+.stage-order-owner{font-size:12px;color:#425680;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage-order-dur{display:inline-flex;align-items:center;justify-content:center;justify-self:stretch;height:26px;padding:0 4px;border:1px solid #a9c4ec;border-radius:6px;background:#e2edff;color:#173d74;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stage-order-item.is-fixed .stage-order-dur{border-color:#cfd6e3;background:#e6eaf1;color:#465268}
+.stage-order-btns{display:inline-flex;flex-wrap:nowrap;justify-self:end;gap:3px}
+.stage-order-btns button{min-height:32px;min-width:32px;margin:0;padding:2px 6px;border:1px solid #c5d2e6;border-radius:5px;background:#fff;color:#2b426b;font:inherit;font-size:12px;line-height:1.1;cursor:pointer;white-space:nowrap}
 .stage-order-btns button:hover:not(:disabled){background:#e6effa}
 .stage-order-btns button:disabled{opacity:.4;cursor:default}
 .stage-order-btns button[data-stage-order-action="remove"]{color:#9b3338;border-color:#e3c3c6}
@@ -561,8 +574,24 @@ html.yun-locked-pending body > *:not(#yunLockOverlay):not(#yunAuthOverlay){visib
 #stageOrderStatus.is-error{color:#9b3338}
 #stageOrderUndo{padding:3px 8px;border:1px solid #c5d2e6;border-radius:5px;background:#fff;color:#2b426b;font:inherit;font-size:12px;cursor:pointer;min-height:32px;margin:0}
 #stageOrderUndo[hidden]{display:none}
-.stage-order-actions{justify-content:flex-end}
+.stage-order-actions{justify-content:flex-end;align-items:center;gap:10px}
 #stageOrderDialog .stage-order-actions .protocol-save{color:#fff;padding:6px 12px;border-radius:6px;font:inherit;font-size:13px}
+#stageOrderDetail{border:0;background:none;margin:0;padding:6px 2px;color:#1f4e96;font:inherit;font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
+#stageOrderDetail:hover{color:#143a75}
+@media(max-width:480px){
+  #stageOrderDialog{width:calc(100vw - 12px);padding:12px 10px}
+  .stage-order-cols,.stage-order-item{grid-template-columns:20px minmax(0,1fr) 46px 46px auto;column-gap:5px}
+  .stage-order-cols{padding:0 3px;font-size:9.5px;letter-spacing:-.03em}
+  .stage-order-item{padding:4px 4px}
+  .stage-order-num{width:18px;height:18px;font-size:10px}
+  .stage-order-label{font-size:12.5px}
+  .stage-order-span{font-size:10.5px}
+  .stage-order-owner{font-size:10.5px}
+  .stage-order-dur{height:24px;font-size:12px;border-radius:5px}
+  .stage-order-btns{gap:2px}
+  .stage-order-btns button{min-width:26px;min-height:30px;padding:1px 3px;font-size:11px}
+  .stage-order-btns button[data-stage-order-action="minus"],.stage-order-btns button[data-stage-order-action="plus"]{min-width:30px}
+}
 .work-status-more{display:none}
 @media(max-width:650px){
   .work-status-checks{flex-wrap:wrap;width:auto;gap:2px 10px}
@@ -573,7 +602,8 @@ html.yun-locked-pending body > *:not(#yunLockOverlay):not(#yunAuthOverlay){visib
   .work-status-more{display:inline-flex;align-items:center;justify-content:center;min-height:32px;min-width:32px;margin:0;padding:2px 8px;border:1px solid #c5d2e6;border-radius:5px;background:#eef3fb;color:#2d4a7c;font:inherit;font-size:12px;cursor:pointer}
   .work-table .manual-booking-remove{width:32px;height:32px;top:auto;bottom:0;right:0;font-size:14px}
   .work-table .work-stage-chip{min-height:32px;padding:2px 8px}
-  .work-stage-edit{min-height:32px}
+  .work-stage-edit{width:32px;height:32px;min-height:32px;margin-left:auto}
+  .work-stage-edit svg{width:15px;height:15px}
   .work-search{flex-basis:100%;max-width:none;margin-inline-start:0;order:3}
   .block.can-shift-time{touch-action:none}
   .quick-booking-nudge button{min-height:32px}
@@ -962,11 +992,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div id="stageUndoNotices" role="status" aria-live="polite"></div><dialog id="quickStageNoteDialog" aria-labelledby="quickStageNoteTitle"><form id="quickStageNoteForm"><h3 id="quickStageNoteTitle"></h3><label>시술 메모<textarea id="quickStageNoteInput" rows="3"></textarea></label><p id="quickStageNoteError" role="status"></p><div class="bar"><button type="submit" class="protocol-save">메모 저장</button><button type="submit" id="quickStageNoteComplete">완료 + 메모 저장</button><button type="button" id="closeQuickStageNote">닫기</button></div></form></dialog><dialog id="stageCompletionDialog" aria-labelledby="stageCompletionTitle"><h3 id="stageCompletionTitle">지금 시간 기준으로 수정할까요?</h3><p id="stageCompletionNow"></p><div id="stageCompletionChoices" class="bar"><button type="button" id="stageCompletionYes" class="protocol-save">네</button><button type="button" id="stageCompletionNo">아니오</button></div><form id="stageCompletionManual" hidden><div class="completion-wheels"><label>시<select id="stageCompletionHour" size="5"></select></label><label>분<select id="stageCompletionMinute" size="5"></select></label></div><button class="protocol-save">이 시각으로 완료</button></form><button type="button" id="stageCompletionClose">닫기</button></dialog><dialog id="stageOrderDialog" aria-labelledby="stageOrderTitle">
   <div class="stage-order-head"><h3 id="stageOrderTitle">시술 순서</h3><button type="button" id="stageOrderClose" aria-label="닫기" title="닫기">×</button></div>
   <p id="stageOrderSub" class="muted stage-order-sub"></p>
-  <p class="muted stage-order-hint">▲▼로 순서를 바꾸면 이 환자의 예정 단계 시각이 그 순서대로 다시 배치됩니다. 완료·진행 중 단계는 고정됩니다. 소요시간은 10분 단위로 조정하고, 마취·손주사 같은 단계는 아래에서 바로 추가할 수 있습니다.</p>
+  <p class="muted stage-order-hint">▲▼로 순서를 바꾸면 예정 단계 시각이 그 순서대로 다시 배치됩니다. 완료·진행 중 단계는 고정됩니다. 오른쪽 설정 시간 칸을 보며 -10/+10으로 10분 단위 조정하세요. 마취는 누르면 맨 앞(야누스 전)에 추가됩니다. 단계를 누르면 선택되어 아래 상세변경으로 들어갑니다.</p>
   <div id="stageOrderList" class="stage-order-list" role="list"></div>
   <div id="stageOrderAdd" class="stage-order-add"><span>+ 단계 추가</span><div id="stageOrderPresets" class="stage-order-presets" role="group" aria-label="단계 빠른 추가"></div></div>
   <p class="stage-order-status-row"><span id="stageOrderStatus" role="status"></span><button type="button" id="stageOrderUndo" data-stage-order-action="undo" hidden>↩ 되돌리기</button></p>
-  <div class="bar stage-order-actions"><button type="button" id="stageOrderDone" class="protocol-save">닫기</button></div>
+  <div class="bar stage-order-actions"><button type="button" id="stageOrderDone" class="protocol-save">닫기</button><button type="button" id="stageOrderDetail" class="stage-order-detail-link" data-stage-order-action="detail" aria-label="선택한 단계 상세변경">상세변경 →</button></div>
 </dialog>
 <dialog id="pendingEditDialog" aria-labelledby="pendingEditTitle"><form id="pendingEditForm" novalidate><h3 id="pendingEditTitle"></h3><button type="button" id="pendingEditClose" aria-label="닫기" title="닫기">×</button><p id="pendingEditRaw" class="muted"></p><label>처리 방식<select id="pendingEditAction"><option value="내원">내원 및 시술 반영</option><option value="시술수정">기존 예약의 시술 수정</option><option value="추가">새 예약 추가</option><option value="변경">기존 예약 시간 변경</option><option value="취소">기존 예약 취소</option></select></label><label>이름<input id="pendingEditName"></label><label id="pendingTargetLabel">기존 예약<select id="pendingEditTarget"></select></label><div id="pendingSchedule"><div class="pending-schedule-caption"><span id="pendingScheduleSummary"></span><button type="button" id="pendingScheduleToggle" aria-controls="pendingScheduleFields" aria-expanded="false">일정 수정</button></div><div id="pendingScheduleFields" hidden><label>날짜<input type="date" id="pendingScheduleDate"></label><label>시각<input type="time" id="pendingScheduleTime"></label></div></div><label id="pendingProcedureLabel">시술 내용<input id="pendingEditProcedure"></label><p id="pendingEditError" role="status"></p><div class="bar pending-edit-actions"><button type="submit" class="protocol-save">반영</button></div></form></dialog>
 <dialog id="cloudSettingsDialog" class="admin-settings cloud-dialog" aria-labelledby="cloudSettingsTitle">
@@ -3211,6 +3241,7 @@ function workSequenceStep(stage){
   const highlight=stage.phase==="a"?"anesthesia":staff?"staff":label.includes("상담")?"consult":"";
   return {label,highlight};
 }
+const WORK_STAGE_EDIT_ICON='<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M11.1 1.9a1.5 1.5 0 0 1 2.1 0l.9.9a1.5 1.5 0 0 1 0 2.1l-7.8 7.8-3.5 1 1-3.5 7.3-7.3Zm-6.3 8.9-.5 1.7 1.7-.5 6.4-6.4-1.2-1.2-6.4 6.4Z" fill="currentColor"/></svg>';
 function appendWorkTreatmentSequence(cell,row,notes){
   const stages=displayedStages(row).filter(stage=>stage.phase!=="u").sort((a,b)=>a.start-b.start);
   const steps=stages.map(stage=>({stage,...workSequenceStep(stage)}));
@@ -3240,9 +3271,9 @@ function appendWorkTreatmentSequence(cell,row,notes){
   if(editable){
     const edit=document.createElement("button");
     edit.type="button";edit.className="work-stage-edit";edit.dataset.stageRow=row.id;edit.dataset.stageEdit="order";
-    edit.textContent="≡ 순서 편집";edit.title="시술 단계 추가·순서 변경·삭제";
-    edit.setAttribute("aria-label",name(row)+" 시술 단계 순서 편집");
-    if(line.hasChildNodes())line.append(" ");
+    edit.innerHTML=WORK_STAGE_EDIT_ICON;
+    edit.title="순서 편집 · 시술 단계 추가·순서 변경·삭제";
+    edit.setAttribute("aria-label",name(row)+" 순서 편집");
     line.append(edit);
   }
   if(line.hasChildNodes())cell.append(line);
@@ -3251,14 +3282,13 @@ function appendWorkTreatmentSequence(cell,row,notes){
 
 /* ===== 업무표 시술 단계 순서 편집 · 즉시 추가 ===== */
 const workStagePresets=[
-  {key:'anesthesia',label:'마취',phase:'a',dur:30},
-  {key:'cream',label:'마취크림',phase:'a',dur:40},
+  {key:'anesthesia',label:'마취',phase:'a',dur:30,front:true},
   {key:'hand',label:'손주사',phase:'p',dur:20},
   {key:'calm',label:'진정관리',phase:'c',dur:15},
   {key:'aftercare',label:'후처치',phase:'c',dur:30},
   {key:'extraction',label:'압출',phase:'c',dur:20},
 ];
-let stageOrder={rowId:'',message:'',error:false};
+let stageOrder={rowId:'',message:'',error:false,selectedId:'',deferred:''};
 let workSearchText=new Map();
 function stageOrderStages(row){
   return displayedStages(row).filter(stage=>stage.phase!=='u').sort((a,b)=>a.start-b.start);
@@ -3290,21 +3320,21 @@ function workDayOverlapCount(date){
   return blocks.filter(block=>blocks.some(other=>other!==block&&other.start<block.start+block.dur&&block.start<other.start+other.dur)).length;
 }
 function stageOrderRow(){return stageOrder.rowId?merged().find(row=>row.id===stageOrder.rowId)||null:null;}
-function openStageOrder(row,stageId=''){
+function openStageOrder(row,stageId='',opts={}){
   if(!row||row.pending)return;
   if($('dlg').open)$('dlg').close();
   if(typeof closeQuickBooking==='function')closeQuickBooking();
-  stageOrder={rowId:row.id,message:'',error:false};
+  stageOrder={rowId:row.id,message:'',error:false,selectedId:stageId||'',deferred:opts.deferred||''};
   const dialog=$('stageOrderDialog');
   if(dialog&&!dialog.open)dialog.showModal();
   renderStageOrderDialog();
   if(stageId){
-    const target=dialog.querySelector('[data-stage-id="'+CSS.escape(stageId)+'"]');
+    const target=dialog.querySelector('.stage-order-item[data-stage-id="'+CSS.escape(stageId)+'"]');
     target?.scrollIntoView?.({block:'nearest'});
   }
 }
 function closeStageOrder(){
-  stageOrder={rowId:'',message:'',error:false};
+  stageOrder={rowId:'',message:'',error:false,selectedId:'',deferred:''};
   const dialog=$('stageOrderDialog');
   if(dialog?.open)dialog.close();
 }
@@ -3400,6 +3430,35 @@ function addWorkStage(row,preset){
   if(!quickBookingAllowed(row))return {error:'비활성 예약에는 단계를 추가할 수 없습니다.'};
   const stages=stageOrderStages(row);
   if(!stages.length)return {error:'먼저 예약·시술내용을 입력해 주세요.'};
+  const before=workDayOverlapCount(row.date);
+  const previous=over;
+  if(preset.front){
+    /* 마취는 무조건 맨 앞(야누스 전)에 넣고 예약 시작 시각부터 뒤 단계를 순서대로 다시 배치한다 */
+    const first=stages[0];
+    if(first.status!=='예정')return {error:'이미 시작한 단계가 있어 맨 앞에 '+preset.label+' 단계를 추가할 수 없습니다.'};
+    const anchor=Math.min(min(workRowTime(row)),first.start);
+    if(anchor+preset.dur>1440)return {error:'자정(24:00)을 넘어 추가할 수 없습니다.'};
+    const stage={id:'extra-stage-'+crypto.randomUUID(),label:preset.label,phase:preset.phase,start:anchor,dur:preset.dur,status:'예정'};
+    const layout=relayoutWorkStages([stage,...stages],0,anchor);
+    if(layout.error)return layout;
+    over={...over};
+    const revision=currentProcedurePlan(row)?.revision;
+    const extra=revision?{...stage,afterProcedureRevision:revision}:stage;
+    over['extra:'+row.id]=[...extraTreatmentStages(row),extra];
+    const changed=[];
+    for(const move of layout.moves){
+      if(move.id===stage.id)continue;
+      const current=over[move.id]||{};
+      if(current.start===move.start&&current.plannedStart===move.start)continue;
+      over[move.id]={...current,start:move.start,plannedStart:move.start};
+      changed.push(move.id);
+    }
+    if(!store()){over=previous;return {error:'저장하지 못했습니다.'};}
+    const after=workDayOverlapCount(row.date);
+    render();
+    offerStageUndo(name(row)+' · '+preset.label+' 추가',previous,[stage.id,'extra:'+row.id,...changed],'맨 앞에 추가됨');
+    return {id:stage.id,conflictDelta:after-before};
+  }
   const base=stages.filter(stage=>!isBoosterStaffStage(stage));
   const last=base.at(-1);
   const start=Math.max(0,last?last.start+last.dur:min(workRowTime(row)));
@@ -3408,8 +3467,6 @@ function addWorkStage(row,preset){
   const current=plan(row);
   const seq=treatmentSequence(current,stage,true);
   if(!seq)return {error:'이미 시작한 단계와 겹치거나 자정을 넘어 추가할 수 없습니다.'};
-  const before=workDayOverlapCount(row.date);
-  const previous=over;
   over={...over};
   if(!saveTreatmentSequence(row,stage,true)||!store()){over=previous;return {error:'저장하지 못했습니다.'};}
   const after=workDayOverlapCount(row.date);
@@ -3426,6 +3483,10 @@ function startCustomWorkStage(row){
   closeStageOrder();
   openEdit({id:'extra-stage-'+crypto.randomUUID(),r:row,phase:'c',start,dur:defaultStageDuration,label:'',status:'예정',newStage:true});
 }
+function stageOrderOwner(stage){
+  if(stage.role)return stage.role;
+  return {a:'마취',p:'원장',c:'직원',s:'상담',u:'확인'}[stage.phase]||'';
+}
 function renderStageOrderDialog(){
   const dialog=$('stageOrderDialog');
   if(!dialog||!dialog.open)return;
@@ -3435,6 +3496,7 @@ function renderStageOrderDialog(){
   $('stageOrderSub').textContent=workRowTime(row)+(inactive(row)?' · 비활성 예약':'')+(treatmentComplete(row)?' · 시술완료':'');
   const list=$('stageOrderList');list.replaceChildren();
   const stages=stageOrderStages(row);
+  if(!stages.some(stage=>stage.id===stageOrder.selectedId))stageOrder.selectedId=stages[0]?.id||'';
   if(!stages.length){
     $('stageOrderAdd').hidden=true;
     const p=document.createElement('p');p.className='stage-order-empty';
@@ -3443,14 +3505,26 @@ function renderStageOrderDialog(){
     p.append(' ',b);list.append(p);
   }else{
     $('stageOrderAdd').hidden=false;
+    const cols=document.createElement('div');cols.className='stage-order-cols';cols.setAttribute('aria-hidden','true');
+    for(const text of ['순서','단계 · 예정 시각','담당','설정 시간','조정']){const span=document.createElement('span');span.textContent=text;cols.append(span);}
+    list.append(cols);
     stages.forEach((stage,index)=>{
       const movable=movableWorkStage(stage);
-      const item=document.createElement('div');item.className='stage-order-item'+(movable?'':' is-fixed');item.setAttribute('role','listitem');item.dataset.stageId=stage.id;
+      const selected=stage.id===stageOrder.selectedId;
+      const item=document.createElement('div');
+      item.className='stage-order-item'+(movable?'':' is-fixed')+(selected?' is-selected':'');
+      item.setAttribute('role','listitem');item.dataset.stageId=stage.id;
+      if(selected)item.setAttribute('aria-current','true');
       const num=document.createElement('span');num.className='stage-order-num';num.textContent=String(index+1);
-      const label=document.createElement('span');label.className='stage-order-label';label.textContent=maskedPatientText(stageDisplayLabel(stage)||'단계');
-      const time=document.createElement('span');time.className='stage-order-time';time.textContent=fmt(stage.start)+'–'+fmt(stage.start+stage.dur)+' · '+stage.dur+'분';
-      item.append(num,label,time);
-      if(stage.status!=='예정'){const st=document.createElement('span');st.className='stage-order-status';st.textContent=stage.status;item.append(st);}
+      const main=document.createElement('div');main.className='stage-order-main';
+      const label=document.createElement('span');label.className='stage-order-label';label.textContent=maskedPatientText(stage.label||'단계');
+      main.append(label);
+      if(stage.status!=='예정'){const st=document.createElement('span');st.className='stage-order-status';st.textContent=stage.status;main.append(st);}
+      const span=document.createElement('span');span.className='stage-order-span';span.textContent=fmt(stage.start)+'–'+fmt(stage.start+stage.dur);
+      main.append(span);
+      const owner=document.createElement('span');owner.className='stage-order-owner';owner.textContent=maskedPatientText(stageOrderOwner(stage)||'—');
+      const dur=document.createElement('span');dur.className='stage-order-dur';dur.textContent=stage.dur+'분';dur.title='설정 시간 '+stage.dur+'분';
+      item.append(num,main,owner,dur);
       if(!movable){
         const lock=document.createElement('span');lock.className='stage-order-mark';
         lock.textContent='🔒';lock.title=stage.status!=='예정'?'완료·진행 중 단계는 고정':'확인 필요 단계는 고정';
@@ -3469,7 +3543,6 @@ function renderStageOrderDialog(){
           mk('down','▼',safe+' 뒤로',!nextMovable,'뒤 예정 단계와 순서 바꾸기'),
           mk('minus','-10',safe+' 10분 줄이기',stage.dur<=5,'소요시간 10분 줄이기'),
           mk('plus','+10',safe+' 10분 늘리기',stage.dur>=600,'소요시간 10분 늘리기'),
-          mk('edit','편집',safe+' 상세 편집',false,'단계 상세 편집'),
           mk('remove','✕',safe+' 단계 삭제',false,'단계 삭제')
         );
         item.append(btns);
@@ -3481,7 +3554,8 @@ function renderStageOrderDialog(){
   if(!presets.children.length){
     for(const preset of workStagePresets){
       const b=document.createElement('button');b.type='button';b.dataset.stagePreset=preset.key;b.textContent=preset.label;
-      b.title=preset.label+' '+preset.dur+'분 추가';b.setAttribute('aria-label',preset.label+' '+preset.dur+'분 추가');presets.append(b);
+      const label=preset.label+' '+preset.dur+'분 추가'+(preset.front?' · 맨 앞에 배치':'');
+      b.title=label;b.setAttribute('aria-label',label);presets.append(b);
     }
     const custom=document.createElement('button');custom.type='button';custom.dataset.stageOrderAction='custom';custom.textContent='직접 입력…';
     custom.setAttribute('aria-label','직접 입력으로 단계 추가');presets.append(custom);
@@ -3511,13 +3585,19 @@ $('workRows').addEventListener('click',event=>{
 });
 $('stageOrderDialog').addEventListener('click',event=>{
   const button=event.target.closest('button');
-  if(!button||!$('stageOrderDialog').contains(button))return;
+  if(!button||!$('stageOrderDialog').contains(button)){
+    const item=event.target.closest('.stage-order-item');
+    if(item&&$('stageOrderDialog').contains(item)&&item.dataset.stageId&&stageOrder.selectedId!==item.dataset.stageId){
+      stageOrder.selectedId=item.dataset.stageId;renderStageOrderDialog();
+    }
+    return;
+  }
   if(button.id==='stageOrderClose'||button.id==='stageOrderDone'){closeStageOrder();return;}
   const row=stageOrderRow();
   if(!row){closeStageOrder();return;}
   if(button.dataset.stagePreset){
     const preset=workStagePresets.find(item=>item.key===button.dataset.stagePreset);
-    if(preset)setStageOrderResult(addWorkStage(row,preset),preset.label+' 추가됨');
+    if(preset){const result=addWorkStage(row,preset);if(result?.id)stageOrder.selectedId=result.id;setStageOrderResult(result,preset.label+' 추가됨');}
     return;
   }
   const action=button.dataset.stageOrderAction;
@@ -3528,16 +3608,24 @@ $('stageOrderDialog').addEventListener('click',event=>{
     if(undo){stageOrder.message='';undo();renderStageOrderDialog();}
     return;
   }
+  if(button.id==='stageOrderDetail'||action==='detail'){
+    const deferred=stageOrder.deferred;
+    const current=merged().find(item=>item.id===row.id)||row;
+    const stages=stageOrderStages(current);
+    const target=stages.find(item=>item.id===stageOrder.selectedId)||null;
+    closeStageOrder();
+    if(deferred==='procedure'){openBookingProcedure(current);return;}
+    if(target){openEdit(target);return;}
+    openWorkEditor(current);
+    return;
+  }
   const id=button.dataset.stageId;
+  if(id)stageOrder.selectedId=id;
   if(action==='up'||action==='down')setStageOrderResult(moveWorkStage(row,id,action==='up'?-1:1),'순서 변경됨');
   else if(action==='plus'||action==='minus')setStageOrderResult(adjustWorkStageDuration(row,id,action==='plus'?10:-10),action==='plus'?'10분 늘림':'10분 줄임');
   else if(action==='remove')setStageOrderResult(removeWorkStage(row,id),'삭제됨');
-  else if(action==='edit'){
-    const stage=displayedStages(row).find(item=>item.id===id);
-    if(stage){closeStageOrder();openEdit(stage);}
-  }
 });
-$('stageOrderDialog').addEventListener('close',()=>{stageOrder={rowId:'',message:'',error:false};});
+$('stageOrderDialog').addEventListener('close',()=>{stageOrder={rowId:'',message:'',error:false,selectedId:'',deferred:''};});
 /* ===== 스케줄표 단계 선택 · Delete/Backspace로 그 단계만 삭제 ===== */
 let selectedTimelineStage=null;
 function timelineStageBlock(rowId,stageId){
@@ -3708,7 +3796,7 @@ for(const [kind,value] of [['time',fmt(b.start)],...(b.scheduleShowName?[['name'
 }
 if(doctorBedOverlap.has(b.id)){const bedBadge=document.createElement('span');bedBadge.className='bed-overlap-badge';bedBadge.textContent='원장 베드 중복';line.append(bedBadge)}
 el.append(line);el.title=fmt(b.start)+' '+name(b.r)+' · '+maskedPatientText(details)+' · '+b.status+' · '+maskedPatientText(b.r.memo||'');
-bindScheduleQuickBooking(el,b);makeTreatmentDraggable(el,b,date,scale,sorted);appendTimelineCancelAction(el,b.r);if(!b.r.pending&&!b.r.navOnly&&!inactive(b.r)){const change=document.createElement('button');change.type='button';change.className='timeline-procedure-edit';change.textContent='✎';change.title='시술 변경';change.setAttribute('aria-label',name(b.r)+' 시술 변경');change.onclick=event=>{event.stopPropagation();openBookingProcedure(b.r)};el.append(change);const note=document.createElement("button");note.type="button";note.className="timeline-procedure-edit timeline-quick-note";note.textContent="메모";note.onclick=event=>{event.stopPropagation();openQuickStageNote(b)};el.append(note)}tl.append(el)}$('summary').textContent=`예약 ${rr.length}건 · 동의보감 미등록 ${rr.filter(r=>r.missing).length}건 · 원장 시술/상담 겹침 ${conflicts}블록${doctorBedOverlap.size?' · 원장 베드 중복 '+doctorBedOverlap.size+'블록':''} · 직원 관리 동시 3건 이상 ${staffOverlap(sorted)?'있음':'없음'} · 확인 필요 ${blocks.filter(b=>b.phase==='u').length}건`;renderChecklist(rr, blocks);updateNowLine();applyTimelineStageSelection()}
+bindScheduleQuickBooking(el,b);makeTreatmentDraggable(el,b,date,scale,sorted);appendTimelineCancelAction(el,b.r);if(!b.r.pending&&!b.r.navOnly&&!inactive(b.r)){const change=document.createElement('button');change.type='button';change.className='timeline-procedure-edit';change.textContent='✎';change.title='시술 변경';change.setAttribute('aria-label',name(b.r)+' 시술 변경');change.onclick=event=>{event.stopPropagation();openScheduleProcedureEdit(b.r,b.id)};el.append(change);const note=document.createElement("button");note.type="button";note.className="timeline-procedure-edit timeline-quick-note";note.textContent="메모";note.onclick=event=>{event.stopPropagation();openQuickStageNote(b)};el.append(note)}tl.append(el)}$('summary').textContent=`예약 ${rr.length}건 · 동의보감 미등록 ${rr.filter(r=>r.missing).length}건 · 원장 시술/상담 겹침 ${conflicts}블록${doctorBedOverlap.size?' · 원장 베드 중복 '+doctorBedOverlap.size+'블록':''} · 직원 관리 동시 3건 이상 ${staffOverlap(sorted)?'있음':'없음'} · 확인 필요 ${blocks.filter(b=>b.phase==='u').length}건`;renderChecklist(rr, blocks);updateNowLine();applyTimelineStageSelection()}
 function updateNowLine(){
   const now=koreaNow(),today=now.slice(0,10);
   const minute=min(now.slice(11,16))+new Date().getSeconds()/60;
@@ -6820,12 +6908,19 @@ for(const [form,preview] of [["walkinForm",previewWalkinBooking],["workEditForm"
   $(form).addEventListener("input",preview);
 }
 function quickBookingAllowed(row){return !row.pending&&!inactive(row);}
+function openScheduleProcedureEdit(row,stageId){
+  const current=merged().find(item=>item.id===row.id)||row;
+  const stage=displayedStages(current).find(item=>item.id===stageId);
+  if(quickBookingAllowed(current)&&stage&&stage.phase!=='u'){openStageOrder(current,stage.id,{deferred:'procedure'});return;}
+  openBookingProcedure(current);
+}
 function bindScheduleQuickBooking(element,block){
   const row=block.r;
   if(row.pending)return;
   const detail=()=>{
     const current=merged().find(item=>item.id===row.id)||row;
     const stage=displayedStages(current).find(item=>item.id===block.id);
+    if(quickBookingAllowed(current)&&stage&&stage.phase!=='u'){openStageOrder(current,stage.id,{deferred:'stage'});return;}
     if(stage)openEdit(stage);else openBookingProcedure(current);
   };
   if(!quickBookingAllowed(row)){element.onclick=detail;return;}
