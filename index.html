@@ -642,6 +642,7 @@ header.clinic .cloud-badge[data-state="saving"]{background:#fff3df;border-color:
 #dlg.se-dialog .se-pills{display:flex;flex-wrap:wrap;gap:6px}
 #dlg.se-dialog .se-pills-role .se-role{flex:1 1 0;min-width:88px}
 #dlg.se-dialog .se-pills-role .se-legacy{flex:0 1 auto}
+.se-pills-role .se-role-anes{flex:1 1 0;min-width:88px}
 #dlg.se-dialog .se-pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;margin:0;padding:0 14px;border:1px solid #d1dbec;border-radius:9px;background:#f6f8fd;color:#38507a;font:inherit;font-size:13px;font-weight:650;line-height:1;white-space:nowrap;cursor:pointer;filter:none;transition:background .12s,border-color .12s,color .12s}
 #dlg.se-dialog .se-pill:hover{background:#e9f0fb;border-color:#b6c8e6;filter:none}
 #dlg.se-dialog .se-pill[aria-pressed=true]{background:#253f70;border-color:#253f70;color:#fff;font-weight:750;box-shadow:0 2px 6px #1a2f5c3b}
@@ -651,6 +652,7 @@ header.clinic .cloud-badge[data-state="saving"]{background:#fff3df;border-color:
 #dlg.se-dialog .se-dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;box-shadow:inset 0 0 0 1px #0000001f}
 #dlg.se-dialog .se-dot-p{background:#e8c35c}
 #dlg.se-dialog .se-dot-c{background:#7cc198}
+.se-dot-a{background:#7fa7dd}
 #dlg.se-dialog #editFlags.se-flags{display:flex;flex-wrap:wrap;gap:5px}
 #dlg.se-dialog #editFlags.se-flags>label{position:relative;display:inline-flex;align-items:center;gap:5px;min-height:31px;margin:0;padding:0 9px 0 7px;border:1px solid #d1dbec;border-radius:999px;background:#f6f8fd;color:#465170;font-size:12px;font-weight:600;line-height:1;white-space:nowrap;cursor:pointer;user-select:none}
 #dlg.se-dialog #editFlags.se-flags>label:hover{background:#e9f0fb;border-color:#b6c8e6}
@@ -726,6 +728,13 @@ header.clinic .cloud-badge[data-state="saving"]{background:#fff3df;border-color:
 .menu-rf-row[hidden]{display:none}
 .menu-chip.menu-rf-toggle{border-style:dashed;border-color:#9fb6dd;background:#fff;color:#314d7d;font-weight:700}
 .menu-chip.menu-rf-toggle[aria-pressed=true]{border-style:solid;background:#253f70;border-color:#253f70;color:#fff}
+.menu-anes-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0}
+.menu-anes-row[hidden]{display:none}
+.menu-chip.menu-anes-toggle{border-style:dashed;border-color:#c59a6a;background:#fff;color:#7a4d1f;font-weight:700}
+.menu-chip.menu-anes-toggle[aria-pressed=true]{border-style:solid;background:#7a4d1f;border-color:#7a4d1f;color:#fff}
+.menu-anes-dur{display:inline-flex;align-items:center;gap:3px;flex:0 0 auto;font-size:10.5px;font-weight:650;color:#485b7d}
+.menu-anes-dur input{width:42px;min-height:23px;margin:0;padding:0 3px;border:1px solid #d1dbec;border-radius:8px;background:#f6f8fd;text-align:center;font:inherit;font-size:11px;font-weight:700;color:#20335b;-moz-appearance:textfield;appearance:textfield}
+.menu-anes-dur input::-webkit-outer-spin-button,.menu-anes-dur input::-webkit-inner-spin-button{-webkit-appearance:none;appearance:none;margin:0}
 /* walkinDialog(예약 추가) — .se-dialog 밖 */
 .menu-pick{display:flex;flex-direction:column;gap:5px;margin:2px 0 8px}
 .menu-pick-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 8px}
@@ -879,11 +888,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div id="menuPresetChips" class="menu-pick-cats" role="group" aria-labelledby="menuPresetHeading"></div>
 <div id="menuVariantRow" class="menu-variant-row" role="group" aria-label="회차 종류 선택" hidden></div>
 <div id="menuRfRow" class="menu-rf-row" hidden><button type="button" id="menuRfToggle" class="menu-chip menu-rf-toggle" aria-pressed="false">+ 퓨라셀 고주파 함께</button></div>
+<div id="menuAnesRow" class="menu-anes-row" hidden><button type="button" id="menuAnesToggle" class="menu-chip menu-anes-toggle" aria-pressed="false">+ 마취 후 손주사</button><label class="menu-anes-dur">마취 <input id="menuAnesDuration" type="number" inputmode="numeric" min="5" max="120" step="5" value="30" aria-label="마취 소요시간(분)">분</label></div>
 <div id="menuPlanPreview" class="menu-plan-preview" hidden></div>
 <p id="menuPlanHint" class="menu-plan-hint" role="status" hidden></p>
 </div>
 <div class="se-field"><div class="se-labelrow"><label class="se-label" for="editStageLabel">시술·단계 이름</label><div id="stagePresets" class="se-presets" role="group" aria-label="빠른 시술 이름" hidden><button type="button" class="se-mini" id="stagePresetToning">토닝</button><button type="button" class="se-mini" id="stagePresetSpot">점 제거</button></div></div><input id="editStageLabel" class="se-input se-name-input" type="text" maxlength="80" placeholder="예: 토닝, 점 제거, 진정관리" autocomplete="off" required></div>
-<div class="se-field"><span class="se-label" id="stageRoleHeading">단계</span><div id="stageRoleGroup" class="se-pills se-pills-role" role="group" aria-labelledby="stageRoleHeading"><button type="button" class="se-pill se-role" data-phase="p" data-role="원장" aria-pressed="false"><i class="se-dot se-dot-p" aria-hidden="true"></i>원장</button><button type="button" class="se-pill se-role" data-phase="c" data-role="실장" aria-pressed="false"><i class="se-dot se-dot-c" aria-hidden="true"></i>실장</button><button type="button" class="se-pill se-role" data-phase="c" data-role="피부관리사" aria-pressed="false"><i class="se-dot se-dot-c" aria-hidden="true"></i>피부관리사</button><button type="button" class="se-pill se-legacy" id="stageRoleLegacy" aria-pressed="false" hidden></button></div><input type="hidden" id="phase" value="p"><input type="hidden" id="stageRole" value=""></div>
+<div class="se-field"><span class="se-label" id="stageRoleHeading">단계</span><div id="stageRoleGroup" class="se-pills se-pills-role" role="group" aria-labelledby="stageRoleHeading"><button type="button" class="se-pill se-role" data-phase="p" data-role="원장" aria-pressed="false"><i class="se-dot se-dot-p" aria-hidden="true"></i>원장</button><button type="button" class="se-pill se-role" data-phase="c" data-role="실장" aria-pressed="false"><i class="se-dot se-dot-c" aria-hidden="true"></i>실장</button><button type="button" class="se-pill se-role" data-phase="c" data-role="피부관리사" aria-pressed="false"><i class="se-dot se-dot-c" aria-hidden="true"></i>피부관리사</button><button type="button" class="se-pill se-role-anes" id="stageRoleAnes" data-phase="a" data-role="" aria-pressed="false"><i class="se-dot se-dot-a" aria-hidden="true"></i>마취·대기</button><button type="button" class="se-pill se-legacy" id="stageRoleLegacy" aria-pressed="false" hidden></button></div><input type="hidden" id="phase" value="p"><input type="hidden" id="stageRole" value=""></div>
 <div class="se-field"><div class="se-grid2"><div class="se-field"><div class="se-labelrow"><label class="se-label" for="start">시작시간</label><span class="se-hint">1420 → 14:20</span></div><input id="start" class="se-input se-time-input" type="text" inputmode="numeric" maxlength="5" placeholder="14:20" autocomplete="off" spellcheck="false" required></div><div class="se-field"><label class="se-label" for="duration">소요시간(분)</label><input id="duration" class="se-input se-duration-input" aria-label="소요시간(분)" type="number" inputmode="numeric" min="1" max="600" step="5" required></div></div><div id="durationPresets" class="se-presets se-duration-presets" role="group" aria-label="소요시간 빠른 선택"><button type="button" class="se-mini" data-duration="10" aria-pressed="false">10분</button><button type="button" class="se-mini" data-duration="15" aria-pressed="false">15분</button><button type="button" class="se-mini" data-duration="20" aria-pressed="false">20분</button><button type="button" class="se-mini" data-duration="30" aria-pressed="false">30분</button><button type="button" class="se-mini" data-duration="40" aria-pressed="false">40분</button><button type="button" class="se-mini" data-duration="60" aria-pressed="false">60분</button></div></div>
 <div class="se-field"><span class="se-label" id="stageStatusHeading">상태</span><div id="statusChoices" class="se-pills" role="group" aria-labelledby="stageStatusHeading"><button type="button" class="se-pill" data-status="예정" aria-pressed="false">예정</button><button type="button" class="se-pill" data-status="진행 중" aria-pressed="false">진행 중</button><button type="button" class="se-pill" data-status="완료" aria-pressed="false">완료</button><button type="button" class="se-pill se-legacy" id="statusLegacy" aria-pressed="false" hidden></button></div><input type="hidden" id="status" value="예정"></div>
 <div class="se-field"><span class="se-label" id="stageOriginHeading">예약 출처</span><div id="originChoices" class="se-pills" role="group" aria-labelledby="stageOriginHeading"><button type="button" class="se-pill" data-origin="" aria-pressed="false">미지정</button><button type="button" class="se-pill" data-origin="예약" aria-pressed="false">예약</button><button type="button" class="se-pill" data-origin="워크인" aria-pressed="false">워크인</button><button type="button" class="se-pill" data-origin="전화예약" aria-pressed="false">전화예약</button><button type="button" class="se-pill" data-origin="네이버" aria-pressed="false">네이버</button><button type="button" class="se-pill se-legacy" id="originLegacy" aria-pressed="false" hidden></button></div><input type="hidden" id="origin" value=""></div>
@@ -900,7 +910,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <label>환자 이름<input id="walkinName" type="text" maxlength="40"></label>
       <label id="walkinDateField">날짜<input id="walkinDate" type="date"></label>
       <label>시간<input id="walkinTime" type="time"></label>
-      <label>초진·재진<select id="walkinVisitType"><option value="">미확인</option><option>초진</option><option>재진</option></select></label><label>시술·예약 내용<input id="walkinProcedure" type="text" maxlength="120"></label><div class="quick-treatment-options" role="group" aria-label="자주 쓰는 시술" data-procedure-input="walkinProcedure"></div><div id="walkinMenuPick" class="menu-pick"><div class="menu-pick-head"><span class="menu-pick-title">메뉴·패키지 빠른 선택</span><div id="walkinMenuPackageToggle" class="menu-pkg-toggle" role="group" aria-label="패키지 이용 여부"><button type="button" class="menu-pkg-btn" data-package="0" aria-pressed="true">단품 (패키지 아님)</button><button type="button" class="menu-pkg-btn" data-package="1" aria-pressed="false">패키지 이용중</button></div></div><div id="walkinMenuRoundRow" class="menu-round-row" hidden><span class="menu-round-label">회차</span><div id="walkinMenuRounds" class="menu-round-chips" role="group" aria-label="회차 빠른 선택"></div></div><div id="walkinMenuChips" class="menu-pick-cats" role="group" aria-label="메뉴·패키지 빠른 선택"></div><div id="walkinMenuVariants" class="menu-variant-row" role="group" aria-label="회차 종류 선택" hidden></div><div id="walkinMenuRfRow" class="menu-rf-row" hidden><button type="button" id="walkinMenuRfToggle" class="menu-chip menu-rf-toggle" aria-pressed="false">+ 퓨라셀 고주파 함께</button></div><p id="walkinMenuHint" class="menu-plan-hint" role="status" hidden></p></div><button type="button" class="booking-action" id="walkinManageProtocols">시술 목록 관리</button><p class="reservation-time-preview" id="walkinTimePreview" role="status" hidden></p>
+      <label>초진·재진<select id="walkinVisitType"><option value="">미확인</option><option>초진</option><option>재진</option></select></label><label>시술·예약 내용<input id="walkinProcedure" type="text" maxlength="120"></label><div class="quick-treatment-options" role="group" aria-label="자주 쓰는 시술" data-procedure-input="walkinProcedure"></div><div id="walkinMenuPick" class="menu-pick"><div class="menu-pick-head"><span class="menu-pick-title">메뉴·패키지 빠른 선택</span><div id="walkinMenuPackageToggle" class="menu-pkg-toggle" role="group" aria-label="패키지 이용 여부"><button type="button" class="menu-pkg-btn" data-package="0" aria-pressed="true">단품 (패키지 아님)</button><button type="button" class="menu-pkg-btn" data-package="1" aria-pressed="false">패키지 이용중</button></div></div><div id="walkinMenuRoundRow" class="menu-round-row" hidden><span class="menu-round-label">회차</span><div id="walkinMenuRounds" class="menu-round-chips" role="group" aria-label="회차 빠른 선택"></div></div><div id="walkinMenuChips" class="menu-pick-cats" role="group" aria-label="메뉴·패키지 빠른 선택"></div><div id="walkinMenuVariants" class="menu-variant-row" role="group" aria-label="회차 종류 선택" hidden></div><div id="walkinMenuRfRow" class="menu-rf-row" hidden><button type="button" id="walkinMenuRfToggle" class="menu-chip menu-rf-toggle" aria-pressed="false">+ 퓨라셀 고주파 함께</button></div><div id="walkinMenuAnesRow" class="menu-anes-row" hidden><button type="button" id="walkinMenuAnesToggle" class="menu-chip menu-anes-toggle" aria-pressed="false">+ 마취 후 손주사</button><label class="menu-anes-dur">마취 <input id="walkinMenuAnesDuration" type="number" inputmode="numeric" min="5" max="120" step="5" value="30" aria-label="마취 소요시간(분)">분</label></div><p id="walkinMenuHint" class="menu-plan-hint" role="status" hidden></p></div><button type="button" class="booking-action" id="walkinManageProtocols">시술 목록 관리</button><p class="reservation-time-preview" id="walkinTimePreview" role="status" hidden></p>
     </div>
     <p id="walkinError" role="status"></p>
     <div class="bar walkin-dialog-actions"><button type="submit" id="walkinSave" class="protocol-save">저장</button><button type="button" id="walkinClose">닫기</button></div>
@@ -952,7 +962,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div id="stageUndoNotices" role="status" aria-live="polite"></div><dialog id="quickStageNoteDialog" aria-labelledby="quickStageNoteTitle"><form id="quickStageNoteForm"><h3 id="quickStageNoteTitle"></h3><label>시술 메모<textarea id="quickStageNoteInput" rows="3"></textarea></label><p id="quickStageNoteError" role="status"></p><div class="bar"><button type="submit" class="protocol-save">메모 저장</button><button type="submit" id="quickStageNoteComplete">완료 + 메모 저장</button><button type="button" id="closeQuickStageNote">닫기</button></div></form></dialog><dialog id="stageCompletionDialog" aria-labelledby="stageCompletionTitle"><h3 id="stageCompletionTitle">지금 시간 기준으로 수정할까요?</h3><p id="stageCompletionNow"></p><div id="stageCompletionChoices" class="bar"><button type="button" id="stageCompletionYes" class="protocol-save">네</button><button type="button" id="stageCompletionNo">아니오</button></div><form id="stageCompletionManual" hidden><div class="completion-wheels"><label>시<select id="stageCompletionHour" size="5"></select></label><label>분<select id="stageCompletionMinute" size="5"></select></label></div><button class="protocol-save">이 시각으로 완료</button></form><button type="button" id="stageCompletionClose">닫기</button></dialog><dialog id="stageOrderDialog" aria-labelledby="stageOrderTitle">
   <div class="stage-order-head"><h3 id="stageOrderTitle">시술 순서</h3><button type="button" id="stageOrderClose" aria-label="닫기" title="닫기">×</button></div>
   <p id="stageOrderSub" class="muted stage-order-sub"></p>
-  <p class="muted stage-order-hint">▲▼로 순서를 바꾸면 이 환자의 예정 단계 시각이 그 순서대로 다시 배치됩니다. 완료·진행 중 단계와 부스터 자동 단계는 고정됩니다. 소요시간은 10분 단위로 조정합니다.</p>
+  <p class="muted stage-order-hint">▲▼로 순서를 바꾸면 이 환자의 예정 단계 시각이 그 순서대로 다시 배치됩니다. 완료·진행 중 단계는 고정됩니다. 소요시간은 10분 단위로 조정하고, 마취·손주사 같은 단계는 아래에서 바로 추가할 수 있습니다.</p>
   <div id="stageOrderList" class="stage-order-list" role="list"></div>
   <div id="stageOrderAdd" class="stage-order-add"><span>+ 단계 추가</span><div id="stageOrderPresets" class="stage-order-presets" role="group" aria-label="단계 빠른 추가"></div></div>
   <p class="stage-order-status-row"><span id="stageOrderStatus" role="status"></span><button type="button" id="stageOrderUndo" data-stage-order-action="undo" hidden>↩ 되돌리기</button></p>
@@ -1048,6 +1058,30 @@ const MENU_ROLES = ['원장', '실장', '피부관리사'];
 const MENU_PRESETS_REV = 2;
 const MENU_LEGACY_PRESET_IDS = ['dual-10', 'dual-diamang-10', 'dual-placenta-10', 'eye-rf'];
 const MENU_MOISTURE_CONFLICT_TEXT = '같은 날 수분관리와 고주파(기본탄력관리)는 함께 시술할 수 없습니다 — 고주파 크림 유분';
+/* 스킨부스터(디아망·태반·미주안·라디쥬 등)는 마취 후 원장 손주사로 진행하는 경우가 있어 '+ 마취 후 손주사' 옵션을 제공한다 */
+const MENU_BOOSTER_PATTERN = /스킨\s*부스터|디아망|태반|미주안|미주란|라디[쥬주]/;
+const MENU_ANES_LABEL = '마취';
+const MENU_ANES_MEMO = '마취 후 손주사';
+const MENU_ANES_DEFAULT_DUR = 30;
+function menuIsBoosterLabel(label) { return MENU_BOOSTER_PATTERN.test(String(label || '')); }
+function menuIsBoosterSteps(steps) { return (steps || []).some(function (s) { return s && menuIsBoosterLabel(s.label); }); }
+function menuIsBoosterPreset(preset, variantKey) { return !!preset && menuIsBoosterSteps(menuActiveSteps(preset, variantKey)); }
+function menuAnesDurValue(value) { const n = Math.round(Number(value)); return Number.isFinite(n) && n >= 5 && n <= 120 ? n : MENU_ANES_DEFAULT_DUR; }
+function menuAnesMemoText(dur) { return '마취 ' + menuAnesDurValue(dur) + '분 후 손주사'; }
+/* 예약 내용에서 '마취 후 손주사' / '마취 N분' 표시를 읽는다 */
+function menuAnesHint(memo) {
+  const raw = String(memo == null ? '' : memo);
+  if (!/마취|손\s*주\s*사/.test(raw)) return null;
+  const m = /마취\s*(?:크림\s*)?(\d{1,3})\s*분/.exec(raw);
+  return { on: true, hand: /손\s*주\s*사/.test(raw), dur: m ? menuAnesDurValue(m[1]) : MENU_ANES_DEFAULT_DUR };
+}
+function stripMenuAnesHint(text) {
+  return String(text == null ? '' : text)
+    .replace(/[\s·,/]*(?:마취(?:\s*크림)?\s*(?:\d{1,3}\s*분)?\s*)?후\s*손\s*주\s*사/g, '')
+    .replace(/[\s·,/]*손\s*주\s*사/g, '')
+    .replace(/[\s·,/]*마취(?:\s*크림)?(?:\s*\d{1,3}\s*분)?/g, '')
+    .trim();
+}
 
 function ms(label, role, dur) { return { label: label, role: role, dur: dur }; }
 
@@ -1154,14 +1188,22 @@ function menuPriceFor(preset, pkg) {
   const raw = pkg ? preset.packagePrice : preset.price;
   return raw == null ? null : raw;
 }
-/* 선택한 메뉴 + 변형 + '+ 퓨라셀 고주파 함께' 토글을 합친 단계 목록 */
-function menuStepsFor(preset, variantKey, rfOn) {
-  const steps = menuActiveSteps(preset, variantKey);
-  if (!rfOn || !menuCanRf(preset)) return steps;
-  const rfPreset = menuRfPresetFor(preset);
-  const rfSteps = rfPreset ? menuActiveSteps(rfPreset, '') : [{ label: '기본탄력관리', role: '피부관리사', dur: 30 }];
-  const extra = rfSteps.length > 1 ? rfSteps.slice(1) : rfSteps;
-  return steps.concat(extra);
+/* 선택한 메뉴 + 변형 + '+ 퓨라셀 고주파 함께' / '+ 마취 후 손주사' 토글을 합친 단계 목록 */
+function menuStepsFor(preset, variantKey, rfOn, anesOn, anesDur) {
+  let steps = menuActiveSteps(preset, variantKey);
+  if (rfOn && menuCanRf(preset)) {
+    const rfPreset = menuRfPresetFor(preset);
+    const rfSteps = rfPreset ? menuActiveSteps(rfPreset, '') : [{ label: '기본탄력관리', role: '피부관리사', dur: 30 }];
+    const extra = rfSteps.length > 1 ? rfSteps.slice(1) : rfSteps;
+    steps = steps.concat(extra);
+  }
+  if (anesOn) {
+    const handSteps = steps.map(function (s) {
+      return (menuIsBoosterLabel(s.label) && !/손\s*주\s*사/.test(s.label)) ? Object.assign({}, s, { label: s.label + ' 손주사' }) : s;
+    });
+    steps = [{ label: MENU_ANES_LABEL, phase: 'a', role: '', dur: menuAnesDurValue(anesDur) }].concat(handSteps);
+  }
+  return steps;
 }
 
 /* 예약 내용(memo)이 메뉴 프리셋 이름(또는 별칭)과 같으면 그 메뉴의 단계로 자동 계획을 만든다.
@@ -1170,7 +1212,10 @@ function menuMemoPlan(memo) {
   if (!Array.isArray(menuPresets) || !menuPresets.length) return null;
   const raw = String(memo == null ? '' : memo).trim();
   if (!raw) return null;
-  const parsed = parseMenuRoundSuffix(raw);
+  const anesHint = menuAnesHint(raw);
+  const base = anesHint ? stripMenuAnesHint(raw) : raw;
+  if (!base) return null;
+  const parsed = parseMenuRoundSuffix(base);
   const key = menuNormText(parsed.text);
   if (!key) return null;
   const hits = [];
@@ -1192,9 +1237,11 @@ function menuMemoPlan(memo) {
   if (!hits.length) return null;
   hits.sort(function (a, b) { return b.score - a.score; });
   const hit = hits[0];
-  const steps = menuActiveSteps(hit.preset, hit.variant ? hit.variant.key : '');
+  const anesOn = !!(anesHint && anesHint.on);
+  const steps = menuStepsFor(hit.preset, hit.variant ? hit.variant.key : '', false, anesOn, anesHint ? anesHint.dur : MENU_ANES_DEFAULT_DUR);
   if (!steps.length) return null;
-  return { preset: hit.preset, variant: hit.variant, steps: steps, round: parsed.round, price: hit.preset.price == null ? null : hit.preset.price };
+  return { preset: hit.preset, variant: hit.variant, steps: steps, round: parsed.round, price: hit.preset.price == null ? null : hit.preset.price,
+    anes: anesOn, anesDur: anesOn ? anesHint.dur : null };
 }
 
 /* 텍스트 안에서 메뉴 프리셋 찾기 (긴 이름 우선, 숨김 고주파 프리셋은 기본 리프팅 메뉴 + rf:true 로 변환) */
@@ -1451,12 +1498,16 @@ function renderMenuPackageToggle(boxId, pkg, lockSingle) {
 let menuPickState = null;
 let menuPkgMode = false;
 let menuRfOn = false;
+let menuAnesOn = false;
+let menuAnesDur = MENU_ANES_DEFAULT_DUR;
 let menuPendingRound = null;
 
 function resetMenuPickState() {
   menuPickState = null;
   menuPkgMode = false;
   menuRfOn = false;
+  menuAnesOn = false;
+  menuAnesDur = MENU_ANES_DEFAULT_DUR;
   menuPendingRound = null;
   renderMenuPickExtras();
 }
@@ -1468,7 +1519,10 @@ function syncMenuPickDerived() {
   const rfOn = !!(menuRfOn && menuCanRf(preset));
   const rfPreset = rfOn ? menuRfPresetFor(preset) : null;
   menuPickState.rf = rfOn;
-  menuPickState.steps = menuStepsFor(preset, menuPickState.variantKey, rfOn);
+  const anesOn = !!(menuAnesOn && menuIsBoosterPreset(preset, menuPickState.variantKey));
+  menuPickState.anes = anesOn;
+  menuPickState.anesDur = menuAnesDur;
+  menuPickState.steps = menuStepsFor(preset, menuPickState.variantKey, rfOn, anesOn, menuAnesDur);
   menuPickState.conflict = (rfOn && rfPreset && rfPreset.conflict) ? rfPreset.conflict : (preset.conflict || '');
   menuPickState.warn = (rfOn && rfPreset && rfPreset.warn) ? rfPreset.warn : (preset.warn || '');
   menuPickState.presetName = (rfOn && rfPreset && rfPreset.name) ? rfPreset.name : preset.name;
@@ -1487,6 +1541,7 @@ function renderModalMenuChips(applyRowHint) {
     const preset = menuPresetById(menuPickState.presetId);
     if (preset.packageOnly) menuPkgMode = true;
     if (!menuCanRf(preset)) menuRfOn = false;
+    if (!menuIsBoosterPreset(preset, menuPickState.variantKey)) menuAnesOn = false;
     if (!menuPkgMode) menuPickState.round = null;
     syncMenuPickDerived();
   }
@@ -1522,6 +1577,7 @@ function pickMenuPresetInModal(preset, opts) {
   if (preset.packageOnly) menuPkgMode = true;
   if (!menuPkgMode) round = null;
   menuRfOn = !!(menuCanRf(preset) && ((same && menuRfOn) || opts.rf));
+  menuAnesOn = !!(menuIsBoosterPreset(preset, variant ? variant.key : '') && ((same && menuAnesOn) || opts.anes));
   menuPendingRound = null;
   menuPickState = {
     presetId: preset.id, presetName: preset.name, variantKey: variant ? variant.key : '',
@@ -1554,16 +1610,35 @@ function setMenuRf(on) {
   renderMenuPickExtras();
 }
 
+function setMenuAnes(on) {
+  if (!menuPickState) return;
+  const preset = menuPresetById(menuPickState.presetId);
+  if (!menuIsBoosterPreset(preset, menuPickState.variantKey)) return;
+  menuAnesOn = !!on;
+  syncMenuPickDerived();
+  applyMenuPickToForm();
+  renderMenuPickExtras();
+}
+
+function setMenuAnesDuration(value) {
+  menuAnesDur = menuAnesDurValue(value);
+  if (menuPickState) { syncMenuPickDerived(); renderMenuPickExtras(); }
+}
+
+function menuPickMainStep(steps) {
+  return (steps || []).find(function (s) { return s && s.phase !== 'a'; }) || (steps || [])[0] || null;
+}
+
 function menuPickLabelText() {
   if (!menuPickState) return '';
-  const step = menuPickState.steps[0] || { label: '' };
+  const step = menuPickMainStep(menuPickState.steps) || { label: '' };
   const round = menuPkgMode ? menuPickState.round : null;
   return step.label + (round ? ' ' + round.n + '/' + round.total : '');
 }
 
 function applyMenuPickToForm() {
   if (!menuPickState || !editing || !editing.newStage) return;
-  const step = menuPickState.steps[0] || { label: menuPickState.presetName, role: '원장', dur: 20 };
+  const step = menuPickMainStep(menuPickState.steps) || { label: menuPickState.presetName, role: '원장', dur: 20 };
   const labelInput = document.getElementById('editStageLabel');
   if (labelInput) labelInput.value = menuPickLabelText();
   setStageRole(step.role === '원장' ? 'p' : 'c', step.role, false);
@@ -1603,6 +1678,7 @@ function renderMenuPickExtras() {
         b.onclick = function () {
           if (!menuPickState) return;
           menuPickState.variantKey = v.key;
+          if (!menuIsBoosterPreset(preset, v.key)) menuAnesOn = false;
           syncMenuPickDerived();
           applyMenuPickToForm();
           renderMenuPickExtras();
@@ -1624,6 +1700,25 @@ function renderMenuPickExtras() {
     } else {
       rfRow.hidden = true;
       if (rfBtn) rfBtn.setAttribute('aria-pressed', 'false');
+    }
+  }
+
+  const anesRow = document.getElementById('menuAnesRow');
+  const anesBtn = document.getElementById('menuAnesToggle');
+  const anesDurInput = document.getElementById('menuAnesDuration');
+  if (anesRow) {
+    const anesEligible = !!(preset && menuIsBoosterPreset(preset, menuPickState ? menuPickState.variantKey : ''));
+    if (anesEligible) {
+      anesRow.hidden = false;
+      if (anesBtn) {
+        anesBtn.setAttribute('aria-pressed', String(!!menuAnesOn));
+        anesBtn.textContent = '+ 마취 후 손주사';
+        anesBtn.setAttribute('aria-label', preset.name + ' + 마취 후 손주사');
+      }
+      if (anesDurInput && document.activeElement !== anesDurInput) anesDurInput.value = String(menuAnesDur);
+    } else {
+      anesRow.hidden = true;
+      if (anesBtn) anesBtn.setAttribute('aria-pressed', 'false');
     }
   }
 
@@ -1654,8 +1749,10 @@ function renderMenuPickExtras() {
       const steps = menuPickState.steps;
       const totalDur = steps.reduce(function (a, s) { return a + (Number(s.dur) || 0); }, 0);
       const round = menuPkgMode ? menuPickState.round : null;
+      const mainIndex = steps.findIndex(function (s) { return s.phase !== 'a'; });
       const seq = steps.map(function (s, i) {
-        return s.label + (i === 0 && round ? ' ' + round.n + '/' + round.total : '') + ' (' + s.role + ' ' + s.dur + '분)';
+        const who = s.phase === 'a' ? '마취·대기' : s.role;
+        return s.label + (i === mainIndex && round ? ' ' + round.n + '/' + round.total : '') + ' (' + who + ' ' + s.dur + '분)';
       }).join(' → ');
       let text = steps.length > 1 ? '단계 ' + steps.length + '개 · 총 ' + totalDur + '분 — ' + seq : seq;
       if (priceVisible()) {
@@ -1685,6 +1782,8 @@ function saveMenuStageSequence(row, stages) {
   over = { ...over };
   let cursor = null;
   const created = [];
+  let metaIndex = 0;
+  for (let i = 0; i < stages.length; i++) { if (stages[i].phase !== 'a') { metaIndex = i; break; } }
   for (let k = 0; k < stages.length; k++) {
     const s = stages[k];
     const stage = {
@@ -1696,7 +1795,7 @@ function saveMenuStageSequence(row, stages) {
       dur: s.dur,
       status: s.status || '예정'
     };
-    if (k === 0 && menuPickState) {
+    if (k === metaIndex && menuPickState) {
       if (menuPickState.price != null && Number(menuPickState.price) > 0) stage.menuPrice = Number(menuPickState.price);
       stage.menuName = menuPickState.presetName || '';
       if (menuPkgMode && menuPickState.round) stage.round = menuPickState.round.n + '/' + menuPickState.round.total;
@@ -1714,12 +1813,16 @@ function saveMenuStageSequence(row, stages) {
 let walkinMenuPickState = null;
 let walkinMenuPkgMode = false;
 let walkinMenuRfOn = false;
+let walkinMenuAnesOn = false;
+let walkinMenuAnesDur = MENU_ANES_DEFAULT_DUR;
 let walkinMenuPendingRound = null;
 
 function resetWalkinMenuPick() {
   walkinMenuPickState = null;
   walkinMenuPkgMode = false;
   walkinMenuRfOn = false;
+  walkinMenuAnesOn = false;
+  walkinMenuAnesDur = MENU_ANES_DEFAULT_DUR;
   walkinMenuPendingRound = null;
   renderWalkinMenuPickExtras();
 }
@@ -1746,7 +1849,8 @@ function walkinMenuText() {
     base = rfPreset ? rfPreset.name : preset.name + ' + 퓨라셀 고주파';
   }
   const round = walkinMenuPkgMode ? walkinMenuPickState.round : null;
-  return base + (round ? ' ' + round.n + '/' + round.total : '');
+  const anes = !!(walkinMenuAnesOn && menuIsBoosterPreset(preset, walkinMenuPickState.variantKey));
+  return base + (round ? ' ' + round.n + '/' + round.total : '') + (anes ? ' · ' + menuAnesMemoText(walkinMenuAnesDur) : '');
 }
 
 function renderWalkinMenuChips() {
@@ -1765,6 +1869,7 @@ function renderWalkinMenuChips() {
     if (preset.packageOnly) walkinMenuPkgMode = true;
     if (!walkinMenuPkgMode) round = null;
     walkinMenuRfOn = !!(menuCanRf(preset) && same && walkinMenuRfOn);
+    walkinMenuAnesOn = !!(menuIsBoosterPreset(preset, v ? v.key : '') && same && walkinMenuAnesOn);
     walkinMenuPendingRound = null;
     walkinMenuPickState = { presetId: preset.id, variantKey: v ? v.key : '', round: round, total: total };
     syncWalkinMenuPickDerived();
@@ -1801,12 +1906,27 @@ function setWalkinMenuRf(on) {
   applyWalkinMenuPick();
 }
 
+function setWalkinMenuAnes(on) {
+  if (!walkinMenuPickState) return;
+  const preset = menuPresetById(walkinMenuPickState.presetId);
+  if (!menuIsBoosterPreset(preset, walkinMenuPickState.variantKey)) return;
+  walkinMenuAnesOn = !!on;
+  applyWalkinMenuPick();
+}
+
+function setWalkinMenuAnesDuration(value) {
+  walkinMenuAnesDur = menuAnesDurValue(value);
+  if (walkinMenuPickState) applyWalkinMenuPick(); else renderWalkinMenuPickExtras();
+}
+
 /* 예약 추가 창을 열 때 예약 내용이 메뉴 텍스트와 똑같으면(수정 모드) 그 메뉴·패키지 상태를 맞춘다 */
 function syncWalkinMenuFromInput() {
   const input = document.getElementById('walkinProcedure');
   const raw = input ? input.value.trim() : '';
   if (!raw) return;
-  const parsed = parseMenuRoundSuffix(raw);
+  const anesHint = menuAnesHint(raw);
+  const baseText = anesHint ? stripMenuAnesHint(raw) : raw;
+  const parsed = parseMenuRoundSuffix(baseText);
   const key = menuNormText(parsed.text);
   const hit = menuPresetHitFromText(parsed.text);
   if (!hit || !hit.preset) return;
@@ -1822,6 +1942,8 @@ function syncWalkinMenuFromInput() {
   walkinMenuPickState = { presetId: preset.id, variantKey: v ? v.key : '', round: parsed.round || null, total: total };
   walkinMenuPkgMode = !!(parsed.round || preset.packageOnly);
   walkinMenuRfOn = !!hit.rf;
+  walkinMenuAnesOn = !!(anesHint && menuIsBoosterPreset(preset, v ? v.key : ''));
+  if (anesHint) walkinMenuAnesDur = anesHint.dur;
   syncWalkinMenuPickDerived();
   renderWalkinMenuPickExtras();
 }
@@ -1851,6 +1973,7 @@ function renderWalkinMenuPickExtras() {
         b.onclick = function () {
           if (!walkinMenuPickState) return;
           walkinMenuPickState.variantKey = v.key;
+          if (!menuIsBoosterPreset(preset, v.key)) walkinMenuAnesOn = false;
           applyWalkinMenuPick();
         };
         variantRow.append(b);
@@ -1872,6 +1995,25 @@ function renderWalkinMenuPickExtras() {
     } else {
       rfRow.hidden = true;
       if (rfBtn) rfBtn.setAttribute('aria-pressed', 'false');
+    }
+  }
+
+  const anesRow = document.getElementById('walkinMenuAnesRow');
+  const anesBtn = document.getElementById('walkinMenuAnesToggle');
+  const anesDurInput = document.getElementById('walkinMenuAnesDuration');
+  if (anesRow) {
+    const anesEligible = !!(preset && menuIsBoosterPreset(preset, walkinMenuPickState ? walkinMenuPickState.variantKey : ''));
+    if (anesEligible) {
+      anesRow.hidden = false;
+      if (anesBtn) {
+        anesBtn.setAttribute('aria-pressed', String(!!walkinMenuAnesOn));
+        anesBtn.textContent = '+ 마취 후 손주사';
+        anesBtn.setAttribute('aria-label', preset.name + ' + 마취 후 손주사');
+      }
+      if (anesDurInput && document.activeElement !== anesDurInput) anesDurInput.value = String(walkinMenuAnesDur);
+    } else {
+      anesRow.hidden = true;
+      if (anesBtn) anesBtn.setAttribute('aria-pressed', 'false');
     }
   }
 
@@ -2150,6 +2292,16 @@ function initMenuPresetUi() {
   if (rfBtn) rfBtn.addEventListener('click', function () { setMenuRf(!menuRfOn); });
   const walkinRfBtn = document.getElementById('walkinMenuRfToggle');
   if (walkinRfBtn) walkinRfBtn.addEventListener('click', function () { setWalkinMenuRf(!walkinMenuRfOn); });
+  const anesBtn = document.getElementById('menuAnesToggle');
+  if (anesBtn) anesBtn.addEventListener('click', function () { setMenuAnes(!menuAnesOn); });
+  const walkinAnesBtn = document.getElementById('walkinMenuAnesToggle');
+  if (walkinAnesBtn) walkinAnesBtn.addEventListener('click', function () { setWalkinMenuAnes(!walkinMenuAnesOn); });
+  const anesDur = document.getElementById('menuAnesDuration');
+  if (anesDur) anesDur.addEventListener('input', function () { menuAnesDur = menuAnesDurValue(anesDur.value); if (menuPickState) { syncMenuPickDerived(); renderMenuPickExtras(); } });
+  if (anesDur) anesDur.addEventListener('change', function () { menuAnesDur = menuAnesDurValue(anesDur.value); anesDur.value = String(menuAnesDur); if (menuPickState) { syncMenuPickDerived(); renderMenuPickExtras(); } });
+  const walkinAnesDur = document.getElementById('walkinMenuAnesDuration');
+  if (walkinAnesDur) walkinAnesDur.addEventListener('input', function () { walkinMenuAnesDur = menuAnesDurValue(walkinAnesDur.value); if (walkinMenuPickState) applyWalkinMenuPick(); });
+  if (walkinAnesDur) walkinAnesDur.addEventListener('change', function () { walkinMenuAnesDur = menuAnesDurValue(walkinAnesDur.value); walkinAnesDur.value = String(walkinMenuAnesDur); if (walkinMenuPickState) applyWalkinMenuPick(); });
 
   for (const id of ['walkinName', 'walkinDate', 'walkinProcedure']) {
     const el = document.getElementById(id);
@@ -2297,21 +2449,24 @@ function usesOtherAnesthesia(types){
 const namedCareTreatments=["수분진정관리","여드름기본관리"];
 function isBoosterProtocol(key){return ["diamang","placenta","mijuan","radiju","skinbooster"].includes(key);}
 function isBoosterStaffStage(stage){return stage.id.includes("|booster-staff-");}
+function isBoosterStageLabel(label){return /스킨\s*부스터|디아망|태반|미주안|미주란|라디[쥬주]/.test(String(label||""));}
 function withBoosterStaffStages(row,stages){
-  const booster=stages.some(stage=>stage.phase==="p"&&/스킨\s*부스터|디아망|태반|미주안|라디쥬\s*플러스/.test(stage.label));
+  /* 시술 이름을 '손주사' 등으로 바꿔도(원래 스킨부스터 단계였다면) 뒤 자동 단계(퓨라셀·진정팩)를 유지한다 */
+  const booster=stages.some(stage=>stage.boosterOriginal||(stage.phase==="p"&&isBoosterStageLabel(stage.label)));
   if(!booster||inactive(row))return stages;
   const result=[...stages];
   let start=Math.max(...stages.map(stage=>stage.start+stage.dur));
   for(const [part,label,dur,match] of [["puracell","퓨라셀",12,/퓨라셀/],["pack","진정팩",13,/진정\s*팩/]]){
     const id=row.id+"|booster-staff-"+part;
     if(over[id]?.removed||stages.some(stage=>stage.phase==="c"&&match.test(stage.label)))continue;
+    const ownStart=!!over[id]&&over[id].start!==undefined;
     const stage={id,r:row,phase:"c",start,dur,label,status:"예정",...over[id]};
-    if(stage.status==="예정")stage.start=Math.max(stage.start,start);
+    if(stage.status==="예정"&&!ownStart)stage.start=Math.max(stage.start,start);
     result.push(stage);start=Math.max(start,stage.start+stage.dur);
   }
   return result;
 }
-function basePlan(r){if(r.memo==='시술 확인 필요')return [{id:r.id+'|0',r,phase:'u',start:min(r.time),dur:15,label:r.memo,status:'예정'}];if(r.navOnly)return r.referenceOnly?[]:[{id:r.id+'|0',r,phase:'u',start:min(r.time),dur:15,label:needsDonguibogam(r)?'동의보감 미등록 · 시술 확인':'네이버 · 시술 확인',status:'예정'}];let m=r.memo,t=min(r.time),out=[],i=0;let push=(phase,start,dur,label)=>{if(dur>0)out.push({id:r.id+'|'+i++,r,phase,start,dur,label,status:'예정'})};if(/예약XXX|예약금지|학회/.test(m)){push('u',Math.max(t,480),15,'예약 제한 확인');return out}let explicit=m.match(/시술\s*(\d{1,2})시\s*(?:(\d{1,2})분)?|(?:마취\s*>\s*)?(\d{1,2})시\s*(?:(\d{1,2})분)?\s*시술/);let target=explicit?Number(explicit[1]||explicit[3])*60+Number(explicit[2]||explicit[4]||0):null;let clean=m.replace(/\(다음[^)]*\)/g,'').replace(skipJanusMemo,'');const careMatches=namedCareTreatments.filter(label=>compactKeyword(clean).includes(label)&&!protocolEntries().some(entry=>entry.name===label));const protocolMemo=careMatches.reduce((text,label)=>text.replaceAll(label,''),compactKeyword(clean));let types=matchingProtocols(protocolMemo);const presetPlan=menuMemoPlan(clean);if(presetPlan){let pane=0;for(let k=0;k<presetPlan.steps.length;k++){const st=presetPlan.steps[k];if(!(st.dur>0))continue;const suffix=k===0&&presetPlan.round?" "+presetPlan.round.n+"/"+presetPlan.round.total:"";const ps={id:r.id+"|"+i++,r,phase:st.role==="원장"?"p":"c",role:st.role,start:t+pane,dur:st.dur,label:st.label+suffix,status:"예정"};if(k===0){if(presetPlan.price!=null)ps.menuPrice=presetPlan.price;ps.menuName=presetPlan.preset.name}out.push(ps);pane+=st.dur}return out}const chinWithPrep=hairRemovalArea(m)==="턱"&&!noHairAnesthesia(r,m);if(chinWithPrep&&protocolEntries().some(entry=>entry.id==="hair")){const hairIds=new Set(protocolEntries().filter(entry=>/제모/.test(entry.name)).map(entry=>entry.id));types=[...types.filter(key=>!hairIds.has(key)),"hair"]}const addNamedCare=cursor=>{for(const label of careMatches){const duration=cfg.care[2];push('c',cursor,duration,label);cursor+=duration}};if(/다음|가능하면|상태 봐서|온다|서브시전|건조하면|2명/.test(m)||(/엑소웨이브/.test(clean)&&!types.includes("exoWaveFace"))||(/퓨라셀/.test(m)&&!types.some(isBoosterProtocol))||(!types.length&&!careMatches.length)){push('u',t,15,r.prepMemo?[r.prepMemo,m].join(' · '):'예약내역 확인');return out}const round=toningRound(clean);if(types.includes('consult')){let cursor=t;const step=(phase,duration,label)=>{push(phase,cursor,duration,label);cursor+=duration};if(bookingVisitType(r)==='초진'){for(const [phase,duration,label] of initialConsultSteps())step(phase,duration,label);addNamedCare(cursor);return out}step('c',cfg.consult[0]||5,'실장상담');if(protocolEntries().some(e=>e.id==='janus'))step('c',cfg.janus[2],'야누스 촬영');step('s',cfg.consult[1]||20,'원장 상담·시술 결정');step('c',cfg.consult[2]||5,'실장 결제 · 시술 결정 후');addNamedCare(cursor);return out}let anest=Math.max(0,...types.map(k=>k==="hair"&&chinWithPrep&&!protocolEdits.hair&&cfg[k][0]===0?45:cfg[k][0]));let mm=m.match(/마취\s*(\d+)분/);if(mm)anest=+mm[1];if(/마취/.test(m)&&!anest)anest=30;if(target!==null)anest=Math.max(0,target-t);if(noHairAnesthesia(r,m)){if(usesOtherAnesthesia(types))anest=Math.max(...types.filter(k=>!['hair','largehair'].includes(k)).map(k=>cfg[k][0]));else if(anest){anest=0;i++}}if(anest&&!Number.isFinite(r.hairPrepUntil)){if(chinWithPrep)out.push({id:r.id+'|hair-prep',r,phase:'a',start:t,dur:anest,label:'마취',status:'예정',hairPrep:true});else push('a',t,anest,'마취')}let cur=Math.max(t,target??(r.hairPrepUntil??t+anest),r.hairPrepUntil??0);if(types.includes('janus')){push('c',cur,cfg.janus[2],protocolEntries().find(e=>e.id==='janus').name);cur+=cfg.janus[2]}const names=Object.fromEntries(protocolEntries().map(e=>[e.id,e.name]));for(let k of types.filter(k=>k!=='janus')){let d=cfg[k][1];if(d){push(k==='consult'?'s':'p',cur,d,packageLabel(names[k],clean,k,round));cur+=d}}let post=types.some(isBoosterProtocol)?0:Math.max(0,...types.filter(k=>k!=='janus').map(k=>cfg[k][2]));if(post)push('c',cur,post,'진정·후처치');addNamedCare(cur+post);return out}
+function basePlan(r){if(r.memo==='시술 확인 필요')return [{id:r.id+'|0',r,phase:'u',start:min(r.time),dur:15,label:r.memo,status:'예정'}];if(r.navOnly)return r.referenceOnly?[]:[{id:r.id+'|0',r,phase:'u',start:min(r.time),dur:15,label:needsDonguibogam(r)?'동의보감 미등록 · 시술 확인':'네이버 · 시술 확인',status:'예정'}];let m=r.memo,t=min(r.time),out=[],i=0;let push=(phase,start,dur,label)=>{if(dur>0)out.push({id:r.id+'|'+i++,r,phase,start,dur,label,status:'예정'})};if(/예약XXX|예약금지|학회/.test(m)){push('u',Math.max(t,480),15,'예약 제한 확인');return out}let explicit=m.match(/시술\s*(\d{1,2})시\s*(?:(\d{1,2})분)?|(?:마취\s*>\s*)?(\d{1,2})시\s*(?:(\d{1,2})분)?\s*시술/);let target=explicit?Number(explicit[1]||explicit[3])*60+Number(explicit[2]||explicit[4]||0):null;let clean=m.replace(/\(다음[^)]*\)/g,'').replace(skipJanusMemo,'');const careMatches=namedCareTreatments.filter(label=>compactKeyword(clean).includes(label)&&!protocolEntries().some(entry=>entry.name===label));const protocolMemo=careMatches.reduce((text,label)=>text.replaceAll(label,''),compactKeyword(clean));let types=matchingProtocols(protocolMemo);const presetPlan=menuMemoPlan(clean);if(presetPlan){let pane=0,mainStep=false;for(let k=0;k<presetPlan.steps.length;k++){const st=presetPlan.steps[k];if(!(st.dur>0))continue;const anesStep=st.phase==="a"||st.role==="마취";const suffix=!anesStep&&!mainStep&&presetPlan.round?" "+presetPlan.round.n+"/"+presetPlan.round.total:"";const ps={id:r.id+"|"+i++,r,phase:anesStep?"a":(st.role==="원장"?"p":"c"),role:anesStep?undefined:st.role,start:t+pane,dur:st.dur,label:st.label+suffix,status:"예정"};if(!anesStep&&!mainStep){mainStep=true;if(presetPlan.price!=null)ps.menuPrice=presetPlan.price;ps.menuName=presetPlan.preset.name}out.push(ps);pane+=st.dur}return out}const chinWithPrep=hairRemovalArea(m)==="턱"&&!noHairAnesthesia(r,m);if(chinWithPrep&&protocolEntries().some(entry=>entry.id==="hair")){const hairIds=new Set(protocolEntries().filter(entry=>/제모/.test(entry.name)).map(entry=>entry.id));types=[...types.filter(key=>!hairIds.has(key)),"hair"]}const addNamedCare=cursor=>{for(const label of careMatches){const duration=cfg.care[2];push('c',cursor,duration,label);cursor+=duration}};if(/다음|가능하면|상태 봐서|온다|서브시전|건조하면|2명/.test(m)||(/엑소웨이브/.test(clean)&&!types.includes("exoWaveFace"))||(/퓨라셀/.test(m)&&!types.some(isBoosterProtocol))||(!types.length&&!careMatches.length)){push('u',t,15,r.prepMemo?[r.prepMemo,m].join(' · '):'예약내역 확인');return out}const round=toningRound(clean);if(types.includes('consult')){let cursor=t;const step=(phase,duration,label)=>{push(phase,cursor,duration,label);cursor+=duration};if(bookingVisitType(r)==='초진'){for(const [phase,duration,label] of initialConsultSteps())step(phase,duration,label);addNamedCare(cursor);return out}step('c',cfg.consult[0]||5,'실장상담');if(protocolEntries().some(e=>e.id==='janus'))step('c',cfg.janus[2],'야누스 촬영');step('s',cfg.consult[1]||20,'원장 상담·시술 결정');step('c',cfg.consult[2]||5,'실장 결제 · 시술 결정 후');addNamedCare(cursor);return out}let anest=Math.max(0,...types.map(k=>k==="hair"&&chinWithPrep&&!protocolEdits.hair&&cfg[k][0]===0?45:cfg[k][0]));let mm=m.match(/마취\s*(\d+)분/);if(mm)anest=+mm[1];if(/마취/.test(m)&&!anest)anest=30;if(target!==null)anest=Math.max(0,target-t);if(noHairAnesthesia(r,m)){if(usesOtherAnesthesia(types))anest=Math.max(...types.filter(k=>!['hair','largehair'].includes(k)).map(k=>cfg[k][0]));else if(anest){anest=0;i++}}if(anest&&!Number.isFinite(r.hairPrepUntil)){if(chinWithPrep)out.push({id:r.id+'|hair-prep',r,phase:'a',start:t,dur:anest,label:'마취',status:'예정',hairPrep:true});else push('a',t,anest,'마취')}let cur=Math.max(t,target??(r.hairPrepUntil??t+anest),r.hairPrepUntil??0);if(types.includes('janus')){push('c',cur,cfg.janus[2],protocolEntries().find(e=>e.id==='janus').name);cur+=cfg.janus[2]}const names=Object.fromEntries(protocolEntries().map(e=>[e.id,e.name]));const handInjection=/손\s*주\s*사/.test(m);for(let k of types.filter(k=>k!=='janus')){let d=cfg[k][1];if(d){let handLabel=packageLabel(names[k],clean,k,round);if(handInjection&&isBoosterProtocol(k)&&!/손\s*주\s*사/.test(handLabel))handLabel+=' 손주사';push(k==='consult'?'s':'p',cur,d,handLabel);cur+=d}}let post=types.some(isBoosterProtocol)?0:Math.max(0,...types.filter(k=>k!=='janus').map(k=>cfg[k][2]));if(post)push('c',cur,post,'진정·후처치');addNamedCare(cur+post);return out}
 
 
 function needsDonguibogam(r){return r.fromDonguibogam!==true&&!!r.missing&&!isWorkCheckOn(r,'donguibogam')}
@@ -3098,6 +3253,7 @@ function appendWorkTreatmentSequence(cell,row,notes){
 const workStagePresets=[
   {key:'anesthesia',label:'마취',phase:'a',dur:30},
   {key:'cream',label:'마취크림',phase:'a',dur:40},
+  {key:'hand',label:'손주사',phase:'p',dur:20},
   {key:'calm',label:'진정관리',phase:'c',dur:15},
   {key:'aftercare',label:'후처치',phase:'c',dur:30},
   {key:'extraction',label:'압출',phase:'c',dur:20},
@@ -3108,7 +3264,7 @@ function stageOrderStages(row){
   return displayedStages(row).filter(stage=>stage.phase!=='u').sort((a,b)=>a.start-b.start);
 }
 function movableWorkStage(stage){
-  return stage.phase!=='u'&&stage.status==='예정'&&!isBoosterStaffStage(stage);
+  return stage.phase!=='u'&&stage.status==='예정';
 }
 function relayoutWorkStages(stages,from,anchorStart){
   if(from>=stages.length)return {moves:[]};
@@ -3159,7 +3315,7 @@ function moveWorkStage(row,stageId,delta){
   if(index<0)return {error:'단계를 찾지 못했습니다.'};
   if(target<0||target>=stages.length)return {error:'더 이동할 수 없습니다.'};
   if(!movableWorkStage(stages[index])||!movableWorkStage(stages[target]))
-    return {error:'완료·진행 중이거나 자동 고정된 단계는 옮길 수 없습니다.'};
+    return {error:'완료·진행 중인 단계는 옮길 수 없습니다.'};
   const from=Math.min(index,target);
   const anchor=stages[from].start;
   const next=[...stages];
@@ -3189,7 +3345,7 @@ function adjustWorkStageDuration(row,stageId,delta){
   const index=stages.findIndex(stage=>stage.id===stageId);
   if(index<0)return {error:'단계를 찾지 못했습니다.'};
   const stage=stages[index];
-  if(!movableWorkStage(stage))return {error:'완료·진행 중이거나 자동 고정된 단계는 소요시간을 바꿀 수 없습니다.'};
+  if(!movableWorkStage(stage))return {error:'완료·진행 중인 단계는 소요시간을 바꿀 수 없습니다.'};
   const dur=Math.max(5,Math.min(600,stage.dur+delta));
   if(dur===stage.dur)return {error:delta<0?'더 줄일 수 없습니다.':'더 늘릴 수 없습니다.'};
   const next=stages.map((item,position)=>position===index?{...item,dur}:item);
@@ -3218,7 +3374,7 @@ function removeWorkStage(row,stageId){
   const index=stages.findIndex(stage=>stage.id===stageId);
   if(index<0)return {error:'단계를 찾지 못했습니다.'};
   const stage=stages[index];
-  if(!movableWorkStage(stage))return {error:'완료·진행 중이거나 자동 고정된 단계는 삭제할 수 없습니다.'};
+  if(!movableWorkStage(stage))return {error:'완료·진행 중인 단계는 삭제할 수 없습니다.'};
   const rest=stages.filter((_,position)=>position!==index);
   const layout=relayoutWorkStages(rest,index,stage.start);
   if(layout.error)return layout;
@@ -3297,7 +3453,7 @@ function renderStageOrderDialog(){
       if(stage.status!=='예정'){const st=document.createElement('span');st.className='stage-order-status';st.textContent=stage.status;item.append(st);}
       if(!movable){
         const lock=document.createElement('span');lock.className='stage-order-mark';
-        lock.textContent='🔒';lock.title=isBoosterStaffStage(stage)?'부스터 뒤 자동 고정 단계':'완료·진행 중 단계는 고정';
+        lock.textContent='🔒';lock.title=stage.status!=='예정'?'완료·진행 중 단계는 고정':'확인 필요 단계는 고정';
         lock.setAttribute('aria-label',lock.title);item.append(lock);
       }else{
         const prevMovable=index>0&&movableWorkStage(stages[index-1]);
@@ -3424,7 +3580,6 @@ function selectedTimelineStageInfo(){
 function timelineStageDeleteBlockReason(stage){
   if(stage.phase==='u')return '확인 필요 단계는 삭제할 수 없습니다.';
   if(stage.status!=='예정')return '완료·진행 중인 단계는 삭제할 수 없습니다.';
-  if(isBoosterStaffStage(stage))return '자동 고정된 단계는 삭제할 수 없습니다.';
   return '';
 }
 function showTimelineStageNotice(text){
@@ -3609,13 +3764,21 @@ function normalizeStartInput(showMessage=true){
 const stagePhaseLabels={a:'마취·대기',p:'원장 시술',c:'직원 관리',s:'상담',u:'확인 필요'};
 function setStageRole(phase,role='',isNew=false){
   const buttons=[...$('stageRoleGroup').querySelectorAll('.se-role')];
+  const anesBtn=$('stageRoleAnes');
   const legacy=$('stageRoleLegacy');
   let key=phase==='p'?'원장':(phase==='c'&&(role==='실장'||role==='피부관리사')?role:'');
-  if(!key&&isNew)key=phase==='c'?'피부관리사':'원장';
+  let anes=false;
+  if(!key&&phase==='a'&&isNew)anes=true;
+  if(!key&&!anes&&isNew)key=phase==='c'?'피부관리사':'원장';
   buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.role===key)));
+  if(anesBtn)anesBtn.setAttribute('aria-pressed',String(anes));
   if(key){
     $('phase').value=key==='원장'?'p':'c';
     $('stageRole').value=key;
+    legacy.hidden=true;legacy.setAttribute('aria-pressed','false');
+  }else if(anes){
+    $('phase').value='a';
+    $('stageRole').value='';
     legacy.hidden=true;legacy.setAttribute('aria-pressed','false');
   }else{
     legacy.textContent=(stagePhaseLabels[phase]||'기존 구분')+' (기존)';
@@ -3648,6 +3811,7 @@ function syncDurationPresets(){
   for(const btn of $('durationPresets').querySelectorAll('button[data-duration]'))btn.setAttribute('aria-pressed',String(Number(btn.dataset.duration)===value));
 }
 $('stageRoleGroup').addEventListener('click',event=>{
+  if(event.target.closest('#stageRoleAnes')){setStageRole('a','',true);return}
   const button=event.target.closest('.se-role');if(!button)return;
   setStageRole(button.dataset.phase,button.dataset.role,false);
 });
@@ -3720,12 +3884,16 @@ $('edit').onsubmit=(e,chosenCompletion)=>{
   for(let c of $('editFlags').querySelectorAll('input'))v[c.dataset.flag]=c.checked;
   const completedAt=chosenCompletion||(e.submitter?.id==='finish'?koreaNow():null);
   if(menuPickOn&&!completedAt&&menuPickOn.steps.length>1){
-    const restSteps=menuPickOn.steps.slice(1).map(step=>({label:step.label,phase:step.role==='원장'?'p':'c',role:step.role,start,dur:step.dur,status:$('status').value}));
-    const seqStages=[{label,phase:$('phase').value,role:$('stageRole').value||undefined,start,dur,status:$('status').value},...restSteps];
+    const allSteps=menuPickOn.steps.map(step=>({label:step.label,phase:step.phase==='a'?'a':(step.role==='원장'?'p':'c'),role:step.role||undefined,dur:step.dur}));
+    const formIndex=Math.max(0,allSteps.findIndex(step=>step.phase!=='a'));
+    const preSteps=allSteps.slice(0,formIndex).map(step=>({label:step.label,phase:step.phase,role:step.role,start,dur:step.dur,status:'예정'}));
+    const restSteps=allSteps.slice(formIndex+1).map(step=>({label:step.label,phase:step.phase,role:step.role,start,dur:step.dur,status:$('status').value}));
+    const seqStages=[...preSteps,{label,phase:$('phase').value,role:$('stageRole').value||undefined,start,dur,status:$('status').value},...restSteps];
     if(!saveMenuStageSequence(editing.r,seqStages)){$('stageEditStatus').textContent='시작·완료 시각이나 겹치는 단계를 확인해 주세요.';return}
     visits[editing.r.id]=v;store();$('dlg').close();render();return;
   }
   const stage={id:editing.id,label,phase:$('phase').value,role:$('stageRole').value||undefined,start,dur,status:$('status').value};
+  if(!editing.newStage&&isBoosterStageLabel(editing.label)&&(!isBoosterStageLabel(label)||$('phase').value!=='p'))stage.boosterOriginal=true;
   if(menuPickOn){if(menuPickOn.price!=null&&Number(menuPickOn.price)>0)stage.menuPrice=Number(menuPickOn.price);stage.menuName=menuPickOn.presetName||'';if(menuPickOn.round)stage.round=menuPickOn.round.n+'/'+menuPickOn.round.total}
   if(!saveStageAndFollowUp(editing.r,stage,editing.newStage,completedAt&&completedAt.slice(0,10)===editing.r.date?completedAt:null)){$('stageEditStatus').textContent='시작·완료 시각이나 겹치는 단계를 확인해 주세요.';return}
   visits[editing.r.id]=v;store();$('dlg').close();render();
@@ -6921,7 +7089,7 @@ function quickNudgeTarget(){
   const row=quickBooking&&merged().find(item=>item.id===quickBooking.id);
   if(!row||!quickBookingAllowed(row))return null;
   const stage=quickNudgeStage(row);
-  if(!stage||stage.status!=='예정'||isBoosterStaffStage(stage))return null;
+  if(!stage||stage.status!=='예정')return null;
   return {row,stage};
 }
 function refreshQuickBookingNudge(row){
