@@ -3227,9 +3227,17 @@ function displayedStages(row){
     stage.status==='완료').map(stage=>stage.start));
   return stages.map(stage=>stage.start<completedStart?{...stage,status:'완료'}:stage);
 }
+function procedurePlanTime(value){
+  const s=String(value||'').trim();
+  if(!s)return 0;
+  /* 예약 변경(quickMove)은 KST 'YYYY-MM-DDTHH:MM', 시술 변경(모달)은 UTC ISO '...Z'를 저장하므로
+     문자열 비교 대신 실제 시각(ms)으로 비교한다. 시간대 표기가 없는 값은 한국 시간(+09:00)으로 해석. */
+  const t=Date.parse(/[zZ]$|[+-]\d{2}:?\d{2}$/.test(s)?s:s+'+09:00');
+  return Number.isFinite(t)?t:0;
+}
 function currentProcedurePlan(row){
   const local=visit(row).procedurePlan,incoming=row.procedurePlan;
-  return incoming&&(!local||(incoming.updatedAt||'')>(local.updatedAt||''))?incoming:local;
+  return incoming&&(!local||procedurePlanTime(incoming.updatedAt)>procedurePlanTime(local.updatedAt))?incoming:local;
 }
 function bookingProcedure(row){return currentProcedurePlan(row)?.memo??row.memo??''}
 function workSequenceStep(stage){
@@ -7017,7 +7025,7 @@ function quickMovePlan(row,id,newAt,recorded){
   const kept=plan(row).filter(stage=>!isBoosterStaffStage(stage)).map(({r,completedAt,plannedStart,...stage},index)=>({
     ...stage,id:id+'|moved-'+index,start:stage.start+delta,status:'예정'
   }));
-  return {memo:bookingProcedure(row),generatedMemo:kept.length?'':undefined,revision:id,kept,updatedAt:recorded};
+  return {memo:bookingProcedure(row),generatedMemo:kept.length?'':undefined,revision:id,kept,updatedAt:new Date().toISOString()};
 }
 function postponeQuickBooking(){
   const row=quickBooking&&merged().find(item=>item.id===quickBooking.id);
