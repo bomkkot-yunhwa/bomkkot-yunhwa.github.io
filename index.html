@@ -871,31 +871,53 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 }
 </style>
 <style id="yunhwaDoctorCheckStyle">
-/* ===== 원장 시술 시작·끝 체크 · 월별 통계 (doc-check) ===== */
-.doc-check{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;margin-top:5px;min-width:0}
-.doc-check-title{flex:0 0 auto;padding:1px 6px;border-radius:999px;background:#e6eefc;color:#2c4a78;font-size:10.5px;font-weight:750;line-height:1.6;letter-spacing:-.01em}
-.doc-item{display:inline-flex;align-items:center;gap:4px;min-width:0;max-width:100%}
-.doc-name{font-size:11px;font-weight:700;color:#3b4d68;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:8.5em}
-.doc-btn{display:inline-flex;align-items:center;gap:3px;min-height:24px;padding:1px 9px;border:1px solid #b9c8de;border-radius:999px;background:#fff;color:#26354a;font:inherit;font-size:11px;font-weight:700;line-height:1.2;cursor:pointer;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.doc-btn:is(:hover,:focus-visible){background:#eef3fb;border-color:#9fb6d8}
-.doc-btn.doc-start{background:#eef6ff;border-color:#7fabdd;color:#123f78}
-.doc-btn.doc-start:is(:hover,:focus-visible){background:#dcecff}
-.doc-btn.doc-end{background:#fff2e4;border-color:#dfa368;color:#8a4a12}
-.doc-btn.doc-end:is(:hover,:focus-visible){background:#ffe4cb}
-.doc-item.is-live .doc-name{color:#8a4a12}
-.doc-item.is-live .doc-live{display:inline-flex;align-items:center;min-height:24px;padding:1px 9px;border-radius:999px;background:#fff6da;color:#7a5410;border:1px solid #e0bd6c;font-size:11px;font-weight:750;line-height:1.2;white-space:nowrap;cursor:pointer;font-variant-numeric:tabular-nums}
-.doc-item.is-live .doc-live:is(:hover,:focus-visible){background:#ffefbf}
-.doc-item.is-done .doc-btn{background:#eef7ef;border-color:#a7c7aa;color:#2c6638;font-weight:700}
-.doc-item.is-done .doc-btn:is(:hover,:focus-visible){background:#e0f1e2}
-.doc-item.is-done .doc-name{color:#2c6638}
-/* 스케줄표 블록 안: 이름은 블록 텍스트에 이미 있으니 숨기고 한 줄짜리 칩만 */
-.block-text>.doc-check{margin:0 0 0 auto;flex:0 0 auto;gap:2px;align-self:center}
-.block-text>.doc-check .doc-btn,.block-text>.doc-check .doc-item.is-live .doc-live{min-height:15px;padding:0 5px;font-size:9.5px;line-height:1.4;border-radius:5px}
-.block-text>.doc-check .doc-item{gap:2px}
-.block .doc-check{margin-top:1px;gap:2px 4px}
+/* ===== 원장 시술 시작·종료 체크 · 월별 통계 (doc-check v2) ===== */
+.doc-check{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:6px;min-width:0}
+.doc-check-title{flex:0 0 auto;font-size:10.5px;font-weight:700;letter-spacing:.01em;color:#8a97a9;line-height:1.5}
+.doc-item{display:inline-flex;align-items:center;gap:4px;min-width:0;max-width:100%;border-radius:999px}
+.doc-name{display:inline-flex;align-items:center;min-height:24px;padding:0 2px;border:0;background:transparent;font:inherit;font-size:11.5px;font-weight:650;color:#3c4f69;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:9.5em;cursor:pointer;border-radius:6px}
+.doc-name:is(:hover,:focus-visible){color:#1f4272;text-decoration:underline}
+/* 대기: 은은한 아웃라인 필 */
+.doc-btn{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-height:24px;padding:0 10px;border:1px solid #cad6e6;border-radius:999px;background:#fff;color:#34537d;font:inherit;font-size:11.5px;font-weight:650;line-height:1.2;cursor:pointer;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;transition:background .12s,border-color .12s,color .12s}
+.doc-btn:is(:hover,:focus-visible){background:#f1f6fc;border-color:#a3bada}
+.doc-btn.doc-start{color:#2f5d9a;border-color:#c3d4e9;background:#f8fbff}
+.doc-btn.doc-start:is(:hover,:focus-visible){background:#eaf2fd;border-color:#93b2d8}
+.doc-btn.doc-finish{border-color:#dfe6f0;background:#fff;color:#5a6c84}
+.doc-btn.doc-finish:is(:hover,:focus-visible){background:#eef3fa;border-color:#b7c7dc;color:#33527c}
+/* 진행 중: 소프트 틴트 + 경과 시간 뱃지 + 컴팩트 종료 */
+.doc-item.is-live{padding:1px 2px 1px 8px;background:#fff4dc;box-shadow:inset 0 0 0 1px #f0d396}
+.doc-item.is-live .doc-name{color:#8a5a12}
+.doc-live{display:inline-flex;align-items:center;min-height:24px;padding:0 3px;border:0;background:transparent;color:#8a5a12;font:inherit;font-size:11.5px;font-weight:750;line-height:1.2;white-space:nowrap;cursor:pointer;font-variant-numeric:tabular-nums;border-radius:999px}
+.doc-live:is(:hover,:focus-visible){color:#6d4408;text-decoration:underline}
+.doc-btn.doc-end{background:#fff;border-color:#dba65f;color:#8a4a12;min-height:22px;padding:0 8px}
+.doc-btn.doc-end:is(:hover,:focus-visible){background:#ffedd4;border-color:#c88a3c}
+/* 완료: 연한 그린 체크 뱃지 */
+.doc-item.is-done .doc-btn,.doc-btn.doc-done{background:#eaf5ee;border-color:#b1d3be;color:#2c6547;font-weight:650}
+.doc-item.is-done .doc-btn:is(:hover,:focus-visible),.doc-btn.doc-done:is(:hover,:focus-visible){background:#dcf0e3;border-color:#8fbd9f}
+.doc-miss{display:inline-flex;align-items:center;padding:0 5px;border-radius:999px;background:#f4f1ea;color:#8a6a2a;font-size:10px;font-weight:700;line-height:1.7;white-space:nowrap;letter-spacing:-.01em}
+/* 스케줄표 블록 안: 이름·제목은 숨기고 한 줄짜리 컴팩트 칩만 */
+.block{container-type:inline-size}
+.block .doc-check{margin-top:1px;gap:2px 3px}
+/* 좁은 블록에서는 대기 상태의 '완료' 칩을 숨겨 글자·칩이 잘리거나 겹치지 않게 한다(넓은 블록에서는 둘 다 보임) */
+.block .doc-item.is-ready .doc-btn.doc-finish{display:none}
+@container (min-width:200px){.block .doc-item.is-ready .doc-btn.doc-finish{display:inline-flex}}
+/* 원장 시술 칩이 붙은 블록은 글자를 한 줄로 두고(넘치면 …) 칩이 줄바꿈으로 잘리지 않게 한다 */
+.block:has(>.doc-check)>.block-text,.block-text:has(>.doc-check){flex-wrap:nowrap;align-items:center;overflow:hidden}
+#timeline .block:has(>.doc-check) .block-detail,#timeline .block-text:has(>.doc-check) .block-detail{white-space:nowrap!important;display:block!important;-webkit-line-clamp:unset!important;overflow:hidden;text-overflow:ellipsis;flex:1 1 0;min-width:0}
+.block:has(>.doc-check) .block-detail,.block-text:has(>.doc-check) .block-detail{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1 1 0;min-width:0}
+.block:has(>.doc-check) .bed-overlap-badge,.block-text:has(>.doc-check) .bed-overlap-badge{flex:0 0 auto}
 .block .doc-check-title,.block .doc-name{display:none}
-.block .doc-btn,.block .doc-item.is-live .doc-live{min-height:17px;padding:0 6px;font-size:10px;border-radius:6px;line-height:1.5}
-.block .doc-btn.doc-start{min-height:18px}
+.block .doc-item{gap:2px}
+.block .doc-item.is-live{padding:0 1px 0 5px}
+.block .doc-btn,.block .doc-live{min-height:16px;padding:0 5px;font-size:9.5px;line-height:1.35;border-radius:5px}
+.block .doc-live{min-height:16px;padding:0 2px;font-size:9.5px}
+.block .doc-btn.doc-end{min-height:16px;padding:0 4px}
+.block .doc-miss{font-size:8.5px;padding:0 3px;line-height:1.7}
+.block .doc-btn.doc-done{white-space:normal;text-align:left;line-height:1.2;height:auto}
+.block-text>.doc-check{margin:0 0 0 auto;flex:0 0 auto;gap:2px;align-self:center}
+.block-text>.doc-check .doc-btn,.block-text>.doc-check .doc-live{min-height:14px;padding:0 4px;font-size:8.5px;line-height:1.35;border-radius:4px}
+.block-text>.doc-check .doc-item.is-live{padding:0 1px 0 4px}
+.block-text>.doc-check .doc-miss{font-size:8px;padding:0 2px}
 /* 월별 통계·기록 다이얼로그 */
 .doc-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 16px;border-bottom:1px solid #e3e9f2;background:#fff}
 .doc-dialog-head h3{margin:0;font-size:16px;line-height:1.3;color:#1e2f47}
@@ -907,17 +929,19 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .doc-stats-filter{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px;font-size:12.5px;color:#41546d}
 .doc-stats-filter label{display:inline-flex;align-items:center;gap:6px;font-weight:650;color:#3a4f6b}
 .doc-stats-filter input[type=month]{font:inherit;padding:5px 8px;border:1px solid #c9d4e4;border-radius:8px;background:#fff;color:#23344b}
-.doc-stats-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));gap:8px;margin-bottom:12px}
+.doc-stats-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;margin-bottom:12px}
 .doc-stat-card{border:1px solid #e0e7f1;border-radius:10px;background:#f7f9fc;padding:8px 10px;min-width:0}
 .doc-stat-card b{display:block;font-size:19px;line-height:1.25;color:#21344e;font-variant-numeric:tabular-nums}
 .doc-stat-card span{font-size:11.5px;color:#5c6a7e;word-break:keep-all}
+.doc-stat-card.doc-stat-unknown{background:#fbf8f1;border-color:#efe3c8}
+.doc-stat-card.doc-stat-unknown b{color:#8a6a2a}
 .doc-stats-table-wrap{border:1px solid #e2e8f1;border-radius:10px;overflow:auto;max-height:38vh;background:#fff}
 .doc-stats-table{width:100%;border-collapse:collapse;font-size:12px;min-width:440px}
 .doc-stats-table th,.doc-stats-table td{padding:6px 8px;border-bottom:1px solid #eef2f7;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .doc-stats-table th:first-child,.doc-stats-table td:first-child{text-align:left;white-space:normal;word-break:keep-all}
 .doc-stats-table thead th{position:sticky;top:0;background:#f2f6fb;color:#3a4f6b;font-weight:700;z-index:1}
 .doc-stats-table tbody tr:last-child td{border-bottom:0}
-.doc-stats-table tr.doc-stats-total td{background:#fafcff;font-weight:750;color:#22354e}
+.doc-stats-miss{display:block;font-size:10px;font-weight:600;color:#8a6a2a}
 .doc-stats-note{margin:8px 0 0;font-size:11.5px;line-height:1.55;color:#78859a;word-break:keep-all}
 .doc-stats-empty{margin:10px 0 4px;padding:16px 14px;border:1px dashed #cdd8e6;border-radius:10px;background:#fbfcfe;color:#5c6a7e;font-size:12.5px;line-height:1.6;text-align:center}
 .doc-stats-empty b{color:#1d4b86}
@@ -926,27 +950,38 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .doc-stats-actions button:is(:hover,:focus-visible),.doc-dialog-actions button:is(:hover,:focus-visible){background:#eef3fb;border-color:#a9bcd6}
 .doc-stats-actions .protocol-save,.doc-dialog-actions .protocol-save{background:#2f4d7d;border-color:#2f4d7d;color:#fff}
 .doc-stats-actions .protocol-save:is(:hover,:focus-visible),.doc-dialog-actions .protocol-save:is(:hover,:focus-visible){background:#26406a}
+.doc-dialog-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:12px 16px 14px}
 .doc-dialog-actions .doc-ghost{color:#8a4a12;border-color:#e0c3a4;background:#fff8f1}
+.doc-dialog-actions .doc-actions-spacer{flex:1 1 auto}
 #docStatsStatus{margin:6px 0 0;font-size:12px;color:#3f6b46;min-height:1px}
 #docStatsStatus.is-error{color:#9b3338}
-/* 시각 수정 다이얼로그 */
-.doc-time-dialog{width:min(400px,calc(100vw - 20px));padding:0;border:0;border-radius:14px;box-shadow:0 18px 48px #0b1a2e3d}
+/* 시각·시술명 수정 다이얼로그 */
+.doc-time-dialog{width:min(420px,calc(100vw - 20px));padding:0;border:0;border-radius:14px;box-shadow:0 18px 48px #0b1a2e3d}
 .doc-time-dialog form{padding:0 0 4px}
 .doc-time-dialog .muted{margin:10px 16px 0;font-size:12px;color:#5c6a7e}
 .doc-time-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 16px 0}
-.doc-time-fields label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:650;color:#3a4f6b}
-.doc-time-fields input[type=time]{font:inherit;font-size:15px;padding:7px 9px;border:1px solid #c9d4e4;border-radius:8px;background:#fff;color:#23344b}
-.doc-time-hint{margin:8px 16px 0;font-size:11.5px;line-height:1.55;color:#6b7a8d;word-break:keep-all}
-.doc-time-preview{margin:8px 16px 0;padding:7px 9px;border-radius:8px;background:#f4f7fc;color:#2c4a78;font-size:12px;font-weight:650;line-height:1.5;min-height:0}
+.doc-time-fields label{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:12px;font-weight:650;color:#3a4f6b}
+.doc-time-fields .doc-field-wide{grid-column:1/-1}
+.doc-time-fields input[type=text],.doc-time-fields input[type=time]{font:inherit;font-size:14px;padding:7px 9px;border:1px solid #c9d4e4;border-radius:8px;background:#fff;color:#23344b;width:100%;min-width:0}
+.doc-time-fields input[type=time]{font-variant-numeric:tabular-nums}
+.doc-input-wrap{display:flex;align-items:center;gap:5px;min-width:0}
+.doc-input-wrap input{flex:1 1 auto}
+.doc-clear{flex:0 0 auto;min-height:34px;padding:0 8px;border:1px solid #d5deeb;border-radius:8px;background:#f7f9fc;color:#41546d;font:inherit;font-size:11px;font-weight:650;white-space:nowrap;cursor:pointer}
+.doc-clear:is(:hover,:focus-visible){background:#eaf1fb;border-color:#a9bcd6}
+.doc-time-hint{margin:10px 16px 0;font-size:11.5px;line-height:1.55;color:#6b7a8d;word-break:keep-all}
+.doc-time-hint b{color:#8a5a12}
+.doc-time-preview{margin:8px 16px 0;padding:7px 9px;border-radius:8px;background:#f4f7fc;color:#2c4a78;font-size:12px;font-weight:650;line-height:1.5;min-height:0;word-break:keep-all}
 #docTimeStatus{margin:6px 16px 0;font-size:12px;color:#3f6b46;min-height:1px}
 #docTimeStatus.is-error{color:#9b3338}
-.doc-dialog-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;padding:12px 16px 10px}
 @media(max-width:760px){
   .work-quick-add.doc-stats-open{font-size:11.5px;padding:6px 8px}
-  #workRows .doc-check{margin-top:6px;gap:5px 7px}
+  #workRows .doc-check{margin-top:7px;gap:5px 7px}
   .doc-check-title{font-size:11px}
-  .doc-btn,.doc-item.is-live .doc-live{min-height:30px;padding:2px 10px;font-size:12px}
-  .doc-item.is-done .doc-btn{font-size:11.5px}
+  .doc-name{min-height:30px;font-size:12px;max-width:8.5em}
+  .doc-btn,.doc-live{min-height:30px;padding:0 11px;font-size:12px}
+  .doc-btn.doc-end{min-height:28px;padding:0 10px}
+  .doc-item.is-live{padding:1px 3px 1px 9px}
+  .doc-miss{font-size:10.5px;padding:0 6px}
   .doc-stats-dialog,.doc-time-dialog{width:calc(100vw - 16px)}
   .doc-stats-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .doc-stats-body{padding:10px 12px 4px}
@@ -955,7 +990,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .doc-stats-table th,.doc-stats-table td{padding:5px 3px}
   .doc-stats-actions,.doc-dialog-actions{padding:10px 12px 12px}
   .doc-stats-actions button,.doc-dialog-actions button{flex:1 1 auto;justify-content:center;text-align:center;padding:9px 10px}
+  .doc-dialog-actions .doc-actions-spacer{display:none}
   .doc-time-fields{padding:10px 12px 0}
+  .doc-time-fields input[type=text],.doc-time-fields input[type=time]{font-size:16px;padding:8px 9px}
+  .doc-clear{min-height:38px}
+  .doc-time-dialog .muted,.doc-time-hint,.doc-time-preview,#docTimeStatus{margin-left:12px;margin-right:12px}
 }
 </style>
 <script id="yunLockEarly">
@@ -1078,14 +1117,19 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </form>
 </section><section id="syncPopover" popover="manual" role="dialog" aria-labelledby="syncPopoverTitle"><h4 id="syncPopoverTitle"><span>동기화 상태</span><button type="button" id="syncPopoverClose" aria-label="닫기" title="닫기">×</button></h4><p id="syncPopoverBody"></p><div class="sync-popover-actions"><button type="button" id="syncPopoverNow">지금 동기화</button><button type="button" id="syncPopoverAdmin">관리자 설정…</button></div></section>
 <dialog id="docTimeDialog" class="doc-time-dialog" aria-labelledby="docTimeTitle">
-<form id="docTimeForm">
-<div class="doc-dialog-head"><h3 id="docTimeTitle">원장 시술 시각</h3><button type="button" id="docTimeClose" aria-label="닫기" title="닫기">×</button></div>
+<form id="docTimeForm" novalidate>
+<div class="doc-dialog-head"><h3 id="docTimeTitle">원장 시술 기록</h3><button type="button" id="docTimeClose" aria-label="닫기" title="닫기">×</button></div>
 <p id="docTimeSub" class="muted"></p>
-<div class="doc-time-fields"><label>시작 시각<input type="time" id="docTimeStart" step="60"></label><label>끝 시각<input type="time" id="docTimeEnd" step="60"></label></div>
-<p class="doc-time-hint">실제로 시작·끝난 시각을 넣어 주세요. 이 시각은 통계·기록에 남고, 시간표의 예정 시각은 그대로 둡니다.</p>
+<div class="doc-time-fields">
+<label class="doc-field-wide">시술명<input type="text" id="docTimeName" maxlength="40" autocomplete="off" placeholder="예: RF니들"></label>
+<label>시작 시각<span class="doc-input-wrap"><input type="time" id="docTimeStart" step="60"><button type="button" id="docTimeStartClear" class="doc-clear" title="시작 시각 비우기(시작 미기록)">비우기</button></span></label>
+<label>종료 시각<span class="doc-input-wrap"><input type="time" id="docTimeEnd" step="60"><button type="button" id="docTimeNow" class="doc-clear" title="지금 시각으로">지금</button></span></label>
+<label class="doc-field-wide">메모 (선택)<input type="text" id="docTimeNote" maxlength="120" autocomplete="off" placeholder="기록용 메모"></label>
+</div>
+<p class="doc-time-hint">시작 시각을 비워 두면 <b>시작 미기록</b>으로 완료 기록돼요. 나중에 시작 시각을 넣으면 소요시간·통계가 바로 다시 계산됩니다.</p>
 <p id="docTimePreview" class="doc-time-preview" hidden></p>
 <p id="docTimeStatus" role="status"></p>
-<div class="doc-dialog-actions"><button type="button" id="docTimeReset" class="doc-ghost">기록 지우기</button><button type="submit" class="protocol-save">저장</button><button type="button" id="docTimeDone">닫기</button></div>
+<div class="doc-dialog-actions"><button type="button" id="docTimeReset" class="doc-ghost">기록 삭제</button><span class="doc-actions-spacer"></span><button type="button" id="docTimeDone">닫기</button><button type="submit" class="protocol-save">저장</button></div>
 </form>
 </dialog>
 <dialog id="docStatsDialog" class="doc-stats-dialog" aria-labelledby="docStatsTitle">
@@ -1094,8 +1138,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div class="doc-stats-filter"><label>월 <input type="month" id="docStatsMonth"></label><span id="docStatsRange" class="muted"></span></div>
 <div id="docStatsCards" class="doc-stats-cards"></div>
 <div id="docStatsTableWrap" class="doc-stats-table-wrap" hidden></div>
-<p class="doc-stats-note">최근 1년 기록이 원내에 함께 저장됩니다. 그 이전 달은 CSV·JSON으로 내려받아 보관해 주세요.</p>
-<p id="docStatsEmpty" class="doc-stats-empty" hidden>아직 기록이 없습니다.<br>예약 업무표·스케줄표에서 원장 시술 <b>▶ 시작</b> → <b>■ 끝</b>을 누르면 이 달의 기록이 자동으로 쌓입니다.</p>
+<p class="doc-stats-note">최근 1년 기록이 원내에 함께 저장됩니다. 그 이전 달은 CSV·JSON으로 내려받아 보관해 주세요. 시작 시각 없이 종료만 기록한 건(시작 미기록)은 완료 건수에 포함되고 평균 소요시간에서는 제외됩니다.</p>
+<p id="docStatsEmpty" class="doc-stats-empty" hidden>아직 기록이 없습니다.<br>예약 업무표·스케줄표에서 원장 시술 <b>시작</b> → <b>종료</b>(또는 시작 없이 <b>종료</b>만)를 누르면 이 달의 기록이 자동으로 쌓입니다.</p>
 <p id="docStatsStatus" role="status"></p>
 </div>
 <div class="doc-stats-actions"><button type="button" id="docStatsCsv">CSV 다운로드</button><button type="button" id="docStatsJson">JSON 다운로드</button><button type="button" id="docStatsDone" class="protocol-save">닫기</button></div>
@@ -5666,7 +5710,7 @@ function editDeskInput(entry){
   field('request').focus?.();
   field('request').scrollIntoView?.({block:'nearest'});
 }
-/* ===== 원장 시술 시작·끝 체크 + 월별 통계 밑작업 ===== */
+/* ===== 원장 시술 시작·종료 체크 + 월별 통계 밑작업 (doc-check v2) ===== */
 const doctorLogKey='yunhwa-doctor-logs-v1';
 var doctorLogs={version:1,records:{}};
 try{
@@ -5759,41 +5803,44 @@ function doctorKindOf(stage){
   }
   return {category:preset?String(preset.category||''):'',menu:menuName||(preset?String(preset.name||''):'')};
 }
-function doctorRecordFor(row,stage,options){
-  const opts=options||{};
+/* 기록 한 건을 항상 같은 필드 구조로 만든다.
+   startedAt이 없으면(시작 미기록) actualMin·waitDelayMin·overrunMin은 null로 두고,
+   시작 시각을 나중에 채우면 이 함수를 다시 거치며 소요시간·지연·초과가 자동 계산된다. */
+function doctorComposeRecord(row,stage,fields){
+  const f=fields||{};
   const previous=doctorRecordMap()[String(stage.id)]||null;
-  const pick=(key,fallback)=>{
-    if(opts[key]!==undefined)return opts[key];
-    if(previous&&previous[key]!==undefined)return previous[key];
-    return fallback;
-  };
-  const startedAt=pick('startedAt',null)||null;
-  const endedAt=pick('endedAt',null)||null;
+  const startedAt=(f.startedAt!==undefined?f.startedAt:(previous?previous.startedAt:null))||null;
+  const endedAt=(f.endedAt!==undefined?f.endedAt:(previous?previous.endedAt:null))||null;
   const previousStart=previous&&/^\d{2}:\d{2}$/.test(String(previous.plannedStart||''))?previous.plannedStart:'';
-  const plannedStart=/^\d{2}:\d{2}$/.test(String(opts.plannedStart||''))?opts.plannedStart:(previousStart||fmt(stage.start));
-  const plannedMin=doctorNum(opts.plannedMin!==undefined?opts.plannedMin:(previous?previous.plannedMin:stage.dur));
+  const plannedStart=/^\d{2}:\d{2}$/.test(String(f.plannedStart||''))?f.plannedStart:(previousStart||fmt(stage.start));
+  const plannedMin=doctorNum(f.plannedMin!==undefined?f.plannedMin:(previous&&previous.plannedMin!=null?previous.plannedMin:stage.dur));
   const startMinute=doctorIsoMinute(startedAt),endMinute=doctorIsoMinute(endedAt);
-  const actualMin=doctorRound1((startMinute!==null&&endMinute!==null&&endMinute>=startMinute)?endMinute-startMinute:null);
+  const actualMin=(startMinute!==null&&endMinute!==null&&endMinute>=startMinute)?doctorRound1(endMinute-startMinute):null;
   const day=doctorKstPart(startedAt,'date')||String(row.date||'');
   const date=/^\d{4}-\d{2}-\d{2}$/.test(day)?day:String(row.date||'');
   const kind=doctorKindOf(stage);
   const nowIso=new Date().toISOString();
+  const previousName=previous&&previous.procedureName?previous.procedureName:'';
+  const procedureName=String((f.procedureName!==undefined?f.procedureName:(previousName||stage.label||''))||'').trim();
+  const fallbackNote=previous&&previous.note!==undefined?previous.note:(visit(row).note||'');
+  const note=String((f.note!==undefined?f.note:fallbackNote)||'').slice(0,200);
   return {
     recordId:String(stage.id),visitId:String(row.id||''),stageKey:String(stage.id),
     date:date,month:date.slice(0,7),weekday:weekday(date)||'',
     patientMask:doctorMaskedName(row),
-    procedureName:String(stage.label||'').trim(),
+    procedureName:procedureName,
     category:kind.category,menuPreset:kind.menu,
     provider:String(stage.role||'원장'),phase:String(stage.phase||''),
     plannedMin:plannedMin,plannedStart:plannedStart,
     startedAt:startedAt,endedAt:endedAt,actualMin:actualMin,
-    waitDelayMin:doctorRound1((startMinute!==null&&/^\d{2}:\d{2}$/.test(plannedStart))?startMinute-min(plannedStart):null),
-    overrunMin:doctorRound1((actualMin!==null&&plannedMin!==null)?actualMin-plannedMin:null),
-    source:doctorSourceCode(row),note:String(opts.note!==undefined?opts.note:(visit(row).note||'')).slice(0,200),
+    waitDelayMin:(startMinute!==null&&/^\d{2}:\d{2}$/.test(plannedStart))?doctorRound1(startMinute-min(plannedStart)):null,
+    overrunMin:(actualMin!==null&&plannedMin!==null)?doctorRound1(actualMin-plannedMin):null,
+    source:doctorSourceCode(row),note:note,
     status:endedAt?'done':(startedAt?'running':'planned'),
-    startGuessed:opts.startGuessed!==undefined?!!opts.startGuessed:!!(previous&&previous.startGuessed),
-    deleted:opts.deleted!==undefined?!!opts.deleted:!!(previous&&previous.deleted),
-    createdAt:(previous&&previous.createdAt)||nowIso,updatedAt:nowIso
+    startUnknown:!startedAt&&!!endedAt,
+    deleted:f.deleted!==undefined?!!f.deleted:false,
+    createdAt:f.createdAt||(previous&&previous.createdAt)||nowIso,
+    updatedAt:nowIso
   };
 }
 function doctorSnapshot(row){
@@ -5817,10 +5864,12 @@ function doctorRestore(snapshot){
 }
 function doctorStageStart(row,stage){
   if(!row||!stage||stage.phase!=='p'||futureBooking(row))return false;
+  const previous=doctorRecordForStage(stage.id);
+  if(previous&&previous.endedAt)return false;
   const snapshot=doctorSnapshot(row);
   const nowIso=new Date().toISOString();
   const previousOver=over;
-  const record=doctorRecordFor(row,stage,{startedAt:nowIso,endedAt:null,plannedMin:stage.dur,plannedStart:fmt(stage.start),deleted:false,startGuessed:false});
+  const record=doctorComposeRecord(row,stage,{startedAt:nowIso,endedAt:null,deleted:false});
   over={...over,[stage.id]:{...over[stage.id],startedAt:nowIso,status:'진행 중'}};
   doctorLogs.records[record.recordId]=record;
   if(!store()){
@@ -5851,28 +5900,33 @@ function doctorStageEnd(row,stage){
   const startedAt=(previousRecord&&previousRecord.startedAt)||(over[stage.id]&&over[stage.id].startedAt)||stage.startedAt||'';
   const nowKst=koreaNow();
   const finishMinute=nowKst.slice(11,16);
-  const startMinute=startedAt?doctorKstPart(startedAt,'time'):fmt(stage.start);
-  if(min(finishMinute)<min(startMinute)){
-    alert('끝 시각('+finishMinute+')이 시작 시각('+startMinute+')보다 빠릅니다.\n시각 수정에서 직접 입력해 주세요.');
-    return false;
+  if(startedAt){
+    const startMinute=doctorKstPart(startedAt,'time');
+    if(startMinute&&min(finishMinute)<min(startMinute)){
+      alert('종료 시각('+finishMinute+')이 시작 시각('+startMinute+')보다 빠릅니다.\n시각 수정에서 직접 입력해 주세요.');
+      return false;
+    }
   }
   const snapshot=doctorSnapshot(row);
   const previousOver=over;
   const plannedMin=previousRecord&&doctorNum(previousRecord.plannedMin)!=null?doctorNum(previousRecord.plannedMin):stage.dur;
   const plannedStart=/^\d{2}:\d{2}$/.test(String(previousRecord&&previousRecord.plannedStart||''))?previousRecord.plannedStart:fmt(stage.start);
-  /* 시간표의 예정 시작은 그대로 두고(뒤 단계 순서 유지), 실제 시작·끝 시각만 기록에 남긴다. */
   const target={id:stage.id,label:stage.label,phase:stage.phase,role:stage.role,start:stage.start,dur:stage.dur,status:'완료'};
   if(stage.menuPrice!=null)target.menuPrice=stage.menuPrice;
   if(stage.menuName)target.menuName=stage.menuName;
   if(stage.round)target.round=stage.round;
-  const sequenced=saveStageAndFollowUp(row,target,false,nowKst);
-  const endedAt=new Date().toISOString();
-  const startIso=startedAt||doctorIsoFromKst(row.date,startMinute);
+  /* 시작을 누른 경우에만 시간표 블록을 실제 종료 시각까지 늘린다.
+     시작을 못 누른 경우(시작 미기록)에는 예정 시각을 시작으로 가정하지 않고
+     상태만 완료로 표시한다(시간표의 다른 단계는 건드리지 않음). */
+  const sequenced=startedAt?saveStageAndFollowUp(row,target,false,nowKst):false;
   if(!sequenced){
     over={...over,[stage.id]:{...over[stage.id],status:'완료',completedAt:nowKst,docNoShift:true}};
   }
-  const record=doctorRecordFor(row,target,{startedAt:startIso,endedAt:endedAt,plannedMin:plannedMin,plannedStart:plannedStart,deleted:false,startGuessed:!startedAt});
-  over={...over,[stage.id]:{...over[stage.id],startedAt:startIso,endedAt:endedAt,durationMin:record.actualMin,docCheckedAt:endedAt}};
+  const endedAt=new Date().toISOString();
+  const record=doctorComposeRecord(row,target,{startedAt:startedAt||null,endedAt:endedAt,plannedMin:plannedMin,plannedStart:plannedStart,deleted:false});
+  const entry={...over[stage.id],endedAt:endedAt,durationMin:record.actualMin,docCheckedAt:endedAt};
+  if(startedAt)entry.startedAt=startedAt;else delete entry.startedAt;
+  over={...over,[stage.id]:entry};
   doctorLogs.records[record.recordId]=record;
   if(!store()){
     over=previousOver;delete doctorLogs.records[record.recordId];render();
@@ -5881,7 +5935,7 @@ function doctorStageEnd(row,stage){
   saveDoctorLogs();
   doctorUndoSnapshots.set(String(stage.id),snapshot);
   render();
-  offerBookingUndo(name(row)+' '+stage.label,'끝 기록됨',()=>{
+  offerBookingUndo(name(row)+' '+stage.label,startedAt?'종료 기록됨':'종료 기록됨(시작 미기록)',()=>{
     const current=over[stage.id]||{};
     if(current.endedAt!==endedAt)return 'conflict';
     const restored=doctorRestore(snapshot);
@@ -5909,62 +5963,99 @@ function doctorStageReset(row,stage){
     const next={...over};
     if(next[id]){
       const entry={...next[id]};
+      if(entry.docCheckedAt&&entry.completedAt)delete entry.completedAt;
       delete entry.startedAt;delete entry.endedAt;delete entry.durationMin;delete entry.docCheckedAt;delete entry.docNoShift;
       if(entry.status&&entry.status!=='예정')entry.status='예정';
       if(Object.keys(entry).length)next[id]=entry;else delete next[id];
     }
     over=next;
   }
-  if(record)doctorLogs.records[id]={...record,deleted:true,updatedAt:new Date().toISOString()};
+  if(record)doctorLogs.records[id]={...record,deleted:true,startUnknown:!!record.endedAt&&!record.startedAt,updatedAt:new Date().toISOString()};
   if(!store()){over=previousOver;return false}
   saveDoctorLogs();
   doctorUndoSnapshots.delete(id);
   render();
   return true;
 }
-function doctorStageSaveTimes(row,stage,startValue,endValue){
+function doctorStageSaveTimes(row,stage,startValue,endValue,extra){
   const id=String(stage.id);
+  const opts=extra||{};
   const startText=/^\d{2}:\d{2}$/.test(String(startValue||'').trim())?String(startValue).trim():'';
   const endText=/^\d{2}:\d{2}$/.test(String(endValue||'').trim())?String(endValue).trim():'';
-  if(!startText&&!endText){doctorStageReset(row,stage);return {ok:true,cleared:true}}
-  if(startText&&endText&&min(endText)<=min(startText))return {error:'끝 시각이 시작 시각보다 빠릅니다.'};
+  const nameText=opts.procedureName!==undefined?String(opts.procedureName||'').trim():null;
+  if(nameText!==null&&!nameText)return {error:'시술명을 입력해 주세요.'};
+  if(!startText&&!endText){
+    const cleared=doctorStageReset(row,stage);
+    return cleared?{ok:true,cleared:true}:{error:'기록을 지우지 못했습니다.'};
+  }
+  if(startText&&endText&&min(endText)<=min(startText))return {error:'종료 시각이 시작 시각보다 빠르거나 같습니다.'};
   const previousRecord=doctorRecordMap()[id]||null;
   const snapshot=doctorSnapshot(row);
   const previousOver=over;
+  const previousVisit=visits[row.id];
   const startedAt=startText?doctorIsoFromKst(row.date,startText):null;
   const endedAt=endText?doctorIsoFromKst(row.date,endText):null;
   const status=endedAt?'완료':(startedAt?'진행 중':'예정');
-  const plannedMin=previousRecord&&doctorNum(previousRecord.plannedMin)!=null?doctorNum(previousRecord.plannedMin):stage.dur;
-  const entry={...over[id]};
+  const oldLabel=String(stage.label||'').trim();
+  const newLabel=nameText!==null&&nameText!==oldLabel?nameText:'';
+  let nextOver={...over};
+  if(newLabel)nextOver={...nextOver,[id]:{...nextOver[id],label:newLabel}};
+  const entry={...nextOver[id]};
   if(startedAt)entry.startedAt=startedAt;else delete entry.startedAt;
   if(endedAt)entry.endedAt=endedAt;else delete entry.endedAt;
-  if(endedAt)entry.completedAt=row.date+'T'+endText;
+  if(endedAt)entry.completedAt=row.date+'T'+endText;else if(entry.docCheckedAt&&entry.completedAt)delete entry.completedAt;
   entry.status=status;
-  const target={id:stage.id,label:stage.label,phase:stage.phase,role:stage.role,start:stage.start,dur:stage.dur,status:status,menuName:stage.menuName};
-  const record=doctorRecordFor(row,target,{startedAt:startedAt,endedAt:endedAt,plannedMin:plannedMin,deleted:false,startGuessed:false});
+  const target={...stage,label:newLabel||stage.label};
+  const fields={startedAt:startedAt,endedAt:endedAt,plannedMin:previousRecord&&doctorNum(previousRecord.plannedMin)!=null?doctorNum(previousRecord.plannedMin):stage.dur,deleted:false};
+  if(nameText!==null)fields.procedureName=nameText;
+  if(opts.note!==undefined)fields.note=String(opts.note||'').slice(0,200);
+  const record=doctorComposeRecord(row,target,fields);
   entry.durationMin=record.actualMin;
   entry.docCheckedAt=new Date().toISOString();
-  over={...over,[id]:entry};
+  nextOver={...nextOver,[id]:entry};
+  /* 예약 시술 문구가 이 단계 이름과 같은 단독 시술이고 이름을 바꿨다면 예약 시술명도 함께 바꾼다. */
+  if(newLabel){
+    const current=currentProcedurePlan(row);
+    if(current&&String(current.memo||'').trim()===oldLabel){
+      visits[row.id]={...visit(row),procedurePlan:{...current,memo:newLabel,generatedMemo:current.generatedMemo??current.memo,updatedAt:new Date().toISOString()}};
+    }
+  }
+  over=nextOver;
   doctorLogs.records[id]=record;
-  if(!store()){over=previousOver;delete doctorLogs.records[id];return {error:'저장하지 못했습니다.'}};
+  if(!store()){
+    over=previousOver;
+    if(previousVisit)visits[row.id]=previousVisit;else delete visits[row.id];
+    delete doctorLogs.records[id];if(previousRecord)doctorLogs.records[id]=previousRecord;
+    return {error:'저장하지 못했습니다.'};
+  }
   saveDoctorLogs();
   doctorUndoSnapshots.set(id,snapshot);
   render();
   return {ok:true,record:record};
 }
-function doctorDoneLabel(record,stage,mode){
-  const label=String(stage&&stage.label||'원장');
+function doctorElapsedLabel(iso){
+  const t=Date.parse(iso||'');
+  if(!Number.isFinite(t))return '●';
+  const minutes=Math.max(0,Math.floor((Date.now()-t)/60000));
+  if(minutes<1)return '● <1분';
+  if(minutes<60)return '● '+minutes+'분';
+  return '● '+Math.floor(minutes/60)+'시간 '+(minutes%60)+'분';
+}
+function doctorDoneText(record,stage,mode){
+  const ended=doctorKstPart(record&&record.endedAt,'time');
+  const started=record&&record.startedAt?doctorKstPart(record.startedAt,'time'):'';
   const minutes=record?doctorNum(record.actualMin):null;
-  if(mode==='timeline')return '✓ '+(minutes!=null?doctorMinutesText(minutes):doctorKstPart(record&&record.endedAt,'time'));
-  if(!record||!record.endedAt)return '✓ '+label;
-  const from=record.startedAt?doctorKstPart(record.startedAt,'time')+'~':'';
-  return '✓ '+label+' '+from+doctorKstPart(record.endedAt,'time')+(minutes!=null?' ('+doctorMinutesText(minutes)+')':'');
+  if(started&&ended&&minutes!=null){
+    if(mode==='timeline')return '✓ '+doctorMinutesText(minutes);
+    return '✓ '+started+'~'+ended+' · '+doctorMinutesText(minutes);
+  }
+  if(ended)return '✓ '+ended+' 종료';
+  return '✓ 완료';
 }
 function docCheckButton(kind,text,title,run){
   const button=document.createElement('button');
   button.type='button';button.className='doc-btn doc-'+kind;button.textContent=text;
-  if(title)button.title=title;
-  button.setAttribute('aria-label',title||text);
+  if(title){button.title=title;button.setAttribute('aria-label',title);}
   button.onpointerdown=event=>{event.stopPropagation()};
   button.onclick=event=>{event.preventDefault();event.stopPropagation();run(event)};
   return button;
@@ -5986,26 +6077,44 @@ function appendDocTimeCheck(cell,row,mode,block,placement){
     const item=document.createElement('span');
     item.className='doc-item';item.dataset.docStage=String(stage.id);
     const openDialog=()=>openDoctorTimeDialog(row.id,stage.id);
-    if(mode!=='timeline'&&!endedAt){
-      const nameLabel=document.createElement('span');nameLabel.className='doc-name';
-      nameLabel.textContent=maskedPatientText(String(stage.label||'원장'));
+    const stageLabel=maskedPatientText(String((record&&record.procedureName)||stage.label||'원장'));
+    if(mode!=='timeline'){
+      const nameLabel=document.createElement('button');
+      nameLabel.type='button';nameLabel.className='doc-name';
+      nameLabel.textContent=stageLabel;
+      nameLabel.title='눌러서 시각·시술명 수정';
+      nameLabel.setAttribute('aria-label',stageLabel+' 원장 시술 기록 열기');
+      nameLabel.onpointerdown=event=>{event.stopPropagation()};
+      nameLabel.onclick=event=>{event.preventDefault();event.stopPropagation();openDialog()};
       item.append(nameLabel);
     }
     if(endedAt){
       item.classList.add('is-done');
-      item.append(docCheckButton('done',doctorDoneLabel(record,stage,mode),'원장 시술 완료 · 눌러서 시각 수정',openDialog));
+      const hasStart=!!(record&&record.startedAt);
+      const text=doctorDoneText(record,stage,mode);
+      const full=(hasStart?doctorKstPart(record.startedAt,'time')+'~':'')+doctorKstPart(endedAt,'time')+' 종료'
+        +(hasStart&&record.actualMin!=null?' · '+doctorMinutesText(record.actualMin):'')
+        +(!hasStart?' · 시작 미기록':'');
+      item.append(docCheckButton('done',text,'원장 시술 완료('+full+') · 눌러서 시각·시술명 수정',openDialog));
+      if(!hasStart){
+        const miss=document.createElement('span');
+        miss.className='doc-miss';miss.textContent='시작 미기록';
+        item.append(miss);
+      }
     }else if(startedAt){
       item.classList.add('is-live');
-      const live=document.createElement('span');
-      live.className='doc-live';
-      live.textContent=(mode==='timeline'?'● ':'진행중 ')+doctorKstPart(startedAt,'time')+'~';
-      live.title='눌러서 시작·끝 시각 수정';
+      const live=document.createElement('button');
+      live.type='button';live.className='doc-live doc-elapsed';live.dataset.docStarted=startedAt;
+      live.textContent=doctorElapsedLabel(startedAt);
+      live.title='시작 '+doctorKstPart(startedAt,'time')+' · 눌러서 시각 수정';
+      live.setAttribute('aria-label',stageLabel+' 진행 중 '+doctorKstPart(startedAt,'time')+' 시작 · 눌러서 시각 수정');
       live.onpointerdown=event=>{event.stopPropagation()};
       live.onclick=event=>{event.preventDefault();event.stopPropagation();openDialog()};
-      item.append(live,docCheckButton('end','■ 끝','원장 시술 '+String(stage.label||'')+' 끝 기록',()=>doctorStageEnd(row,stage)));
+      item.append(live,docCheckButton('end','종료','원장 시술 '+stageLabel+' 종료 기록',()=>doctorStageEnd(row,stage)));
     }else{
       item.classList.add('is-ready');
-      item.append(docCheckButton('start','▶ 시작',maskedPatientText(String(stage.label||'원장'))+' 시술 시작',()=>doctorStageStart(row,stage)));
+      item.append(docCheckButton('start','시작',stageLabel+' 시술 시작',()=>doctorStageStart(row,stage)));
+      item.append(docCheckButton('finish','완료',stageLabel+' 완료 기록 · 지금 시각으로 종료(시작 미기록)',()=>doctorStageEnd(row,stage)));
     }
     box.append(item);
   }
@@ -6017,6 +6126,18 @@ function appendDocTimeCheck(cell,row,mode,block,placement){
   }
   cell.append(box);
   return box;
+}
+/* 진행 중 경과 시간 뱃지는 화면을 다시 그리지 않고 30초마다 글자만 갱신 */
+if(typeof window!=='undefined'&&typeof setInterval==='function'){
+  setInterval(()=>{
+    try{
+      if(document.visibilityState&&document.visibilityState!=='visible')return;
+      for(const el of document.querySelectorAll('.doc-elapsed[data-doc-started]')){
+        const next=doctorElapsedLabel(el.dataset.docStarted);
+        if(next&&el.textContent!==next)el.textContent=next;
+      }
+    }catch(e){}
+  },30000);
 }
 let docTimeTarget=null;
 function doctorDialogRow(){
@@ -6030,11 +6151,19 @@ function doctorDialogStage(row){
 function doctorTimePreviewText(row,stage,startText,endText){
   if(!row||!stage)return '';
   const parts=['예정 '+fmt(stage.start)+' · '+doctorMinutesText(stage.dur)];
-  if(/^\d{2}:\d{2}$/.test(startText)&&/^\d{2}:\d{2}$/.test(endText)&&min(endText)>min(startText)){
-    parts.push('실제 '+startText+'~'+endText+' ('+doctorMinutesText(min(endText)-min(startText))+')');
-    parts.push('예정보다 '+doctorSignedText(min(startText)-Number(stage.start||0))+' 시작');
-  }else if(/^\d{2}:\d{2}$/.test(startText)){
-    parts.push('시작 '+startText+' · 진행중으로 기록');
+  const s=/^\d{2}:\d{2}$/.test(String(startText||''))?startText:'';
+  const e=/^\d{2}:\d{2}$/.test(String(endText||''))?endText:'';
+  if(s&&e){
+    if(min(e)>min(s)){
+      parts.push('실제 '+s+'~'+e+' ('+doctorMinutesText(min(e)-min(s))+')');
+      parts.push('예정보다 '+doctorSignedText(min(s)-Number(stage.start||0))+' 시작');
+    }else parts.push('종료 시각이 시작 시각보다 빠르거나 같습니다');
+  }else if(s){
+    parts.push('시작 '+s+' · 진행 중으로 기록');
+  }else if(e){
+    parts.push(e+' 종료 · 시작 미기록 (평균 시간에서 제외)');
+  }else{
+    parts.push('시각을 모두 비우고 저장하면 기록이 삭제됩니다');
   }
   return parts.join(' · ');
 }
@@ -6042,15 +6171,20 @@ function renderDoctorTimeDialog(){
   const row=doctorDialogRow(),stage=doctorDialogStage(row);
   if(!row||!stage){$('docTimeDialog').close();return}
   const record=doctorRecordForStage(stage.id);
-  $('docTimeTitle').textContent='원장 시술 시각';
-  $('docTimeSub').textContent=name(row)+' · '+String(stage.label||'원장')+' · '+koreanDate(row.date,true)+' ('+weekday(row.date)+')';
+  $('docTimeSub').textContent=name(row)+' · '+(String($('docTimeName').value||'').trim()||String(stage.label||'원장'))+' · '+koreanDate(row.date,true)+' ('+weekday(row.date)+')';
   const preview=$('docTimePreview');
   const text=doctorTimePreviewText(row,stage,$('docTimeStart').value,$('docTimeEnd').value);
   preview.textContent=text;
   preview.hidden=!text;
   const status=$('docTimeStatus');
   status.classList.remove('is-error');
-  status.textContent=record&&record.endedAt?('기록됨 · '+doctorKstPart(record.startedAt,'time')+'~'+doctorKstPart(record.endedAt,'time')+(record.startGuessed?' (시작 시각은 예약 시각으로 채움)':'')):'';
+  if(record&&record.endedAt){
+    status.textContent='기록됨 · '+(record.startedAt?doctorKstPart(record.startedAt,'time')+'~'+doctorKstPart(record.endedAt,'time')+' ('+doctorMinutesText(record.actualMin)+')':doctorKstPart(record.endedAt,'time')+' 종료 · 시작 미기록');
+  }else if(record&&record.startedAt){
+    status.textContent='진행 중 · '+doctorKstPart(record.startedAt,'time')+' 시작';
+  }else{
+    status.textContent='기록 없음';
+  }
 }
 function openDoctorTimeDialog(rowId,stageId){
   const row=merged().find(item=>String(item.id)===String(rowId));
@@ -6061,8 +6195,10 @@ function openDoctorTimeDialog(rowId,stageId){
   const record=doctorRecordForStage(stage.id);
   const startedAt=(record&&record.startedAt)||stage.startedAt||'';
   const endedAt=(record&&record.endedAt)||stage.endedAt||'';
+  $('docTimeName').value=String((record&&record.procedureName)||stage.label||'');
   $('docTimeStart').value=startedAt?doctorKstPart(startedAt,'time'):'';
   $('docTimeEnd').value=endedAt?doctorKstPart(endedAt,'time'):'';
+  $('docTimeNote').value=String(record&&record.note!==undefined?record.note:(visit(row).note||''));
   renderDoctorTimeDialog();
   const dialog=$('docTimeDialog');
   if(!dialog.open)dialog.showModal();
@@ -6082,6 +6218,7 @@ function doctorSummary(month){
   const list=doctorRecordsFor(month);
   const done=list.filter(record=>!!record.endedAt);
   const running=list.filter(record=>record.startedAt&&!record.endedAt);
+  const startUnknown=done.filter(record=>!record.startedAt).length;
   const byProcedure=new Map();
   for(const record of list){
     const key=String(record.procedureName||'(이름 없음)');
@@ -6091,13 +6228,14 @@ function doctorSummary(month){
   const procedures=[...byProcedure.entries()].map(([procedure,records])=>({
     name:procedure,count:records.length,
     done:records.filter(record=>!!record.endedAt).length,
+    startUnknown:records.filter(record=>!!record.endedAt&&!record.startedAt).length,
     avgActual:doctorAverage(records.filter(record=>record.actualMin!=null),'actualMin'),
     avgDelay:doctorAverage(records,'waitDelayMin'),
     avgOverrun:doctorAverage(records,'overrunMin')
   })).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name));
   return {
-    month:month,count:list.length,done:done.length,running:running.length,
-    avgActual:doctorAverage(done,'actualMin'),
+    month:month,count:list.length,done:done.length,running:running.length,startUnknown:startUnknown,
+    avgActual:doctorAverage(done.filter(record=>record.actualMin!=null),'actualMin'),
     avgDelay:doctorAverage(list.filter(record=>record.waitDelayMin!=null),'waitDelayMin'),
     avgOverrun:doctorAverage(list.filter(record=>record.overrunMin!=null),'overrunMin'),
     avgPlanned:doctorAverage(list,'plannedMin'),
@@ -6114,18 +6252,19 @@ function renderDoctorStats(){
   const summary=doctorSummary(month);
   const cards=$('docStatsCards');
   cards.replaceChildren();
-  const card=(value,label)=>{
-    const box=document.createElement('div');box.className='doc-stat-card';
+  const card=(value,label,key)=>{
+    const box=document.createElement('div');box.className='doc-stat-card'+(key?' doc-stat-'+key:'');
     const strong=document.createElement('b');strong.textContent=value;
     const span=document.createElement('span');span.textContent=label;
     box.append(strong,span);return box;
   };
   cards.append(
-    card(String(summary.count),'기록 건수'),
-    card(String(summary.done),'완료 건수'),
-    card(summary.avgActual==null?'—':doctorMinutesText(summary.avgActual),'평균 실제 시술시간'),
-    card(summary.avgDelay==null?'—':doctorSignedText(summary.avgDelay),'평균 시작 지연'),
-    card(summary.avgOverrun==null?'—':doctorSignedText(summary.avgOverrun),'평균 예정 대비')
+    card(String(summary.count),'기록 건수','count'),
+    card(String(summary.done),'완료 건수','done'),
+    card(summary.avgActual==null?'—':doctorMinutesText(summary.avgActual),'평균 실제 시술시간','avg'),
+    card(summary.avgDelay==null?'—':doctorSignedText(summary.avgDelay),'평균 시작 지연','delay'),
+    card(summary.avgOverrun==null?'—':doctorSignedText(summary.avgOverrun),'평균 예정 대비','overrun'),
+    card(String(summary.startUnknown),'시작 미기록','unknown')
   );
   const wrap=$('docStatsTableWrap'),empty=$('docStatsEmpty');
   wrap.replaceChildren();
@@ -6151,6 +6290,13 @@ function renderDoctorStats(){
         if(index===0)cell.scope='row';
         cell.textContent=value;tr.append(cell);
       });
+      if(item.startUnknown){
+        const nameCell=tr.firstElementChild;
+        const note=document.createElement('small');
+        note.className='doc-stats-miss';
+        note.textContent='시작 미기록 '+item.startUnknown+'건';
+        nameCell.append(note);
+      }
       tbody.append(tr);
     }
     table.append(tbody);wrap.append(table);
@@ -6177,18 +6323,19 @@ function doctorStatsCsv(month){
       record.recordId,record.date,record.month,record.weekday,record.patientMask,record.procedureName,
       record.category,record.menuPreset,record.provider,record.plannedStart,
       record.plannedMin==null?'':record.plannedMin,
-      doctorCsvStamp(record.startedAt),doctorCsvStamp(record.endedAt),
+      record.startedAt?doctorCsvStamp(record.startedAt):(record.endedAt?'unknown':''),
+      doctorCsvStamp(record.endedAt),
       record.actualMin==null?'':record.actualMin,
       record.waitDelayMin==null?'':record.waitDelayMin,
       record.overrunMin==null?'':record.overrunMin,
       docSourceLabels[record.source]||record.source||'',
-      record.startGuessed?'예약시각으로 채움':'직접 기록',
+      record.startedAt?'기록됨':'시작 미기록',
       docStatusLabels[record.status]||record.status||'',
       record.note||'',
       doctorCsvStamp(record.updatedAt)
     ].map(doctorCsvCell).join(','));
   }
-  const total=['합계','','','','','','','','','',doctorAverage(summary.records,'plannedMin')??'', '','',doctorAverage(summary.records.filter(record=>record.actualMin!=null),'actualMin')??'',doctorAverage(summary.records.filter(record=>record.waitDelayMin!=null),'waitDelayMin')??'',doctorAverage(summary.records.filter(record=>record.overrunMin!=null),'overrunMin')??'','','','',`${summary.count}건 (완료 ${summary.done}건)`,''];
+  const total=['합계','','','','','','','','','',doctorAverage(summary.records,'plannedMin')??'', '','',doctorAverage(summary.records.filter(record=>record.actualMin!=null),'actualMin')??'',doctorAverage(summary.records.filter(record=>record.waitDelayMin!=null),'waitDelayMin')??'',doctorAverage(summary.records.filter(record=>record.overrunMin!=null),'overrunMin')??'','','','',`${summary.count}건 (완료 ${summary.done}건 · 시작 미기록 ${summary.startUnknown}건)`,''];
   lines.push(total.map(doctorCsvCell).join(','));
   return lines.join('\r\n')+'\r\n';
 }
@@ -6201,12 +6348,12 @@ function doctorStatsJson(month){
     month:month,
     exportedAt:new Date().toISOString(),
     summary:{
-      count:summary.count,done:summary.done,running:summary.running,
+      count:summary.count,done:summary.done,running:summary.running,startUnknown:summary.startUnknown,
       avgActualMin:summary.avgActual,avgWaitDelayMin:summary.avgDelay,
       avgOverrunMin:summary.avgOverrun,avgPlannedMin:summary.avgPlanned
     },
     byProcedure:summary.byProcedure,
-    records:summary.records
+    records:summary.records.map(record=>({...record,startUnknown:!record.startedAt&&!!record.endedAt}))
   };
   return JSON.stringify(payload,null,2);
 }
@@ -6254,7 +6401,15 @@ $('docTimeForm').onsubmit=event=>{
   const row=doctorDialogRow(),stage=doctorDialogStage(row);
   const status=$('docTimeStatus');
   if(!row||!stage){$('docTimeDialog').close();return}
-  const result=doctorStageSaveTimes(row,stage,$('docTimeStart').value,$('docTimeEnd').value);
+  const nameText=String($('docTimeName').value||'').trim();
+  if(!nameText){if(status){status.textContent='시술명을 입력해 주세요.';status.classList.add('is-error')}$('docTimeName').focus();return}
+  const startVal=String($('docTimeStart').value||'').trim(),endVal=String($('docTimeEnd').value||'').trim();
+  if(!startVal&&!endVal){
+    if(!confirm('시작·종료 시각이 모두 비어 있습니다.\n이 단계의 원장 시술 기록을 지울까요?'))return;
+    if(!doctorStageReset(row,stage)&&status){status.textContent='기록을 지우지 못했습니다.';status.classList.add('is-error');return}
+    $('docTimeDialog').close();return;
+  }
+  const result=doctorStageSaveTimes(row,stage,startVal,endVal,{procedureName:nameText,note:String($('docTimeNote').value||'').trim()});
   if(result&&result.error){
     if(status){status.textContent=result.error;status.classList.add('is-error')}
     return;
@@ -6263,16 +6418,25 @@ $('docTimeForm').onsubmit=event=>{
 };
 $('docTimeClose').onclick=()=>$('docTimeDialog').close();
 $('docTimeDone').onclick=()=>$('docTimeDialog').close();
+$('docTimeNow').onclick=()=>{
+  $('docTimeEnd').value=koreaNow().slice(11,16);
+  renderDoctorTimeDialog();
+};
+$('docTimeStartClear').onclick=()=>{
+  $('docTimeStart').value='';
+  renderDoctorTimeDialog();
+};
 $('docTimeReset').onclick=()=>{
   const row=doctorDialogRow(),stage=doctorDialogStage(row);
   const status=$('docTimeStatus');
   if(!row||!stage){$('docTimeDialog').close();return}
-  if(!confirm('이 단계의 시작·끝 기록을 지울까요?\n(시간표는 누르기 전 상태로 돌아가고, 통계에서도 빠집니다.)'))return;
+  if(!confirm('이 단계의 원장 시술 기록을 지울까요?\n(시간표는 누르기 전 상태로 돌아가고, 통계에서도 빠집니다.)'))return;
   if(!doctorStageReset(row,stage)&&status){status.textContent='기록을 지우지 못했습니다.';status.classList.add('is-error');return}
   $('docTimeDialog').close();
 };
-$('docTimeStart').oninput=()=>renderDoctorTimeDialog();
-$('docTimeEnd').oninput=()=>renderDoctorTimeDialog();
+for(const id of ['docTimeStart','docTimeEnd','docTimeName']){
+  $(id).oninput=()=>renderDoctorTimeDialog();
+}
 $('docTimeDialog').addEventListener('close',()=>{docTimeTarget=null});
 window.YUNHWA_DOCTOR={
   logs:()=>JSON.parse(JSON.stringify(doctorLogs)),
@@ -6283,7 +6447,7 @@ window.YUNHWA_DOCTOR={
   start:(rowId,stageId)=>{const row=merged().find(item=>String(item.id)===String(rowId));const stage=row&&displayedStages(row).find(item=>String(item.id)===String(stageId));return !!(row&&stage&&doctorStageStart(row,stage))},
   end:(rowId,stageId)=>{const row=merged().find(item=>String(item.id)===String(rowId));const stage=row&&displayedStages(row).find(item=>String(item.id)===String(stageId));return !!(row&&stage&&doctorStageEnd(row,stage))},
   reset:(rowId,stageId)=>{const row=merged().find(item=>String(item.id)===String(rowId));const stage=row&&displayedStages(row).find(item=>String(item.id)===String(stageId));return !!(row&&stage&&doctorStageReset(row,stage))},
-  saveTimes:(rowId,stageId,start,end)=>{const row=merged().find(item=>String(item.id)===String(rowId));const stage=row&&displayedStages(row).find(item=>String(item.id)===String(stageId));return row&&stage?doctorStageSaveTimes(row,stage,start,end):{error:'대상을 찾지 못했습니다.'}},
+  saveTimes:(rowId,stageId,start,end,extra)=>{const row=merged().find(item=>String(item.id)===String(rowId));const stage=row&&displayedStages(row).find(item=>String(item.id)===String(stageId));return row&&stage?doctorStageSaveTimes(row,stage,start,end,extra):{error:'대상을 찾지 못했습니다.'}},
   openStats:openDoctorStats,
   openDialog:openDoctorTimeDialog
 };
